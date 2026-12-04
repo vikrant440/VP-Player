@@ -1,976 +1,712 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VK Player</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-main: #000000;
-            --surface: #121212;
-            --card: #1e1e1e;
-            --text-main: #ffffff;
-            --text-muted: #aaaaaa;
-            --border-color: #242424;
-            --accent: #00e5ff;
-            --accent-text: #000000;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>StreamTube Pro - AMOLED Player</title>
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-card: #121212;
+      --bg-hover: #1f1f1f;
+      --accent: #ff0033;
+      --accent-soft: rgba(255, 0, 51, 0.15);
+      --text-main: #ffffff;
+      --text-sub: #aaaaaa;
+      --border: #262626;
+    }
 
-        body.theme-light {
-            --bg-main: #f5f6f8;
-            --surface: #ffffff;
-            --card: #eceef2;
-            --text-main: #111111;
-            --text-muted: #555555;
-            --border-color: #dcdfe5;
-            --accent: #0284c7;
-            --accent-text: #ffffff;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; }
-        body { background-color: var(--bg-main); color: var(--text-main); overflow-x: hidden; transition: background-color 0.25s, color 0.25s; }
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      padding-bottom: 75px;
+      overflow-x: hidden;
+    }
 
-        /* Night Color Filter Overlay */
-        #nightFilterOverlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 140, 0, 0.22);
-            pointer-events: none; z-index: 9998; display: none;
-            mix-blend-mode: multiply;
-        }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* Brightness Overlay */
-        #brightnessOverlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000000;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 9997;
-            transition: opacity 0.1s linear;
-        }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
 
-        /* MINIMAL TOP APP HEADER */
-        .app-header {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--surface); padding: 10px 12px;
-            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 500;
-        }
-        .brand { font-weight: 800; font-size: 16px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
-        .header-actions { display: flex; gap: 8px; }
-        .h-btn {
-            background: var(--card); border: 1px solid var(--border-color); color: var(--text-main);
-            padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
-            display: flex; align-items: center; gap: 5px;
-        }
+    .logo-icon {
+      background: var(--accent);
+      color: white;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.95rem;
+    }
 
-        /* YOUTUBE LINK INPUT BAR */
-        .yt-link-bar {
-            display: flex; gap: 6px; padding: 8px 10px;
-            background: var(--surface); border-bottom: 1px solid var(--border-color);
-        }
-        .yt-link-input {
-            flex: 1; background: var(--card); color: var(--text-main);
-            border: 1px solid var(--border-color); border-radius: 6px;
-            padding: 7px 10px; font-size: 13px; outline: none; user-select: text;
-        }
-        .yt-link-input:focus { border-color: var(--accent); }
-        .yt-play-btn {
-            background: var(--accent); color: var(--accent-text);
-            border: none; border-radius: 6px; padding: 0 14px;
-            font-size: 12px; font-weight: bold; cursor: pointer;
-            display: flex; align-items: center; gap: 5px; white-space: nowrap;
-        }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      width: 55%;
+      max-width: 320px;
+    }
 
-        /* VIDEO PLAYER CONTAINER */
-        .player-container {
-            position: relative; width: 100%; background: #000;
-            aspect-ratio: 16 / 9; display: flex; justify-content: center; align-items: center;
-            overflow: hidden; transition: all 0.3s ease; touch-action: none;
-        }
-        .player-container.ratio-4-3 { aspect-ratio: 4 / 3; }
-        .player-container.ratio-18-9 { aspect-ratio: 18 / 9; }
-        .player-container.rotated { transform: rotate(90deg); width: 100vh; height: 100vw; position: fixed; top: 0; left: 0; z-index: 900; }
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      width: 100%;
+      outline: none;
+      font-size: 0.9rem;
+    }
 
-        video, iframe.yt-frame {
-            width: 100%; height: 100%; border: none; transition: transform 0.3s;
-        }
-        video { object-fit: contain; }
-        video.fit-fill { object-fit: fill; }
-        video.fit-cover { object-fit: cover; }
-        video.fit-original { object-fit: none; }
-        video.mirrored { transform: scaleX(-1); }
-        iframe.yt-frame { display: none; position: absolute; top: 0; left: 0; z-index: 15; }
+    /* Video Player Container */
+    .player-wrapper {
+      position: sticky;
+      top: 54px;
+      z-index: 90;
+      background: #000;
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* YOUTUBE-STYLE TOP BAR INSIDE VIDEO PLAYER */
-        .yt-video-top-bar {
-            position: absolute; top: 0; left: 0; width: 100%;
-            padding: 8px 10px;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 8px; z-index: 60;
-        }
-        .yt-top-scroll {
-            display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center;
-        }
-        .yt-top-scroll::-webkit-scrollbar { display: none; }
-        .yt-chip {
-            background: rgba(20, 20, 20, 0.82); border: 1px solid rgba(255,255,255,0.22);
-            color: #fff; padding: 5px 9px; border-radius: 999px; font-size: 11px;
-            cursor: pointer; display: flex; align-items: center; gap: 4px; white-space: nowrap;
-        }
-        .yt-chip.active { background: var(--accent); color: var(--accent-text); font-weight: bold; border-color: var(--accent); }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-        /* Left/Right Gesture Zones for Brightness & Sound */
-        .gesture-layer {
-            position: absolute; top: 38px; bottom: 38px; left: 0; width: 100%;
-            display: flex; z-index: 30;
-        }
-        .gesture-left, .gesture-right { flex: 1; height: 100%; }
+    video, iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
 
-        /* Center Play/Pause Indicator */
-        .center-play-badge {
-            position: absolute; z-index: 45; pointer-events: none;
-            background: rgba(0,0,0,0.68); color: #fff;
-            width: 54px; height: 54px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 22px; opacity: 0; transition: opacity 0.2s;
-        }
-        .center-play-badge.show { opacity: 1; }
+    .placeholder {
+      text-align: center;
+      color: var(--text-sub);
+      padding: 20px;
+    }
 
-        /* Volume / Brightness HUD Toast inside Video */
-        .hud-toast {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.85); border: 1px solid var(--accent);
-            color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px;
-            font-weight: bold; z-index: 70; display: none; pointer-events: none;
-        }
+    .placeholder span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
 
-        /* Audio Mode Visual */
-        .audio-overlay {
-            position: absolute; display: none; flex-direction: column; align-items: center;
-            color: var(--accent); pointer-events: none; text-align: center; padding: 10px; z-index: 20;
-        }
-        .audio-overlay i { font-size: 44px; margin-bottom: 6px; animation: beat 1s infinite alternate; }
-        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.15); } }
+    /* Screen Lock Overlay */
+    #lockOverlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 15px;
+      z-index: 20;
+    }
 
-        /* OTHER CONTROLS BELOW PLAYER */
-        .below-controls {
-            display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px;
-            background: var(--surface); border-bottom: 1px solid var(--border-color); scrollbar-width: none;
-        }
-        .below-controls::-webkit-scrollbar { display: none; }
-        .b-btn {
-            background: var(--card); border: 1px solid var(--border-color); color: var(--text-main);
-            padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
-            display: flex; align-items: center; gap: 5px; white-space: nowrap;
-        }
-        .b-btn i { color: var(--accent); }
+    .unlock-btn {
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
 
-        /* NAVIGATION TABS */
-        .nav-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border-color); }
-        .nav-tab { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; color: var(--text-muted); cursor: pointer; }
-        .nav-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+    /* Custom Controls Bar (for Local/Direct Videos) */
+    .custom-controls {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #0a0a0a;
+      border-top: 1px solid var(--border);
+    }
 
-        /* FILE & FOLDER LIST */
-        .list-area { padding: 10px; padding-bottom: 70px; }
-        .media-card {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--card); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer;
-        }
-        .media-left { display: flex; align-items: center; gap: 12px; overflow: hidden; }
-        .media-left i { font-size: 22px; color: var(--accent); }
-        .media-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-        .media-sub { font-size: 11px; color: var(--text-muted); }
+    .ctrl-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
 
-        /* MODALS */
-        .modal {
-            position: fixed; bottom: 0; left: 0; width: 100%; background: var(--surface);
-            color: var(--text-main); border-top: 2px solid var(--accent); border-radius: 16px 16px 0 0;
-            padding: 18px; z-index: 1000; display: none; box-shadow: 0 -5px 25px rgba(0,0,0,0.65);
-            max-height: 82vh; overflow-y: auto;
-        }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .modal-title { font-size: 16px; font-weight: bold; color: var(--accent); }
-        .close-modal { background: var(--card); color: var(--text-main); border: 1px solid var(--border-color); padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    .ctrl-btn:active {
+      background: var(--accent);
+    }
 
-        .control-row { margin-bottom: 14px; }
-        .control-row label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
-        input[type="range"] { width: 100%; accent-color: var(--accent); }
-        select, .action-btn {
-            background: var(--card); color: var(--text-main); border: 1px solid var(--border-color);
-            padding: 8px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
-        }
-        .action-btn.primary { background: var(--accent); color: var(--accent-text); font-weight: bold; border: none; }
+    .now-playing-info {
+      padding: 12px 16px;
+      background: var(--bg-black);
+    }
 
-        .perm-box {
-            background: var(--card); border: 1px solid var(--border-color);
-            padding: 10px; border-radius: 8px; margin-bottom: 12px;
-        }
-        .perm-status { font-size: 12px; color: var(--accent); margin-top: 6px; }
+    .now-playing-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
 
-        /* SCREEN LOCK OVERLAY */
-        #screenLockOverlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.45); z-index: 9500; display: none;
-            justify-content: flex-start; align-items: flex-start; padding: 20px;
-        }
-        .unlock-btn {
-            background: rgba(0,0,0,0.85); color: var(--accent); border: 2px solid var(--accent);
-            padding: 10px 15px; border-radius: 50px; font-size: 15px; cursor: pointer;
-        }
+    .now-playing-meta {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
 
-        #storagePicker { display: none; }
-    </style>
+    /* Quick Action Bar (Add Link / Pick File) */
+    .action-panel {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .link-input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .link-input-group input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .link-input-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .file-upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px dashed #444;
+      color: var(--text-main);
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Section & Video Cards */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px 8px;
+    }
+
+    .section-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .video-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .video-card {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .video-card:hover {
+      background: var(--bg-hover);
+    }
+
+    .thumb {
+      width: 115px;
+      height: 66px;
+      border-radius: 8px;
+      background: #1a1a1a;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .icon-btn.fav-active {
+      color: #ffcc00;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-item span {
+      font-size: 1.2rem;
+    }
+  </style>
 </head>
 <body>
 
-    <div id="brightnessOverlay"></div>
-    <div id="nightFilterOverlay"></div>
+  <!-- Top Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">▶</div>
+      <span>StreamTube</span>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search saved videos..." oninput="renderList()" />
+    </div>
+  </header>
 
-    <!-- MINIMAL APP HEADER -->
-    <div class="app-header">
-        <div class="brand"><i class="fas fa-play-circle"></i> <span data-i18n="appName">VK Player</span></div>
-        <div class="header-actions">
-            <button class="h-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> <span data-i18n="filesBtn">फाइलें</span></button>
-            <button class="h-btn" onclick="openModal('settingsModal')"><i class="fas fa-cog"></i> <span data-i18n="settingsBtn">सेटिंग्स</span></button>
-        </div>
+  <!-- Sticky Video Player -->
+  <div class="player-wrapper">
+    <div class="video-box" id="videoBox">
+      <div class="placeholder" id="playerPlaceholder">
+        <span>🎬</span>
+        <p>YouTube लिंक पेस्ट करें या गैलरी से वीडियो चुनें</p>
+      </div>
+
+      <!-- Native HTML5 Video Player (For Local / MP4) -->
+      <video id="nativePlayer" controls playsinline></video>
+
+      <!-- YouTube Iframe Player -->
+      <iframe id="ytPlayer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+      <!-- Screen Lock Layer -->
+      <div id="lockOverlay">
+        <button class="unlock-btn" onclick="toggleLock(false)">🔓 Unlock Screen</button>
+      </div>
     </div>
 
-    <!-- YOUTUBE / STREAM LINK BAR -->
-    <div class="yt-link-bar">
-        <input type="text" class="yt-link-input" id="ytUrlInput" data-i18n-placeholder="ytPlaceholder" placeholder="YouTube लिंक यहाँ पेस्ट करें...">
-        <button class="yt-play-btn" onclick="playFromUrl()"><i class="fab fa-youtube"></i> <span data-i18n="playLinkBtn">चलाएं</span></button>
+    <!-- Custom Controls for Local/Direct Video -->
+    <div class="custom-controls" id="customControls">
+      <button class="ctrl-btn" onclick="skipTime(-10)">⏪ -10s</button>
+      <button class="ctrl-btn" onclick="skipTime(10)">+10s ⏩</button>
+      <button class="ctrl-btn" id="speedBtn" onclick="cycleSpeed()">⚡ 1.0x</button>
+      <button class="ctrl-btn" onclick="togglePiP()">🖼️ PiP</button>
+      <button class="ctrl-btn" onclick="toggleLock(true)">🔒 Lock</button>
     </div>
 
-    <input type="file" id="storagePicker" accept="video/*,audio/*" multiple onchange="handleFiles(event)">
+    <div class="now-playing-info">
+      <div class="now-playing-title" id="nowTitle">कोई वीडियो नहीं चल रहा है</div>
+      <div class="now-playing-meta" id="nowMeta">Ready to play • AMOLED Dark Mode</div>
+    </div>
+  </div>
 
-    <!-- VIDEO PLAYER WITH YOUTUBE-STYLE TOP BAR & GESTURES -->
-    <div class="player-container" id="playerBox">
-        <div class="yt-video-top-bar">
-            <div class="yt-top-scroll">
-                <button class="yt-chip active" id="topPlayChip" onclick="togglePlayPause()">
-                    <i class="fas fa-pause" id="topPlayIcon"></i> <span id="topPlayLabel">Pause</span>
-                </button>
-                <button class="yt-chip" onclick="openModal('speedModal')">
-                    <i class="fas fa-tachometer-alt"></i> <span id="topSpeedVal">1.0x</span>
-                </button>
-                <button class="yt-chip" onclick="toggleRotation()">
-                    <i class="fas fa-sync-alt"></i> <span data-i18n="rotateBtn">रोटेट</span>
-                </button>
-                <button class="yt-chip" onclick="cycleScreenFit()">
-                    <i class="fas fa-expand"></i> <span id="fitLabel">Fit</span>
-                </button>
-                <button class="yt-chip" onclick="cycleAspectRatio()">
-                    <i class="fas fa-tv"></i> <span id="ratioLabel">16:9</span>
-                </button>
-                <button class="yt-chip" id="btnNight" onclick="toggleNightMode()">
-                    <i class="fas fa-moon"></i> <span data-i18n="nightBtn">Night</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="gesture-layer" id="gestureLayer">
-            <div class="gesture-left" id="gestureLeft"></div>
-            <div class="gesture-right" id="gestureRight"></div>
-        </div>
-
-        <div class="center-play-badge" id="centerPlayBadge">
-            <i class="fas fa-play" id="centerPlayIcon"></i>
-        </div>
-
-        <div class="hud-toast" id="hudToast">Brightness: 100%</div>
-
-        <video id="vkVideo" controls playsinline></video>
-        <iframe class="yt-frame" id="ytIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-        <div class="audio-overlay" id="audioUI">
-            <i class="fas fa-compact-disc fa-spin"></i>
-            <div id="audioTrackName" style="font-weight:bold; font-size:15px;">Audio Player</div>
-            <small style="color:#aaa;" data-i18n="bgActive">Background Play सक्रिय</small>
-        </div>
+  <!-- Add YouTube Link or Local Video -->
+  <div class="action-panel">
+    <div class="link-input-group">
+      <input type="text" id="linkInput" placeholder="Paste YouTube or .mp4 link here..." />
+      <button class="btn-primary" onclick="handleLinkSubmit()">Play & Save</button>
     </div>
 
-    <!-- OTHER PLAYER FEATURES BELOW VIDEO -->
-    <div class="below-controls">
-        <button class="b-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i> <span data-i18n="nextBtn">Next</span></button>
-        <button class="b-btn" onclick="openModal('eqModal')"><i class="fas fa-sliders-h"></i> <span data-i18n="eqBtn">Equalizer</span></button>
-        <button class="b-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i> <span data-i18n="mirrorBtn">Mirror</span></button>
-        <button class="b-btn" id="btnAB" onclick="handleABRepeat()"><i class="fas fa-redo"></i> <span id="abLabel">A-B Off</span></button>
-        <button class="b-btn" id="btnSleep" onclick="openModal('sleepModal')"><i class="fas fa-clock"></i> <span id="sleepLabel" data-i18n="timerBtn">Sleep Timer</span></button>
-        <button class="b-btn" onclick="lockScreen()"><i class="fas fa-lock"></i> <span data-i18n="lockBtn">Lock</span></button>
-    </div>
+    <label class="file-upload-btn">
+      <span>📁 गैलरी / फ़ोन से Saved Video चुनें (Offline Play)</span>
+      <input type="file" id="fileInput" accept="video/*" multiple hidden onchange="handleLocalFiles(event)" />
+    </label>
+  </div>
 
-    <!-- TABS: ALL FILES / FOLDERS -->
-    <div class="nav-tabs">
-        <div class="nav-tab active" id="tabAll" onclick="switchView('all')"><i class="fas fa-film"></i> <span data-i18n="allFilesTab">सभी फाइलें</span> (<span id="countAll">0</span>)</div>
-        <div class="nav-tab" id="tabFolders" onclick="switchView('folders')"><i class="fas fa-folder"></i> <span data-i18n="foldersTab">फ़ोल्डर व्यू</span></div>
-    </div>
+  <!-- Video List Section -->
+  <div class="section-header">
+    <h3 id="sectionTitle">Saved Links & Videos</h3>
+    <button class="clear-btn" onclick="clearCurrentTab()">Clear All</button>
+  </div>
 
-    <!-- MEDIA LIST -->
-    <div class="list-area" id="mediaList">
-        <div style="text-align:center; padding:30px; color:var(--text-muted);">
-            <i class="fas fa-folder-plus" style="font-size:36px; margin-bottom:10px; color:var(--accent);"></i>
-            <p data-i18n="emptyHint">ऊपर "फाइलें" पर क्लिक करें या YouTube लिंक डालकर चलाएं।</p>
-        </div>
-    </div>
+  <div class="video-list" id="videoList"></div>
 
-    <!-- ==================== MODALS ==================== -->
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('all', this)">
+      <span>🏠</span>Home
+    </button>
+    <button class="nav-item" onclick="switchTab('youtube', this)">
+      <span>▶️</span>YouTube
+    </button>
+    <button class="nav-item" onclick="switchTab('local', this)">
+      <span>📂</span>Offline
+    </button>
+    <button class="nav-item" onclick="switchTab('fav', this)">
+      <span>⭐</span>Favorites
+    </button>
+  </nav>
 
-    <!-- 1. Speed & Pitch Modal -->
-    <div class="modal" id="speedModal">
-        <div class="modal-header">
-            <span class="modal-title" data-i18n="speedTitle">स्पीड और पिच (0.5x - 5.0x)</span>
-            <button class="close-modal" onclick="closeModal('speedModal')" data-i18n="closeBtn">बंद करें</button>
-        </div>
-        <div class="control-row">
-            <label><span data-i18n="playbackSpeedLbl">प्लेबैक स्पीड</span>: <b id="speedDisplay" style="color:var(--accent);">1.0x</b></label>
-            <input type="range" id="speedSlider" min="0.5" max="5.0" step="0.1" value="1.0" oninput="setPlaybackSpeed(this.value)">
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="action-btn" onclick="setPlaybackSpeed(0.5)">0.5x</button>
-            <button class="action-btn" onclick="setPlaybackSpeed(1.0)">1.0x</button>
-            <button class="action-btn" onclick="setPlaybackSpeed(1.5)">1.5x</button>
-            <button class="action-btn" onclick="setPlaybackSpeed(2.0)">2.0x</button>
-            <button class="action-btn" onclick="setPlaybackSpeed(3.0)">3.0x</button>
-            <button class="action-btn" onclick="setPlaybackSpeed(5.0)">5.0x</button>
-        </div>
-        <div class="control-row">
-            <label><input type="checkbox" id="preservePitchCheck" checked onchange="togglePitchPreserve()"> <span data-i18n="preservePitchLbl">पिच सुरक्षित रखें (Preserve Pitch)</span></label>
-        </div>
-    </div>
+  <script>
+    let currentTab = 'all';
+    let sessionLocalFiles = []; // Temporary URLs for current session local videos
+    let savedVideos = JSON.parse(localStorage.getItem('streamtube_videos') || '[]');
+    const speeds = [1, 1.25, 1.5, 2, 2.5, 3];
+    let speedIndex = 0;
 
-    <!-- 2. Equalizer Modal -->
-    <div class="modal" id="eqModal">
-        <div class="modal-header">
-            <span class="modal-title" data-i18n="eqTitle">ऑडियो इक्वलाइज़र (Equalizer)</span>
-            <button class="close-modal" onclick="closeModal('eqModal')" data-i18n="closeBtn">बंद करें</button>
-        </div>
-        <div class="control-row">
-            <label>Bass (60Hz): <span id="bassVal">0 dB</span></label>
-            <input type="range" min="-15" max="15" value="0" oninput="setEQ('bass', this.value)">
-        </div>
-        <div class="control-row">
-            <label>Mid (1kHz): <span id="midVal">0 dB</span></label>
-            <input type="range" min="-15" max="15" value="0" oninput="setEQ('mid', this.value)">
-        </div>
-        <div class="control-row">
-            <label>Treble (8kHz): <span id="trebleVal">0 dB</span></label>
-            <input type="range" min="-15" max="15" value="0" oninput="setEQ('treble', this.value)">
-        </div>
-    </div>
-
-    <!-- 3. Sleep Timer Modal -->
-    <div class="modal" id="sleepModal">
-        <div class="modal-header">
-            <span class="modal-title" data-i18n="timerTitle">स्लीप टाइमर (Sleep Timer)</span>
-            <button class="close-modal" onclick="closeModal('sleepModal')" data-i18n="closeBtn">बंद करें</button>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="action-btn" onclick="setSleepTimer(10)">10m</button>
-            <button class="action-btn" onclick="setSleepTimer(20)">20m</button>
-            <button class="action-btn" onclick="setSleepTimer(30)">30m</button>
-            <button class="action-btn" onclick="setSleepTimer(60)">60m</button>
-            <button class="action-btn" style="background:#ff4757; color:#fff;" onclick="setSleepTimer(0)">OFF</button>
-        </div>
-    </div>
-
-    <!-- 4. App Settings Modal (Language, Theme, Storage & Microphone Permissions) -->
-    <div class="modal" id="settingsModal">
-        <div class="modal-header">
-            <span class="modal-title" data-i18n="settingsTitle">सेटिंग्स (Settings)</span>
-            <button class="close-modal" onclick="closeModal('settingsModal')" data-i18n="closeBtn">बंद करें</button>
-        </div>
-
-        <div class="perm-box">
-            <label data-i18n="permSectionLbl">अनुमतियाँ (Storage & Microphone):</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-                <button class="action-btn primary" onclick="requestStoragePermission()"><i class="fas fa-sd-card"></i> <span data-i18n="storagePermBtn">Storage Permission</span></button>
-                <button class="action-btn primary" onclick="requestMicrophonePermission()"><i class="fas fa-microphone"></i> <span data-i18n="micPermBtn">Microphone Permission</span></button>
-            </div>
-            <div class="perm-status" id="permStatusText">Storage / Microphone: Ready</div>
-        </div>
-
-        <div class="control-row">
-            <label data-i18n="langLbl">भाषा (Language):</label>
-            <select id="appLangSelect" style="width:100%;" onchange="applyLanguage(this.value)">
-                <option value="hi">हिंदी (Hindi)</option>
-                <option value="en">English</option>
-            </select>
-        </div>
-
-        <div class="control-row">
-            <label data-i18n="themeLbl">थीम (Theme):</label>
-            <select id="appThemeSelect" style="width:100%;" onchange="applyTheme(this.value)">
-                <option value="dark">Dark</option>
-                <option value="white">White</option>
-                <option value="system">System</option>
-            </select>
-        </div>
-
-        <div class="control-row">
-            <label><input type="checkbox" id="autoNextCheck" checked> <span data-i18n="autoNextLbl">अगला वीडियो अपने आप चलाएं (Auto Next)</span></label>
-        </div>
-        <div class="control-row">
-            <label><input type="checkbox" id="bgPlayCheck" checked> <span data-i18n="bgPlayLbl">बैकग्राउंड प्ले (Background Play)</span></label>
-        </div>
-    </div>
-
-    <!-- SCREEN LOCK OVERLAY -->
-    <div id="screenLockOverlay">
-        <button class="unlock-btn" onclick="unlockScreen()"><i class="fas fa-unlock"></i> <span data-i18n="unlockBtn">अनलॉक करें</span></button>
-    </div>
-
-    <script>
-        const video = document.getElementById('vkVideo');
-        const ytIframe = document.getElementById('ytIframe');
-        const playerBox = document.getElementById('playerBox');
-        const audioUI = document.getElementById('audioUI');
-        const audioTrackName = document.getElementById('audioTrackName');
-        const topPlayIcon = document.getElementById('topPlayIcon');
-        const topPlayLabel = document.getElementById('topPlayLabel');
-        const centerPlayBadge = document.getElementById('centerPlayBadge');
-        const centerPlayIcon = document.getElementById('centerPlayIcon');
-        const hudToast = document.getElementById('hudToast');
-        const brightnessOverlay = document.getElementById('brightnessOverlay');
-
-        let mediaFiles = [];
-        let currentIndex = -1;
-        let currentView = 'all';
-        let isYouTubeMode = false;
-        let currentLang = 'hi';
-
-        // STORAGE & MICROPHONE PERMISSION TRIGGERS
-        function requestStoragePermission() {
-            document.getElementById('permStatusText').innerText = 'Storage: Opening file picker / permission...';
-            pickFiles();
+    // Default sample videos if empty
+    if (savedVideos.length === 0) {
+      savedVideos = [
+        {
+          id: 'dQw4w9WgXcQ',
+          title: 'Sample YouTube Video (Demo)',
+          url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+          type: 'youtube',
+          ytId: 'dQw4w9WgXcQ',
+          fav: false,
+          date: new Date().toLocaleDateString()
         }
+      ];
+      saveToStorage();
+    }
 
-        async function requestMicrophonePermission() {
-            const statusEl = document.getElementById('permStatusText');
-            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    stream.getTracks().forEach(t => t.stop());
-                    statusEl.innerText = 'Microphone: Allowed / Active';
-                } catch (err) {
-                    statusEl.innerText = 'Microphone: Permission requested / check App settings';
-                }
-            } else {
-                statusEl.innerText = 'Microphone: Check APK manifest RECORD_AUDIO';
-            }
-        }
+    function saveToStorage() {
+      localStorage.setItem('streamtube_videos', JSON.stringify(savedVideos));
+    }
 
-        // TRANSLATIONS (Hindi & English)
-        const i18n = {
-            hi: {
-                appName: 'VK Player',
-                filesBtn: 'फाइलें',
-                settingsBtn: 'सेटिंग्स',
-                ytPlaceholder: 'YouTube लिंक यहाँ पेस्ट करें...',
-                playLinkBtn: 'चलाएं',
-                rotateBtn: 'रोटेट',
-                nightBtn: 'Night',
-                bgActive: 'Background Play सक्रिय',
-                nextBtn: 'Next',
-                eqBtn: 'Equalizer',
-                mirrorBtn: 'Mirror',
-                timerBtn: 'Sleep Timer',
-                lockBtn: 'Lock',
-                allFilesTab: 'सभी फाइलें',
-                foldersTab: 'फ़ोल्डर व्यू',
-                emptyHint: 'ऊपर "फाइलें" पर क्लिक करें या YouTube लिंक डालकर चलाएं।',
-                speedTitle: 'स्पीड और पिच (0.5x - 5.0x)',
-                playbackSpeedLbl: 'प्लेबैक स्पीड',
-                preservePitchLbl: 'पिच सुरक्षित रखें (Preserve Pitch)',
-                eqTitle: 'ऑडियो इक्वलाइज़र (Equalizer)',
-                timerTitle: 'स्लीप टाइमर (Sleep Timer)',
-                settingsTitle: 'सेटिंग्स (Settings)',
-                permSectionLbl: 'अनुमतियाँ (Storage & Microphone):',
-                storagePermBtn: 'Storage Permission',
-                micPermBtn: 'Microphone Permission',
-                langLbl: 'भाषा (Language):',
-                themeLbl: 'थीम (Theme):',
-                autoNextLbl: 'अगला वीडियो अपने आप चलाएं (Auto Next)',
-                bgPlayLbl: 'बैकग्राउंड प्ले (Background Play)',
-                unlockBtn: 'अनलॉक करें',
-                closeBtn: 'बंद करें',
-                playWord: 'Play',
-                pauseWord: 'Pause',
-                brightPrefix: 'ब्राइटनेस',
-                volPrefix: 'साउंड'
-            },
-            en: {
-                appName: 'VK Player',
-                filesBtn: 'Files',
-                settingsBtn: 'Settings',
-                ytPlaceholder: 'Paste YouTube link here...',
-                playLinkBtn: 'Play',
-                rotateBtn: 'Rotate',
-                nightBtn: 'Night',
-                bgActive: 'Background Play Active',
-                nextBtn: 'Next',
-                eqBtn: 'Equalizer',
-                mirrorBtn: 'Mirror',
-                timerBtn: 'Sleep Timer',
-                lockBtn: 'Lock',
-                allFilesTab: 'All Files',
-                foldersTab: 'Folder View',
-                emptyHint: 'Tap "Files" above or paste a YouTube link to play.',
-                speedTitle: 'Speed & Pitch (0.5x - 5.0x)',
-                playbackSpeedLbl: 'Playback Speed',
-                preservePitchLbl: 'Preserve Pitch',
-                eqTitle: 'Audio Equalizer',
-                timerTitle: 'Sleep Timer',
-                settingsTitle: 'Settings',
-                permSectionLbl: 'Permissions (Storage & Microphone):',
-                storagePermBtn: 'Storage Permission',
-                micPermBtn: 'Microphone Permission',
-                langLbl: 'Language:',
-                themeLbl: 'Theme:',
-                autoNextLbl: 'Auto Next Video',
-                bgPlayLbl: 'Background Play',
-                unlockBtn: 'Unlock',
-                closeBtn: 'Close',
-                playWord: 'Play',
-                pauseWord: 'Pause',
-                brightPrefix: 'Brightness',
-                volPrefix: 'Volume'
-            }
+    // Extract YouTube ID from any YouTube URL format
+    function extractYouTubeID(url) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    // Handle URL Input
+    function handleLinkSubmit() {
+      const input = document.getElementById('linkInput');
+      const url = input.value.trim();
+      if (!url) return alert('कृपया कोई सही वीडियो या YouTube लिंक पेस्ट करें।');
+
+      const ytId = extractYouTubeID(url);
+      const customTitle = prompt('इस वीडियो का नाम (Title) लिखें:', ytId ? `YouTube Video (${ytId})` : 'Direct Stream Video') || 'Untitled Video';
+
+      const newItem = {
+        id: Date.now().toString(),
+        title: customTitle,
+        url: url,
+        type: ytId ? 'youtube' : 'direct',
+        ytId: ytId,
+        fav: false,
+        date: new Date().toLocaleDateString()
+      };
+
+      savedVideos.unshift(newItem);
+      saveToStorage();
+      input.value = '';
+      playMedia(newItem);
+      renderList();
+    }
+
+    // Handle Phone Saved Videos
+    function handleLocalFiles(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const blobUrl = URL.createObjectURL(file);
+        const item = {
+          id: 'local_' + Date.now() + Math.random(),
+          title: file.name,
+          url: blobUrl,
+          type: 'local',
+          size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+          fav: false
         };
+        sessionLocalFiles.unshift(item);
+      });
 
-        function applyLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            localStorage.setItem('vk_lang', lang);
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (i18n[lang][key]) el.innerText = i18n[lang][key];
-            });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (i18n[lang][key]) el.placeholder = i18n[lang][key];
-            });
-            syncPlayButtonUI();
+      playMedia(sessionLocalFiles[0]);
+      renderList();
+    }
+
+    // Play Media in Player
+    function playMedia(item) {
+      const placeholder = document.getElementById('playerPlaceholder');
+      const nativePlayer = document.getElementById('nativePlayer');
+      const ytPlayer = document.getElementById('ytPlayer');
+      const customControls = document.getElementById('customControls');
+
+      placeholder.style.display = 'none';
+      document.getElementById('nowTitle').innerText = item.title;
+
+      if (item.type === 'youtube' && item.ytId) {
+        nativePlayer.pause();
+        nativePlayer.style.display = 'none';
+        customControls.style.display = 'none';
+
+        ytPlayer.style.display = 'block';
+        ytPlayer.src = `https://www.youtube.com/embed/${item.ytId}?autoplay=1&rel=0`;
+        document.getElementById('nowMeta').innerText = 'YouTube Stream • Online';
+      } else {
+        ytPlayer.src = '';
+        ytPlayer.style.display = 'none';
+
+        nativePlayer.style.display = 'block';
+        customControls.style.display = 'flex';
+        nativePlayer.src = item.url;
+        nativePlayer.play();
+        document.getElementById('nowMeta').innerText = item.type === 'local'
+          ? `Offline Device Video • ${item.size || ''}`
+          : 'Direct Video Stream';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Custom Controls Functions
+    function skipTime(sec) {
+      const v = document.getElementById('nativePlayer');
+      v.currentTime += sec;
+    }
+
+    function cycleSpeed() {
+      const v = document.getElementById('nativePlayer');
+      speedIndex = (speedIndex + 1) % speeds.length;
+      v.playbackRate = speeds[speedIndex];
+      document.getElementById('speedBtn').innerText = `⚡ ${speeds[speedIndex]}x`;
+    }
+
+    async function togglePiP() {
+      const v = document.getElementById('nativePlayer');
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (document.pictureInPictureEnabled) {
+          await v.requestPictureInPicture();
         }
+      } catch (e) {
+        alert('Picture-in-Picture इस डिवाइस पर उपलब्ध नहीं है।');
+      }
+    }
 
-        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        function applyTheme(themeMode) {
-            localStorage.setItem('vk_theme', themeMode);
-            let effectiveDark = true;
-            if (themeMode === 'white') {
-                effectiveDark = false;
-            } else if (themeMode === 'system') {
-                effectiveDark = systemDarkQuery.matches;
-            }
-            document.body.classList.toggle('theme-light', !effectiveDark);
-        }
+    function toggleLock(lock) {
+      document.getElementById('lockOverlay').style.display = lock ? 'flex' : 'none';
+    }
 
-        systemDarkQuery.addEventListener('change', () => {
-            if (localStorage.getItem('vk_theme') === 'system') {
-                applyTheme('system');
-            }
-        });
+    // Tabs & Filtering
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
 
-        const savedLang = localStorage.getItem('vk_lang') || 'hi';
-        const savedTheme = localStorage.getItem('vk_theme') || 'dark';
-        document.getElementById('appLangSelect').value = savedLang;
-        document.getElementById('appThemeSelect').value = savedTheme;
-        applyLanguage(savedLang);
-        applyTheme(savedTheme);
+      const titles = {
+        all: 'All Videos & Links',
+        youtube: 'Saved YouTube Links',
+        local: 'Offline Device Videos',
+        fav: 'Favorite Videos'
+      };
+      document.getElementById('sectionTitle').innerText = titles[tab];
+      renderList();
+    }
 
-        function extractYouTubeId(url) {
-            const regExp = /^.*(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]{11}).*/;
-            const match = url.match(regExp);
-            return match ? match[1] : null;
-        }
+    function toggleFav(id, event) {
+      event.stopPropagation();
+      const target = savedVideos.find(v => v.id === id) || sessionLocalFiles.find(v => v.id === id);
+      if (target) {
+        target.fav = !target.fav;
+        saveToStorage();
+        renderList();
+      }
+    }
 
-        function playFromUrl() {
-            const rawUrl = document.getElementById('ytUrlInput').value.trim();
-            if (!rawUrl) return;
+    function deleteItem(id, event) {
+      event.stopPropagation();
+      savedVideos = savedVideos.filter(v => v.id !== id);
+      sessionLocalFiles = sessionLocalFiles.filter(v => v.id !== id);
+      saveToStorage();
+      renderList();
+    }
 
-            const ytId = extractYouTubeId(rawUrl);
-            if (ytId) {
-                isYouTubeMode = true;
-                video.pause();
-                audioUI.style.display = 'none';
-                ytIframe.style.display = 'block';
-                ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0`;
-                topPlayIcon.className = 'fas fa-pause';
-                topPlayLabel.innerText = i18n[currentLang].pauseWord;
-            } else {
-                isYouTubeMode = false;
-                ytIframe.style.display = 'none';
-                ytIframe.src = '';
-                audioUI.style.display = 'none';
-                video.src = rawUrl;
-                video.play().catch(() => {});
-            }
-        }
+    function clearCurrentTab() {
+      if (!confirm('क्या आप इस लिस्ट को साफ़ करना चाहते हैं?')) return;
+      if (currentTab === 'local') {
+        sessionLocalFiles = [];
+      } else {
+        savedVideos = [];
+        saveToStorage();
+      }
+      renderList();
+    }
 
-        function togglePlayPause(showBadge = false) {
-            if (isYouTubeMode) {
-                const isPlaying = topPlayIcon.classList.contains('fa-pause');
-                topPlayIcon.className = isPlaying ? 'fas fa-play' : 'fas fa-pause';
-                topPlayLabel.innerText = isPlaying ? i18n[currentLang].playWord : i18n[currentLang].pauseWord;
-                if (showBadge) triggerCenterBadge(isPlaying ? 'fa-play' : 'fa-pause');
-                return;
-            }
+    // Render Video List
+    function renderList() {
+      const listEl = document.getElementById('videoList');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      listEl.innerHTML = '';
 
-            if (!video.src) {
-                if (mediaFiles.length > 0) {
-                    playTrack(0);
-                } else {
-                    pickFiles();
-                }
-                return;
-            }
-            if (video.paused) {
-                video.play().catch(() => {});
-                if (showBadge) triggerCenterBadge('fa-play');
-            } else {
-                video.pause();
-                if (showBadge) triggerCenterBadge('fa-pause');
-            }
-        }
+      let combined = [...sessionLocalFiles, ...savedVideos];
 
-        function triggerCenterBadge(iconClass) {
-            centerPlayIcon.className = 'fas ' + iconClass;
-            centerPlayBadge.classList.add('show');
-            setTimeout(() => centerPlayBadge.classList.remove('show'), 500);
-        }
+      if (currentTab === 'youtube') combined = combined.filter(v => v.type === 'youtube');
+      if (currentTab === 'local') combined = combined.filter(v => v.type === 'local');
+      if (currentTab === 'fav') combined = combined.filter(v => v.fav);
 
-        function syncPlayButtonUI() {
-            if (isYouTubeMode) return;
-            if (video.paused) {
-                topPlayIcon.className = 'fas fa-play';
-                topPlayLabel.innerText = i18n[currentLang].playWord;
-            } else {
-                topPlayIcon.className = 'fas fa-pause';
-                topPlayLabel.innerText = i18n[currentLang].pauseWord;
-            }
-        }
+      if (query) {
+        combined = combined.filter(v => v.title.toLowerCase().includes(query));
+      }
 
-        video.addEventListener('play', syncPlayButtonUI);
-        video.addEventListener('pause', syncPlayButtonUI);
+      if (combined.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:#666; padding:30px;">कोई वीडियो नहीं मिला। ऊपर से लिंक पेस्ट करें या फ़ाइल चुनें।</p>`;
+        return;
+      }
 
-        let touchStartY = 0;
-        let touchStartX = 0;
-        let isSwiping = false;
-        let swipeSide = null;
-        let currentBrightness = 1.0;
+      combined.forEach(item => {
+        const thumbHtml = item.type === 'youtube' && item.ytId
+          ? `<img src="https://img.youtube.com/vi/${item.ytId}/mqdefault.jpg" alt="thumb" />`
+          : `<span>🎬</span>`;
 
-        function showHudToast(msg) {
-            hudToast.innerText = msg;
-            hudToast.style.display = 'block';
-            clearTimeout(hudToast._t);
-            hudToast._t = setTimeout(() => { hudToast.style.display = 'none'; }, 900);
-        }
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.onclick = () => playMedia(item);
 
-        function handleGestureStart(e, side) {
-            const pt = e.touches ? e.touches[0] : e;
-            touchStartY = pt.clientY;
-            touchStartX = pt.clientX;
-            swipeSide = side;
-            isSwiping = false;
-        }
+        card.innerHTML = `
+          <div class="thumb">${thumbHtml}</div>
+          <div class="card-info">
+            <div class="card-title">${item.title}</div>
+            <span class="card-badge">${item.type === 'youtube' ? 'YouTube' : item.type === 'local' ? 'Offline File' : 'Direct Link'}</span>
+          </div>
+          <div class="card-actions">
+            <button class="icon-btn ${item.fav ? 'fav-active' : ''}" onclick="toggleFav('${item.id}', event)">★</button>
+            <button class="icon-btn" onclick="deleteItem('${item.id}', event)">🗑️</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
 
-        function handleGestureMove(e) {
-            if (!swipeSide) return;
-            const pt = e.touches ? e.touches[0] : e;
-            const dy = touchStartY - pt.clientY;
-            const dx = Math.abs(pt.clientX - touchStartX);
-
-            if (Math.abs(dy) > 10 && Math.abs(dy) > dx) {
-                isSwiping = true;
-                const delta = dy / 140;
-
-                if (swipeSide === 'left') {
-                    currentBrightness = Math.min(1.0, Math.max(0.25, currentBrightness + delta * 0.25));
-                    brightnessOverlay.style.opacity = (1.0 - currentBrightness) * 0.75;
-                    showHudToast(`${i18n[currentLang].brightPrefix}: ${Math.round(currentBrightness * 100)}%`);
-                    touchStartY = pt.clientY;
-                } else if (swipeSide === 'right') {
-                    video.muted = false;
-                    let nextVol = Math.min(1.0, Math.max(0.0, video.volume + delta * 0.35));
-                    video.volume = nextVol;
-                    showHudToast(`${i18n[currentLang].volPrefix}: ${Math.round(nextVol * 100)}%`);
-                    touchStartY = pt.clientY;
-                }
-            }
-        }
-
-        function handleGestureEnd() {
-            if (!isSwiping && swipeSide) {
-                togglePlayPause(true);
-            }
-            swipeSide = null;
-            isSwiping = false;
-        }
-
-        const leftZone = document.getElementById('gestureLeft');
-        const rightZone = document.getElementById('gestureRight');
-
-        leftZone.addEventListener('touchstart', (e) => handleGestureStart(e, 'left'), { passive: true });
-        rightZone.addEventListener('touchstart', (e) => handleGestureStart(e, 'right'), { passive: true });
-        leftZone.addEventListener('touchmove', handleGestureMove, { passive: true });
-        rightZone.addEventListener('touchmove', handleGestureMove, { passive: true });
-        leftZone.addEventListener('touchend', handleGestureEnd);
-        rightZone.addEventListener('touchend', handleGestureEnd);
-
-        leftZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'left'));
-        rightZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'right'));
-        window.addEventListener('mousemove', handleGestureMove);
-        window.addEventListener('mouseup', handleGestureEnd);
-
-        function pickFiles() {
-            document.getElementById('storagePicker').click();
-        }
-
-        function handleFiles(e) {
-            const files = Array.from(e.target.files);
-            if (!files.length) return;
-
-            files.forEach(file => {
-                const folderName = file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : (file.type.startsWith('audio') ? 'Music / Audio' : 'Videos');
-                mediaFiles.push({
-                    name: file.name,
-                    url: URL.createObjectURL(file),
-                    isAudio: file.type.startsWith('audio'),
-                    folder: folderName,
-                    size: (file.size / (1024 * 1024)).toFixed(1) + ' MB'
-                });
-            });
-
-            document.getElementById('countAll').innerText = mediaFiles.length;
-            renderMediaList();
-            if (currentIndex === -1) playTrack(0);
-        }
-
-        function playTrack(index) {
-            if (index < 0 || index >= mediaFiles.length) return;
-            isYouTubeMode = false;
-            ytIframe.style.display = 'none';
-            ytIframe.src = '';
-
-            currentIndex = index;
-            const item = mediaFiles[index];
-            
-            video.src = item.url;
-            video.play().catch(() => {});
-            initAudioEQ();
-
-            if (item.isAudio) {
-                audioUI.style.display = 'flex';
-                audioTrackName.innerText = item.name;
-            } else {
-                audioUI.style.display = 'none';
-            }
-
-            if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: item.name,
-                    artist: 'VK Player',
-                    album: item.folder
-                });
-                navigator.mediaSession.setActionHandler('nexttrack', playNextVideo);
-            }
-            renderMediaList();
-        }
-
-        video.addEventListener('ended', () => {
-            if (document.getElementById('autoNextCheck').checked) {
-                playNextVideo();
-            }
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden && document.getElementById('bgPlayCheck').checked && !video.paused && !isYouTubeMode) {
-                video.play().catch(() => {});
-            }
-        });
-
-        function playNextVideo() {
-            if (mediaFiles.length === 0) return;
-            let next = (currentIndex + 1) % mediaFiles.length;
-            playTrack(next);
-        }
-
-        function switchView(view) {
-            currentView = view;
-            document.getElementById('tabAll').classList.toggle('active', view === 'all');
-            document.getElementById('tabFolders').classList.toggle('active', view === 'folders');
-            renderMediaList();
-        }
-
-        function renderMediaList() {
-            const container = document.getElementById('mediaList');
-            if (mediaFiles.length === 0) return;
-            container.innerHTML = '';
-
-            if (currentView === 'all') {
-                mediaFiles.forEach((item, idx) => {
-                    const activeStyle = idx === currentIndex ? 'border: 1px solid var(--accent);' : '';
-                    container.innerHTML += `
-                        <div class="media-card" style="${activeStyle}" onclick="playTrack(${idx})">
-                            <div class="media-left">
-                                <i class="fas ${item.isAudio ? 'fa-music' : 'fa-video'}"></i>
-                                <div>
-                                    <div class="media-title">${item.name}</div>
-                                    <div class="media-sub">${item.folder} • ${item.size}</div>
-                                </div>
-                            </div>
-                            <i class="fas ${idx === currentIndex ? 'fa-volume-up' : 'fa-play'}" style="color:var(--accent);"></i>
-                        </div>
-                    `;
-                });
-            } else {
-                const folders = {};
-                mediaFiles.forEach((item, idx) => {
-                    if (!folders[item.folder]) folders[item.folder] = [];
-                    folders[item.folder].push({ ...item, idx });
-                });
-
-                for (let fName in folders) {
-                    container.innerHTML += `<div style="color:var(--accent); font-weight:bold; margin: 10px 0 5px;"><i class="fas fa-folder-open"></i> ${fName} (${folders[fName].length})</div>`;
-                    folders[fName].forEach(item => {
-                        container.innerHTML += `
-                            <div class="media-card" onclick="playTrack(${item.idx})">
-                                <div class="media-left">
-                                    <i class="fas ${item.isAudio ? 'fa-music' : 'fa-file-video'}"></i>
-                                    <div class="media-title">${item.name}</div>
-                                </div>
-                                <span style="font-size:11px; color:var(--text-muted);">${item.size}</span>
-                            </div>
-                        `;
-                    });
-                }
-            }
-        }
-
-        function setPlaybackSpeed(val) {
-            const speed = parseFloat(val);
-            video.playbackRate = speed;
-            document.getElementById('speedSlider').value = speed;
-            document.getElementById('speedDisplay').innerText = speed.toFixed(1) + 'x';
-            document.getElementById('topSpeedVal').innerText = speed.toFixed(1) + 'x';
-        }
-
-        function togglePitchPreserve() {
-            video.preservesPitch = document.getElementById('preservePitchCheck').checked;
-        }
-
-        const fitModes = ['contain', 'fill', 'cover', 'original'];
-        const fitNames = ['Fit', 'Fill', 'Stretch', 'Original'];
-        let fitIdx = 0;
-
-        function cycleScreenFit() {
-            fitIdx = (fitIdx + 1) % fitModes.length;
-            video.classList.remove('fit-fill', 'fit-cover', 'fit-original');
-            if (fitModes[fitIdx] !== 'contain') video.classList.add('fit-' + fitModes[fitIdx]);
-            document.getElementById('fitLabel').innerText = fitNames[fitIdx];
-        }
-
-        const ratios = ['16:9', '4:3', '18:9'];
-        let ratioIdx = 0;
-        function cycleAspectRatio() {
-            ratioIdx = (ratioIdx + 1) % ratios.length;
-            playerBox.classList.remove('ratio-4-3', 'ratio-18-9');
-            if (ratios[ratioIdx] === '4:3') playerBox.classList.add('ratio-4-3');
-            if (ratios[ratioIdx] === '18:9') playerBox.classList.add('ratio-18-9');
-            document.getElementById('ratioLabel').innerText = ratios[ratioIdx];
-        }
-
-        function toggleRotation() {
-            playerBox.classList.toggle('rotated');
-        }
-
-        function toggleMirror() {
-            video.classList.toggle('mirrored');
-        }
-
-        function toggleNightMode() {
-            const overlay = document.getElementById('nightFilterOverlay');
-            const btn = document.getElementById('btnNight');
-            const isOn = overlay.style.display === 'block';
-            overlay.style.display = isOn ? 'none' : 'block';
-            btn.classList.toggle('active', !isOn);
-        }
-
-        let pointA = null, pointB = null;
-        function handleABRepeat() {
-            const label = document.getElementById('abLabel');
-            if (pointA === null) {
-                pointA = video.currentTime;
-                label.innerText = 'A Set';
-            } else if (pointB === null) {
-                pointB = video.currentTime;
-                label.innerText = 'A-B ON';
-            } else {
-                pointA = null; pointB = null;
-                label.innerText = 'A-B Off';
-            }
-        }
-        video.addEventListener('timeupdate', () => {
-            if (pointA !== null && pointB !== null && video.currentTime >= pointB) {
-                video.currentTime = pointA;
-            }
-        });
-
-        let audioCtx, bassFilter, midFilter, trebleFilter, eqConnected = false;
-        function initAudioEQ() {
-            if (eqConnected || isYouTubeMode) return;
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContext();
-                const source = audioCtx.createMediaElementSource(video);
-
-                bassFilter = audioCtx.createBiquadFilter();
-                bassFilter.type = 'lowshelf'; bassFilter.frequency.value = 60;
-
-                midFilter = audioCtx.createBiquadFilter();
-                midFilter.type = 'peaking'; midFilter.frequency.value = 1000;
-
-                trebleFilter = audioCtx.createBiquadFilter();
-                trebleFilter.type = 'highshelf'; trebleFilter.frequency.value = 8000;
-
-                source.connect(bassFilter);
-                bassFilter.connect(midFilter);
-                midFilter.connect(trebleFilter);
-                trebleFilter.connect(audioCtx.destination);
-                eqConnected = true;
-            } catch (err) {}
-        }
-
-        function setEQ(band, val) {
-            if (!eqConnected) initAudioEQ();
-            if (band === 'bass' && bassFilter) { bassFilter.gain.value = val; document.getElementById('bassVal').innerText = val + ' dB'; }
-            if (band === 'mid' && midFilter) { midFilter.gain.value = val; document.getElementById('midVal').innerText = val + ' dB'; }
-            if (band === 'treble' && trebleFilter) { trebleFilter.gain.value = val; document.getElementById('trebleVal').innerText = val + ' dB'; }
-        }
-
-        let sleepTimeout = null;
-        function setSleepTimer(mins) {
-            clearTimeout(sleepTimeout);
-            const label = document.getElementById('sleepLabel');
-            if (mins === 0) {
-                label.innerText = i18n[currentLang].timerBtn;
-                closeModal('sleepModal');
-                return;
-            }
-            label.innerText = mins + 'm';
-            sleepTimeout = setTimeout(() => {
-                video.pause();
-                ytIframe.src = '';
-                label.innerText = i18n[currentLang].timerBtn;
-            }, mins * 60000);
-            closeModal('sleepModal');
-        }
-
-        function lockScreen() { document.getElementById('screenLockOverlay').style.display = 'flex'; }
-        function unlockScreen() { document.getElementById('screenLockOverlay').style.display = 'none'; }
-
-        function openModal(id) { document.getElementById(id).style.display = 'block'; }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-    </script>
+    renderList();
+  </script>
 </body>
 </html>
