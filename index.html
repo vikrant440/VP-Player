@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0a0a0c">
-    <title>VK Player - AI Media Player</title>
+    <title>VK Player - Auto-Save Video & Music</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <style>
         :root {
@@ -19,48 +19,12 @@
         }
 
         /* Multiple Background Themes */
-        body.theme-amoled {
-            --bg-dark: #000000;
-            --surface: #0d0d10;
-            --surface-light: #18181f;
-            --primary: #ff2e63;
-            --accent: #08d9d6;
-        }
-        body.theme-cyber {
-            --bg-dark: #090514;
-            --surface: #140b29;
-            --surface-light: #211342;
-            --primary: #f706cf;
-            --accent: #00f5d4;
-        }
-        body.theme-gold {
-            --bg-dark: #0c0a06;
-            --surface: #1a150c;
-            --surface-light: #292113;
-            --primary: #f59e0b;
-            --accent: #fde047;
-        }
-        body.theme-emerald {
-            --bg-dark: #040f0a;
-            --surface: #0b2117;
-            --surface-light: #133324;
-            --primary: #10b981;
-            --accent: #34d399;
-        }
-        body.theme-ocean {
-            --bg-dark: #040b14;
-            --surface: #0b192c;
-            --surface-light: #132947;
-            --primary: #3b82f6;
-            --accent: #38bdf8;
-        }
-        body.theme-sunset {
-            --bg-dark: #12060a;
-            --surface: #240d15;
-            --surface-light: #381521;
-            --primary: #fb7185;
-            --accent: #fb923c;
-        }
+        body.theme-amoled { --bg-dark: #000000; --surface: #0d0d10; --surface-light: #18181f; --primary: #ff2e63; --accent: #08d9d6; }
+        body.theme-cyber { --bg-dark: #090514; --surface: #140b29; --surface-light: #211342; --primary: #f706cf; --accent: #00f5d4; }
+        body.theme-gold { --bg-dark: #0c0a06; --surface: #1a150c; --surface-light: #292113; --primary: #f59e0b; --accent: #fde047; }
+        body.theme-emerald { --bg-dark: #040f0a; --surface: #0b2117; --surface-light: #133324; --primary: #10b981; --accent: #34d399; }
+        body.theme-ocean { --bg-dark: #040b14; --surface: #0b192c; --surface-light: #132947; --primary: #3b82f6; --accent: #38bdf8; }
+        body.theme-sunset { --bg-dark: #12060a; --surface: #240d15; --surface-light: #381521; --primary: #fb7185; --accent: #fb923c; }
 
         * {
             box-sizing: border-box;
@@ -84,7 +48,7 @@
             transition: background-color 0.3s ease;
         }
 
-        /* Header with Custom Logo */
+        /* Header */
         header {
             display: flex;
             justify-content: space-between;
@@ -102,7 +66,6 @@
             gap: 8px;
             font-weight: 800;
             font-size: 1.15rem;
-            letter-spacing: 0.5px;
             cursor: pointer;
         }
 
@@ -142,7 +105,7 @@
         .icon-btn:active { transform: scale(0.92); }
         .icon-btn.active { background: var(--primary); color: white; }
 
-        /* Dynamic Multi-Style Banner Strip */
+        /* Dynamic Banner Strip */
         #banner-container {
             width: 100%;
             padding: 6px 12px;
@@ -167,19 +130,11 @@
             background-size: cover;
             background-position: center;
             cursor: pointer;
-            transition: 0.3s;
         }
 
-        .banner-style-1 {
-            background: linear-gradient(90deg, var(--primary), #4f46e5, var(--accent));
-        }
-        .banner-style-2 {
-            background: linear-gradient(135deg, #1e1b4b, #312e81);
-            border: 1px solid var(--accent);
-        }
-        .banner-style-3 {
-            background: linear-gradient(90deg, #b45309, #d97706, #f59e0b);
-        }
+        .banner-style-1 { background: linear-gradient(90deg, var(--primary), #4f46e5, var(--accent)); }
+        .banner-style-2 { background: linear-gradient(135deg, #1e1b4b, #312e81); border: 1px solid var(--accent); }
+        .banner-style-3 { background: linear-gradient(90deg, #b45309, #d97706, #f59e0b); }
 
         .banner-content {
             display: flex;
@@ -188,17 +143,8 @@
             z-index: 2;
         }
 
-        .banner-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-        }
-
-        .banner-sub {
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.9);
-        }
+        .banner-title { font-size: 0.85rem; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+        .banner-sub { font-size: 0.7rem; color: rgba(255,255,255,0.9); }
 
         /* Video Container */
         #player-wrapper {
@@ -229,11 +175,9 @@
             transition: filter 0.1s linear;
         }
 
-        .mirrored {
-            transform: scaleX(-1);
-        }
+        .mirrored { transform: scaleX(-1); }
 
-        /* Empty Screen Quick Library Overlay */
+        /* Empty Screen Auto-Save Gallery Card */
         #empty-state-box {
             position: absolute;
             display: flex;
@@ -243,13 +187,14 @@
             text-align: center;
             padding: 20px;
             z-index: 5;
+            max-width: 90%;
         }
 
         .primary-pill-btn {
             background: linear-gradient(45deg, var(--primary), var(--accent));
             border: none;
             color: #fff;
-            padding: 10px 20px;
+            padding: 11px 22px;
             border-radius: 25px;
             font-weight: 700;
             font-size: 0.9rem;
@@ -279,24 +224,9 @@
             pointer-events: none;
         }
 
-        #gesture-hud .material-icons-round {
-            font-size: 32px;
-            color: var(--accent);
-        }
-
-        .hud-bar-bg {
-            width: 100px;
-            height: 6px;
-            background: #333;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .hud-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            width: 50%;
-        }
+        #gesture-hud .material-icons-round { font-size: 32px; color: var(--accent); }
+        .hud-bar-bg { width: 100px; height: 6px; background: #333; border-radius: 4px; overflow: hidden; }
+        .hud-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 50%; }
 
         /* Audio Visualizer Placeholder */
         #audio-poster {
@@ -304,12 +234,14 @@
             display: none;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             color: var(--accent);
             z-index: 2;
+            padding: 20px;
+            text-align: center;
         }
         #audio-poster .material-icons-round {
-            font-size: 80px;
+            font-size: 84px;
             animation: pulse 2s infinite;
         }
 
@@ -318,7 +250,7 @@
             50% { transform: scale(1.1); opacity: 1; }
         }
 
-        /* YouTube-Style Live Voice & Subtitle Captions */
+        /* Live Captions Overlay */
         #caption-overlay {
             position: absolute;
             bottom: 14%;
@@ -350,7 +282,6 @@
             vertical-align: middle;
         }
 
-        /* Screen Lock Button */
         #unlock-btn {
             position: absolute;
             top: 20px;
@@ -364,7 +295,6 @@
             gap: 6px;
         }
 
-        /* Toast Notification */
         #toast {
             position: absolute;
             top: 16px;
@@ -407,11 +337,7 @@
             cursor: pointer;
         }
 
-        .time-text {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            min-width: 40px;
-        }
+        .time-text { font-size: 0.75rem; color: var(--text-muted); min-width: 40px; }
 
         .main-controls {
             display: flex;
@@ -433,7 +359,6 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
-        /* Scrollable Feature Strip */
         .feature-strip {
             display: flex;
             gap: 8px;
@@ -463,7 +388,7 @@
             color: var(--accent);
         }
 
-        /* Bottom Sheets / Modals */
+        /* Modals */
         .modal {
             position: fixed;
             bottom: 0;
@@ -541,7 +466,6 @@
             margin-bottom: 8px;
         }
 
-        /* Theme Color Swatch */
         .theme-card {
             padding: 10px;
             border-radius: 10px;
@@ -551,26 +475,34 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .theme-card.active {
-            border-color: var(--accent);
-        }
+        .theme-card.active { border-color: var(--accent); }
 
-        /* Playlist & Auto-Stored Library Item */
+        /* Saved Video & Music Item */
         .playlist-item {
-            padding: 10px;
+            padding: 10px 12px;
             background: var(--surface-light);
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 0.86rem;
-            gap: 8px;
+            gap: 10px;
         }
         .playlist-item.playing {
             border-left: 4px solid var(--primary);
-            color: var(--accent);
+            background: rgba(255, 46, 99, 0.14);
         }
+
+        .media-badge {
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .badge-video { background: rgba(255, 46, 99, 0.25); color: #ff6b8b; }
+        .badge-music { background: rgba(8, 217, 214, 0.25); color: #08d9d6; }
 
         .transcript-box {
             background: #0d0d12;
@@ -592,18 +524,8 @@
             align-items: center;
             padding: 10px 0;
         }
-        .eq-band {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .eq-band input[type="range"] {
-            writing-mode: bt-lr;
-            -webkit-appearance: slider-vertical;
-            width: 8px;
-            height: 90px;
-        }
+        .eq-band { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .eq-band input[type="range"] { writing-mode: bt-lr; -webkit-appearance: slider-vertical; width: 8px; height: 90px; }
 
         .ai-box {
             background: linear-gradient(135deg, #1b1b29, #132229);
@@ -620,6 +542,8 @@
 
     <!-- Hidden File Inputs -->
     <input type="file" id="media-input" accept="video/*,audio/*" multiple hidden>
+    <input type="file" id="music-only-input" accept="audio/*" multiple hidden>
+    <input type="file" id="video-only-input" accept="video/*" multiple hidden>
     <input type="file" id="sub-input" accept=".srt,.vtt" hidden>
     <input type="file" id="logo-input" accept="image/*" hidden>
     <input type="file" id="banner-img-input" accept="image/*" hidden>
@@ -639,26 +563,26 @@
             <button class="icon-btn" id="hdr-voice-btn" onclick="toggleVoiceToText()" title="Live Sound to Text">
                 <span class="material-icons-round" style="color: var(--accent);">mic</span>
             </button>
-            <button class="icon-btn" onclick="openModal('playlist-modal')" title="Auto-Stored Videos">
-                <span class="material-icons-round">video_library</span>
+            <button class="icon-btn" onclick="openModal('playlist-modal')" title="Saved Video & Music">
+                <span class="material-icons-round">library_music</span>
             </button>
             <button class="icon-btn" onclick="openModal('settings-modal')" title="All Settings">
                 <span class="material-icons-round">settings</span>
             </button>
-            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Add Gallery Media">
+            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Auto-Save Gallery Media">
                 <span class="material-icons-round">add_circle</span>
             </button>
         </div>
     </header>
 
-    <!-- Multiple Option Banner Bar -->
+    <!-- Dynamic Banner Strip -->
     <div id="banner-container">
         <div class="banner-box banner-style-1" id="active-banner" onclick="cycleBannerPreset()">
             <div class="banner-content">
                 <span class="material-icons-round" id="banner-icon">auto_awesome</span>
                 <div>
-                    <div class="banner-title" id="banner-title-display">VK PLAYER PRO — AI & HD MEDIA</div>
-                    <div class="banner-sub" id="banner-sub-display">Tap banner to switch style or customize</div>
+                    <div class="banner-title" id="banner-title-display">VK PLAYER PRO — AUTO VIDEO & MUSIC</div>
+                    <div class="banner-sub" id="banner-sub-display">Gallery video & songs auto-saved in app</div>
                 </div>
             </div>
             <span class="material-icons-round" style="font-size:18px; opacity:0.85;">swap_horiz</span>
@@ -669,16 +593,16 @@
     <div id="player-wrapper">
         <div id="toast">Notification</div>
 
-        <!-- Empty State Quick Start -->
+        <!-- Empty State Quick Auto-Save Start -->
         <div id="empty-state-box">
-            <span class="material-icons-round" style="font-size:56px; color:var(--accent);">movie_filter</span>
-            <p style="font-size:0.9rem; color:var(--text-muted);">गैलरी से वीडियो चुनें — ऐप में ऑटो-सेव (Auto Store) हो जाएगा</p>
+            <span class="material-icons-round" style="font-size:56px; color:var(--accent);">library_add</span>
+            <p style="font-size:0.9rem; color:var(--text-muted);">गैलरी से वीडियो या म्यूज़िक चुनें — ऐप में ऑटो-सेव हो जाएगा</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
                 <button class="primary-pill-btn" onclick="document.getElementById('media-input').click()">
-                    <span class="material-icons-round">folder_open</span> Select Video / Audio
+                    <span class="material-icons-round">folder_open</span> Add Video & Music
                 </button>
                 <button class="opt-btn" style="border-radius:25px; padding:10px 16px;" onclick="openModal('playlist-modal')">
-                    Saved Videos (<span id="empty-saved-count">0</span>)
+                    Saved Library (<span id="empty-saved-count">0</span>)
                 </button>
             </div>
         </div>
@@ -699,12 +623,13 @@
         <div id="aspect-box">
             <video id="video-player" playsinline></video>
             <div id="audio-poster">
-                <span class="material-icons-round">graphic_eq</span>
-                <p id="audio-title">Audio Mode Active</p>
+                <span class="material-icons-round">album</span>
+                <p id="audio-title" style="font-weight:bold; font-size:1rem;">Music Mode Active</p>
+                <span style="font-size:0.78rem; color:var(--text-muted);">Auto-Saved Audio Track</span>
             </div>
         </div>
 
-        <!-- YouTube-Style Live Voice & Subtitle Overlay -->
+        <!-- Live Voice & Subtitle Overlay -->
         <div id="caption-overlay"></div>
     </div>
 
@@ -729,21 +654,21 @@
             <button class="icon-btn" onclick="skip(10)">
                 <span class="material-icons-round">forward_10</span>
             </button>
-            <button class="icon-btn" onclick="playNext()" title="Next Video">
+            <button class="icon-btn" onclick="playNext()" title="Next Video / Song">
                 <span class="material-icons-round">skip_next</span>
             </button>
         </div>
 
         <!-- Feature Strip -->
         <div class="feature-strip">
+            <button class="chip active" onclick="openModal('playlist-modal')">
+                <span class="material-icons-round" style="font-size:16px;">library_music</span> Saved Media (<span id="chip-saved-count">0</span>)
+            </button>
             <button class="chip" onclick="openModal('theme-modal')">
                 <span class="material-icons-round" style="font-size:16px;">palette</span> BG Theme
             </button>
             <button class="chip" onclick="openModal('branding-modal')">
                 <span class="material-icons-round" style="font-size:16px;">verified</span> Logo & Banner
-            </button>
-            <button class="chip" onclick="openModal('playlist-modal')">
-                <span class="material-icons-round" style="font-size:16px;">video_library</span> Auto Videos (<span id="chip-saved-count">0</span>)
             </button>
             <button class="chip" id="chip-voice" onclick="toggleVoiceToText()">
                 <span class="material-icons-round" style="font-size:16px;">mic</span> <span id="voice-label">Sound Text</span>
@@ -784,7 +709,39 @@
         </div>
     </div>
 
-    <!-- MODAL A: MULTIPLE BACKGROUND THEMES -->
+    <!-- MODAL: AUTO-STORED VIDEO & MUSIC LIBRARY -->
+    <div class="modal" id="playlist-modal">
+        <div class="modal-header">
+            <h3>Auto-Saved Video & Music (<span id="queue-count">0</span>)</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+
+        <!-- Quick Add Buttons -->
+        <div class="grid-options" style="margin-bottom:10px;">
+            <button class="opt-btn" style="background:var(--primary); font-weight:bold;" onclick="document.getElementById('video-only-input').click()">
+                + Save Videos
+            </button>
+            <button class="opt-btn" style="background:var(--accent); color:#000; font-weight:bold;" onclick="document.getElementById('music-only-input').click()">
+                + Save Music
+            </button>
+            <button class="opt-btn" onclick="clearStoredMedia()">
+                Clear All
+            </button>
+        </div>
+
+        <!-- Filter Tabs: All / Videos / Music -->
+        <div class="grid-options" style="margin-bottom:12px;">
+            <button class="opt-btn selected" id="tab-all" onclick="filterLibrary('all', this)">All (<span id="cnt-all">0</span>)</button>
+            <button class="opt-btn" id="tab-video" onclick="filterLibrary('video', this)">Videos (<span id="cnt-video">0</span>)</button>
+            <button class="opt-btn" id="tab-music" onclick="filterLibrary('music', this)">Music (<span id="cnt-music">0</span>)</button>
+        </div>
+
+        <div id="playlist-container">
+            <p style="color:var(--text-muted); text-align:center; padding:20px;">No saved videos or music yet. Tap "+ Save Videos" or "+ Save Music" above.</p>
+        </div>
+    </div>
+
+    <!-- MODAL: MULTIPLE BACKGROUND THEMES -->
     <div class="modal" id="theme-modal">
         <div class="modal-header">
             <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--accent);">palette</span> Change Background Theme</h3>
@@ -815,17 +772,16 @@
         </div>
     </div>
 
-    <!-- MODAL B: LOGO & MULTIPLE BANNER SETTINGS -->
+    <!-- MODAL: LOGO & MULTIPLE BANNER SETTINGS -->
     <div class="modal" id="branding-modal">
         <div class="modal-header">
             <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">verified</span> Logo & Multi-Banner Setup</h3>
             <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
         </div>
 
-        <!-- Logo Customization -->
         <div class="setting-row">
             <div class="setting-row-top">
-                <strong>1. App Logo & Name (लोगो लगाएं)</strong>
+                <strong>1. App Logo & Name</strong>
             </div>
             <input type="text" id="brand-name-input" class="text-input" placeholder="App Name (e.g. VK PLAYER)" value="VK PLAYER" oninput="updateBrandName(this.value)">
             <div style="display:flex; gap:8px;">
@@ -838,10 +794,9 @@
             </div>
         </div>
 
-        <!-- Banner Multiple Options -->
         <div class="setting-row">
             <div class="setting-row-top">
-                <strong>2. Multiple Banner Options (बैनर लगाएं)</strong>
+                <strong>2. Multiple Banner Options</strong>
                 <label style="font-size:0.8rem;"><input type="checkbox" id="banner-toggle" checked onchange="toggleBannerVisibility(this.checked)"> Show Banner</label>
             </div>
 
@@ -851,8 +806,8 @@
                 <button class="opt-btn" onclick="applyBannerStyle(3, this)">Royal Gold</button>
             </div>
 
-            <input type="text" id="banner-title-input" class="text-input" placeholder="Banner Heading Text" value="VK PLAYER PRO — AI & HD MEDIA" oninput="updateBannerText()">
-            <input type="text" id="banner-sub-input" class="text-input" placeholder="Banner Sub-text" value="Tap banner to switch style or customize" oninput="updateBannerText()">
+            <input type="text" id="banner-title-input" class="text-input" placeholder="Banner Heading Text" value="VK PLAYER PRO — AUTO VIDEO & MUSIC" oninput="updateBannerText()">
+            <input type="text" id="banner-sub-input" class="text-input" placeholder="Banner Sub-text" value="Gallery video & songs auto-saved in app" oninput="updateBannerText()">
 
             <div style="display:flex; gap:8px; margin-top:4px;">
                 <button class="opt-btn" style="flex:1; background:var(--accent); color:#000; font-weight:bold;" onclick="document.getElementById('banner-img-input').click()">
@@ -865,26 +820,7 @@
         </div>
     </div>
 
-    <!-- MODAL C: AUTO-STORED VIDEOS & GALLERY LIBRARY -->
-    <div class="modal" id="playlist-modal">
-        <div class="modal-header">
-            <h3>Auto-Stored Video Library (<span id="queue-count">0</span>)</h3>
-            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
-        </div>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <button class="opt-btn" style="flex:1; background:var(--primary); font-weight:bold;" onclick="document.getElementById('media-input').click()">
-                + Add & Auto-Store Videos
-            </button>
-            <button class="opt-btn" onclick="clearStoredVideos()">
-                Clear Storage
-            </button>
-        </div>
-        <div id="playlist-container">
-            <p style="color:var(--text-muted); text-align:center; padding:20px;">No auto-stored videos yet. Tap "+ Add & Auto-Store Videos" above.</p>
-        </div>
-    </div>
-
-    <!-- MODAL 0: ALL SETTINGS -->
+    <!-- MODAL: ALL SETTINGS -->
     <div class="modal" id="settings-modal">
         <div class="modal-header">
             <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">settings</span> All Player Settings</h3>
@@ -934,7 +870,7 @@
         </button>
     </div>
 
-    <!-- MODAL 1: Speed & Pitch -->
+    <!-- MODAL: Speed & Pitch -->
     <div class="modal" id="speed-modal">
         <div class="modal-header">
             <h3>Speed & Pitch Control (0.5x - 5.0x)</h3>
@@ -958,7 +894,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: YouTube Style Sound-to-Text Captions -->
+    <!-- MODAL: YouTube Style Sound-to-Text Captions -->
     <div class="modal" id="caption-modal">
         <div class="modal-header">
             <h3>YouTube Style Sound-to-Text & CC</h3>
@@ -1003,7 +939,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: 5-Band Equalizer -->
+    <!-- MODAL: 5-Band Equalizer -->
     <div class="modal" id="eq-modal">
         <div class="modal-header">
             <h3>5-Band Audio Equalizer</h3>
@@ -1038,7 +974,7 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Sleep Timer -->
+    <!-- MODAL: Sleep Timer -->
     <div class="modal" id="sleep-modal">
         <div class="modal-header">
             <h3>Sleep Timer</h3>
@@ -1054,7 +990,7 @@
         </div>
     </div>
 
-    <!-- MODAL 6: VK AI Assistant -->
+    <!-- MODAL: VK AI Assistant -->
     <div class="modal" id="ai-modal">
         <div class="modal-header">
             <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--accent);">auto_awesome</span> VK AI Smart Engine</h3>
@@ -1063,11 +999,11 @@
         <div class="grid-options" style="grid-template-columns: 1fr 1fr;">
             <button class="opt-btn" onclick="runAI('captions')">AI Sound-to-Text (Hi)</button>
             <button class="opt-btn" onclick="runAI('enhance')">AI Night & Audio Boost</button>
-            <button class="opt-btn" onclick="runAI('summary')">AI Scene & Media Info</button>
+            <button class="opt-btn" onclick="runAI('summary')">AI Saved Media Report</button>
             <button class="opt-btn" onclick="runAI('translate')">Switch Language Hi↔En</button>
         </div>
         <div class="ai-box" id="ai-output">
-            <strong>VK AI Ready:</strong> Select a video from your gallery and choose an AI enhancement above.
+            <strong>VK AI Ready:</strong> Select a video or song from your gallery and choose an AI enhancement above.
         </div>
     </div>
 
@@ -1078,6 +1014,7 @@
         const playerWrapper = document.getElementById('player-wrapper');
         let playlist = [];
         let currentIndex = 0;
+        let currentFilter = 'all'; // 'all', 'video', 'music'
 
         let currentBrightness = 100;
         let currentVolume = 100;
@@ -1101,7 +1038,215 @@
         }
 
         // ==========================================
-        // 1. MULTIPLE BACKGROUND THEMES & WALLPAPER
+        // 1. AUTO-SAVE GALLERY VIDEO & MUSIC (IndexedDB)
+        // ==========================================
+        let db = null;
+        function initMediaDB() {
+            const request = indexedDB.open('VKPlayerMediaDB', 2);
+            request.onupgradeneeded = (e) => {
+                const database = e.target.result;
+                if (!database.objectStoreNames.contains('media')) {
+                    database.createObjectStore('media', { keyPath: 'id', autoIncrement: true });
+                }
+            };
+            request.onsuccess = (e) => {
+                db = e.target.result;
+                loadAutoSavedMedia(false);
+            };
+        }
+
+        function detectMediaCategory(file) {
+            if (file.type && file.type.startsWith('audio')) return 'music';
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (['mp3', 'wav', 'aac', 'm4a', 'ogg', 'flac'].includes(ext)) return 'music';
+            return 'video';
+        }
+
+        function saveGalleryFilesAuto(files) {
+            if (!db || !files.length) return;
+            const tx = db.transaction('media', 'readwrite');
+            const store = tx.objectStore('media');
+            let vCount = 0, mCount = 0;
+
+            files.forEach(file => {
+                const category = detectMediaCategory(file);
+                if (category === 'music') mCount++;
+                else vCount++;
+
+                store.add({
+                    name: file.name,
+                    type: file.type,
+                    category: category,
+                    size: file.size,
+                    blob: file,
+                    addedAt: Date.now()
+                });
+            });
+
+            tx.oncomplete = () => {
+                loadAutoSavedMedia(true);
+                showToast(`Auto-Saved: ${vCount} Video(s), ${mCount} Music!`);
+            };
+        }
+
+        function loadAutoSavedMedia(autoPlayLatest = false) {
+            if (!db) return;
+            const tx = db.transaction('media', 'readonly');
+            const store = tx.objectStore('media');
+            const req = store.getAll();
+            req.onsuccess = () => {
+                const items = req.result || [];
+                playlist = items.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    type: item.type,
+                    category: item.category || detectMediaCategory(item),
+                    fileObj: item.blob
+                }));
+                updateSavedCounts();
+                renderPlaylist();
+
+                if (autoPlayLatest && playlist.length > 0) {
+                    loadTrack(playlist.length - 1);
+                } else if (!video.src && playlist.length > 0) {
+                    const lastId = parseInt(localStorage.getItem('vk_last_media_id'));
+                    const foundIdx = playlist.findIndex(p => p.id === lastId);
+                    prepareTrackWithoutAutoplay(foundIdx >= 0 ? foundIdx : 0);
+                }
+            };
+        }
+
+        function prepareTrackWithoutAutoplay(index) {
+            if (index < 0 || index >= playlist.length) return;
+            currentIndex = index;
+            const item = playlist[index];
+            video.src = URL.createObjectURL(item.fileObj);
+            document.getElementById('empty-state-box').style.display = 'none';
+            const isMusic = item.category === 'music';
+            document.getElementById('audio-poster').style.display = isMusic ? 'flex' : 'none';
+            document.getElementById('audio-title').innerText = item.name;
+            renderPlaylist();
+        }
+
+        function deleteStoredItem(id, event) {
+            event.stopPropagation();
+            if (!db) return;
+            const tx = db.transaction('media', 'readwrite');
+            tx.objectStore('media').delete(id);
+            tx.oncomplete = () => {
+                loadAutoSavedMedia(false);
+                showToast("Removed from Saved Library");
+            };
+        }
+
+        function clearStoredMedia() {
+            if (!db) return;
+            const tx = db.transaction('media', 'readwrite');
+            tx.objectStore('media').clear();
+            tx.oncomplete = () => {
+                playlist = [];
+                video.pause();
+                video.removeAttribute('src');
+                document.getElementById('empty-state-box').style.display = 'flex';
+                document.getElementById('audio-poster').style.display = 'none';
+                updateSavedCounts();
+                renderPlaylist();
+                showToast("All Saved Video & Music Cleared");
+            };
+        }
+
+        function updateSavedCounts() {
+            const total = playlist.length;
+            const vTotal = playlist.filter(i => i.category === 'video').length;
+            const mTotal = playlist.filter(i => i.category === 'music').length;
+
+            document.getElementById('queue-count').innerText = total;
+            document.getElementById('empty-saved-count').innerText = total;
+            document.getElementById('chip-saved-count').innerText = total;
+            document.getElementById('cnt-all').innerText = total;
+            document.getElementById('cnt-video').innerText = vTotal;
+            document.getElementById('cnt-music').innerText = mTotal;
+        }
+
+        function filterLibrary(cat, btnEl) {
+            currentFilter = cat;
+            document.querySelectorAll('#tab-all, #tab-video, #tab-music').forEach(b => b.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            renderPlaylist();
+        }
+
+        // Gallery File Listeners (All, Video Only, Music Only)
+        ['media-input', 'video-only-input', 'music-only-input'].forEach(inputId => {
+            document.getElementById(inputId).addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                if (!files.length) return;
+                saveGalleryFilesAuto(files);
+                initAudioContext();
+                e.target.value = '';
+            });
+        });
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlist-container');
+            const filtered = playlist
+                .map((item, originalIdx) => ({ ...item, originalIdx }))
+                .filter(item => currentFilter === 'all' || item.category === currentFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No saved ${currentFilter === 'all' ? 'videos or music' : currentFilter} yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach((item) => {
+                const isPlaying = item.originalIdx === currentIndex;
+                const isMusic = item.category === 'music';
+                const div = document.createElement('div');
+                div.className = `playlist-item ${isPlaying ? 'playing' : ''}`;
+                div.innerHTML = `
+                    <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <span class="media-badge ${isMusic ? 'badge-music' : 'badge-video'}">${isMusic ? '🎵 Music' : '🎬 Video'}</span>
+                        <span style="margin-left:6px;">${item.name}</span>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="material-icons-round" style="color:var(--accent);">play_circle</span>
+                        <span class="material-icons-round" style="color:var(--primary); font-size:18px;" onclick="deleteStoredItem(${item.id}, event)">delete</span>
+                    </div>
+                `;
+                div.onclick = () => { loadTrack(item.originalIdx); closeModals(); };
+                container.appendChild(div);
+            });
+        }
+
+        function loadTrack(index) {
+            if (index < 0 || index >= playlist.length) return;
+            currentIndex = index;
+            const item = playlist[index];
+            localStorage.setItem('vk_last_media_id', item.id);
+            video.src = URL.createObjectURL(item.fileObj);
+            document.getElementById('empty-state-box').style.display = 'none';
+
+            const isMusic = item.category === 'music';
+            document.getElementById('audio-poster').style.display = isMusic ? 'flex' : 'none';
+            document.getElementById('audio-title').innerText = item.name;
+
+            video.play();
+            updatePlayIcon();
+            renderPlaylist();
+            showToast(`${isMusic ? '🎵' : '🎬'} Playing: ${item.name.substring(0, 22)}...`);
+        }
+
+        function playNext() {
+            if (playlist.length > 0) {
+                loadTrack((currentIndex + 1) % playlist.length);
+            } else {
+                showToast("Saved library is empty");
+            }
+        }
+        video.addEventListener('ended', playNext);
+
+        // ==========================================
+        // 2. BACKGROUND THEMES, LOGO & BANNERS
         // ==========================================
         function setAppTheme(themeClass, cardEl) {
             document.body.className = themeClass;
@@ -1129,9 +1274,6 @@
             showToast("Background Photo Removed");
         }
 
-        // ==========================================
-        // 2. CUSTOM LOGO & MULTIPLE BANNER SYSTEM
-        // ==========================================
         document.getElementById('logo-input').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -1166,7 +1308,7 @@
 
         let currentBannerStyle = 1;
         const bannerPresets = [
-            { style: 1, title: "VK PLAYER PRO — AI & HD MEDIA", sub: "Tap banner to switch style or customize", icon: "auto_awesome" },
+            { style: 1, title: "VK PLAYER PRO — AUTO VIDEO & MUSIC", sub: "Gallery video & songs auto-saved in app", icon: "auto_awesome" },
             { style: 2, title: "FOCUS & STUDY MODE — 0.5x TO 5x SPEED", sub: "Live Hindi & English Voice Captions Active", icon: "school" },
             { style: 3, title: "CINEMA BASS & 200% SOUND BOOSTER", sub: "Swipe Right for Sound, Left for Brightness", icon: "graphic_eq" }
         ];
@@ -1182,8 +1324,7 @@
 
         function applyBannerStyle(styleNum, btnEl) {
             currentBannerStyle = styleNum;
-            const box = document.getElementById('active-banner');
-            box.className = `banner-box banner-style-${styleNum}`;
+            document.getElementById('active-banner').className = `banner-box banner-style-${styleNum}`;
             if (btnEl) {
                 document.querySelectorAll('#branding-modal .grid-options .opt-btn').forEach(b => b.classList.remove('selected'));
                 btnEl.classList.add('selected');
@@ -1224,151 +1365,7 @@
         }
 
         // ==========================================
-        // 3. AUTO-STORE VIDEO LIBRARY (IndexedDB)
-        // ==========================================
-        let db = null;
-        function initMediaDB() {
-            const request = indexedDB.open('VKPlayerMediaDB', 1);
-            request.onupgradeneeded = (e) => {
-                const database = e.target.result;
-                if (!database.objectStoreNames.contains('videos')) {
-                    database.createObjectStore('videos', { keyPath: 'id', autoIncrement: true });
-                }
-            };
-            request.onsuccess = (e) => {
-                db = e.target.result;
-                loadAutoStoredVideos();
-            };
-        }
-
-        function saveFilesToAutoStore(files) {
-            if (!db) return;
-            const tx = db.transaction('videos', 'readwrite');
-            const store = tx.objectStore('videos');
-            files.forEach(file => {
-                store.add({
-                    name: file.name,
-                    type: file.type,
-                    size: file.size,
-                    blob: file,
-                    addedAt: Date.now()
-                });
-            });
-            tx.oncomplete = () => {
-                loadAutoStoredVideos(true);
-                showToast(`${files.length} Video(s) Auto-Stored!`);
-            };
-        }
-
-        function loadAutoStoredVideos(autoPlayLatest = false) {
-            if (!db) return;
-            const tx = db.transaction('videos', 'readonly');
-            const store = tx.objectStore('videos');
-            const req = store.getAll();
-            req.onsuccess = () => {
-                const items = req.result || [];
-                playlist = items.map(item => ({
-                    id: item.id,
-                    name: item.name,
-                    type: item.type,
-                    fileObj: item.blob
-                }));
-                updateSavedCounts();
-                renderPlaylist();
-                if (autoPlayLatest && playlist.length > 0) {
-                    loadTrack(playlist.length - 1);
-                }
-            };
-        }
-
-        function deleteStoredVideo(id, event) {
-            event.stopPropagation();
-            if (!db) return;
-            const tx = db.transaction('videos', 'readwrite');
-            tx.objectStore('videos').delete(id);
-            tx.oncomplete = () => {
-                loadAutoStoredVideos(false);
-                showToast("Video Removed from Storage");
-            };
-        }
-
-        function clearStoredVideos() {
-            if (!db) return;
-            const tx = db.transaction('videos', 'readwrite');
-            tx.objectStore('videos').clear();
-            tx.oncomplete = () => {
-                playlist = [];
-                updateSavedCounts();
-                renderPlaylist();
-                showToast("Auto-Stored Library Cleared");
-            };
-        }
-
-        function updateSavedCounts() {
-            document.getElementById('queue-count').innerText = playlist.length;
-            document.getElementById('empty-saved-count').innerText = playlist.length;
-            document.getElementById('chip-saved-count').innerText = playlist.length;
-        }
-
-        document.getElementById('media-input').addEventListener('change', (e) => {
-            const files = Array.from(e.target.files);
-            if (!files.length) return;
-            saveFilesToAutoStore(files);
-            initAudioContext();
-        });
-
-        function renderPlaylist() {
-            const container = document.getElementById('playlist-container');
-            if (playlist.length === 0) {
-                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No auto-stored videos yet. Tap "+ Add & Auto-Store Videos" above.</p>`;
-                return;
-            }
-            container.innerHTML = '';
-            playlist.forEach((item, idx) => {
-                const div = document.createElement('div');
-                div.className = `playlist-item ${idx === currentIndex ? 'playing' : ''}`;
-                div.innerHTML = `
-                    <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                        <strong>${idx + 1}.</strong> ${item.name}
-                    </div>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                        <span class="material-icons-round" style="color:var(--accent);">play_circle</span>
-                        <span class="material-icons-round" style="color:var(--primary); font-size:18px;" onclick="deleteStoredVideo(${item.id}, event)">delete</span>
-                    </div>
-                `;
-                div.onclick = () => { loadTrack(idx); closeModals(); };
-                container.appendChild(div);
-            });
-        }
-
-        function loadTrack(index) {
-            if (index < 0 || index >= playlist.length) return;
-            currentIndex = index;
-            const item = playlist[index];
-            video.src = URL.createObjectURL(item.fileObj);
-            document.getElementById('empty-state-box').style.display = 'none';
-
-            const isAudio = item.type && item.type.startsWith('audio');
-            document.getElementById('audio-poster').style.display = isAudio ? 'flex' : 'none';
-            document.getElementById('audio-title').innerText = item.name;
-
-            video.play();
-            updatePlayIcon();
-            renderPlaylist();
-            showToast(`Playing: ${item.name.substring(0, 22)}...`);
-        }
-
-        function playNext() {
-            if (playlist.length > 0) {
-                loadTrack((currentIndex + 1) % playlist.length);
-            } else {
-                showToast("Queue is empty");
-            }
-        }
-        video.addEventListener('ended', playNext);
-
-        // ==========================================
-        // 4. LIVE SOUND-TO-TEXT ENGINE
+        // 3. LIVE SOUND-TO-TEXT ENGINE
         // ==========================================
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = null;
@@ -1455,7 +1452,7 @@
         }
 
         // ==========================================
-        // 5. BRIGHTNESS, VOLUME & TOUCH SWIPES
+        // 4. BRIGHTNESS, VOLUME & TOUCH SWIPES
         // ==========================================
         function applyVideoFilters() {
             let filterStr = `brightness(${currentBrightness}%)`;
@@ -1539,7 +1536,7 @@
         }, { passive: true });
 
         // ==========================================
-        // 6. STANDARD PLAYER CONTROLS & RESTORE
+        // 5. PLAYBACK, SPEED, EQ & RESTORE
         // ==========================================
         function togglePlay() {
             if (!video.src) {
@@ -1842,8 +1839,9 @@
                 applyEQPreset([6, 3, 4, 3, 5]);
                 out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter + 140% Sound Boost & Clear Voice EQ चालू किया गया।`;
             } else if (feature === 'summary') {
-                const dur = isNaN(video.duration) ? "00:00" : formatTime(video.duration);
-                out.innerHTML = `<strong>AI Media Analysis:</strong><br>• File: ${fileName}<br>• Stored Videos: ${playlist.length}<br>• Duration: ${dur}`;
+                const vCount = playlist.filter(i => i.category === 'video').length;
+                const mCount = playlist.filter(i => i.category === 'music').length;
+                out.innerHTML = `<strong>AI Saved Library Report:</strong><br>• Current: ${fileName}<br>• Auto-Saved Videos: ${vCount}<br>• Auto-Saved Music: ${mCount}`;
             } else if (feature === 'translate') {
                 const nextLang = speechLang === 'hi-IN' ? 'en-IN' : 'hi-IN';
                 setSpeechLanguage(nextLang, document.getElementById(nextLang === 'hi-IN' ? 'lang-hi' : 'lang-en'));
@@ -1851,7 +1849,6 @@
             }
         }
 
-        // Restore Saved Themes, Logo, Banner & Auto-Stored Videos on App Load
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('vk_theme');
             if (savedTheme) document.body.className = savedTheme;
