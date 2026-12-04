@@ -3,22 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VK Player Pro - YouTube Style</title>
+    <title>VK Player</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-amoled: #000000;
-            --surface-dark: #121212;
-            --card-dark: #1e1e1e;
-            --accent: #00e5ff;
+            --bg-main: #000000;
+            --surface: #121212;
+            --card: #1e1e1e;
             --text-main: #ffffff;
             --text-muted: #aaaaaa;
-            --cap-color: #ffeb3b;
-            --cap-size: 16px;
+            --border-color: #242424;
+            --accent: #00e5ff;
+            --accent-text: #000000;
+        }
+
+        body.theme-light {
+            --bg-main: #f5f6f8;
+            --surface: #ffffff;
+            --card: #eceef2;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --border-color: #dcdfe5;
+            --accent: #0284c7;
+            --accent-text: #ffffff;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; }
-        body { background-color: var(--bg-amoled); color: var(--text-main); overflow-x: hidden; }
+        body { background-color: var(--bg-main); color: var(--text-main); overflow-x: hidden; transition: background-color 0.25s, color 0.25s; }
 
         /* Night Color Filter Overlay */
         #nightFilterOverlay {
@@ -41,19 +52,36 @@
         /* MINIMAL TOP APP HEADER */
         .app-header {
             display: flex; align-items: center; justify-content: space-between;
-            background: var(--surface-dark); padding: 10px 12px;
-            border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 500;
+            background: var(--surface); padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 500;
         }
         .brand { font-weight: 800; font-size: 16px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
         .header-actions { display: flex; gap: 8px; }
         .h-btn {
-            background: var(--card-dark); border: 1px solid #333; color: #fff;
+            background: var(--card); border: 1px solid var(--border-color); color: var(--text-main);
             padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
             display: flex; align-items: center; gap: 5px;
         }
-        .h-btn.active { background: var(--accent); color: #000; font-weight: bold; }
 
-        /* VIDEO PLAYER CONTAINER (YouTube Style Inside Top Controls + Gesture Zones) */
+        /* YOUTUBE LINK INPUT BAR */
+        .yt-link-bar {
+            display: flex; gap: 6px; padding: 8px 10px;
+            background: var(--surface); border-bottom: 1px solid var(--border-color);
+        }
+        .yt-link-input {
+            flex: 1; background: var(--card); color: var(--text-main);
+            border: 1px solid var(--border-color); border-radius: 6px;
+            padding: 7px 10px; font-size: 13px; outline: none; user-select: text;
+        }
+        .yt-link-input:focus { border-color: var(--accent); }
+        .yt-play-btn {
+            background: var(--accent); color: var(--accent-text);
+            border: none; border-radius: 6px; padding: 0 14px;
+            font-size: 12px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+        }
+
+        /* VIDEO PLAYER CONTAINER */
         .player-container {
             position: relative; width: 100%; background: #000;
             aspect-ratio: 16 / 9; display: flex; justify-content: center; align-items: center;
@@ -63,13 +91,15 @@
         .player-container.ratio-18-9 { aspect-ratio: 18 / 9; }
         .player-container.rotated { transform: rotate(90deg); width: 100vh; height: 100vw; position: fixed; top: 0; left: 0; z-index: 900; }
 
-        video {
-            width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s;
+        video, iframe.yt-frame {
+            width: 100%; height: 100%; border: none; transition: transform 0.3s;
         }
+        video { object-fit: contain; }
         video.fit-fill { object-fit: fill; }
         video.fit-cover { object-fit: cover; }
         video.fit-original { object-fit: none; }
         video.mirrored { transform: scaleX(-1); }
+        iframe.yt-frame { display: none; position: absolute; top: 0; left: 0; z-index: 15; }
 
         /* YOUTUBE-STYLE TOP BAR INSIDE VIDEO PLAYER */
         .yt-video-top-bar {
@@ -84,25 +114,23 @@
         }
         .yt-top-scroll::-webkit-scrollbar { display: none; }
         .yt-chip {
-            background: rgba(20, 20, 20, 0.78); border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(20, 20, 20, 0.82); border: 1px solid rgba(255,255,255,0.22);
             color: #fff; padding: 5px 9px; border-radius: 999px; font-size: 11px;
             cursor: pointer; display: flex; align-items: center; gap: 4px; white-space: nowrap;
         }
-        .yt-chip.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
+        .yt-chip.active { background: var(--accent); color: var(--accent-text); font-weight: bold; border-color: var(--accent); }
 
         /* Left/Right Gesture Zones for Brightness & Sound */
         .gesture-layer {
             position: absolute; top: 38px; bottom: 38px; left: 0; width: 100%;
             display: flex; z-index: 30;
         }
-        .gesture-left, .gesture-right {
-            flex: 1; height: 100%;
-        }
+        .gesture-left, .gesture-right { flex: 1; height: 100%; }
 
         /* Center Play/Pause Indicator */
         .center-play-badge {
             position: absolute; z-index: 45; pointer-events: none;
-            background: rgba(0,0,0,0.65); color: #fff;
+            background: rgba(0,0,0,0.68); color: #fff;
             width: 54px; height: 54px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-size: 22px; opacity: 0; transition: opacity 0.2s;
@@ -112,7 +140,7 @@
         /* Volume / Brightness HUD Toast inside Video */
         .hud-toast {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.82); border: 1px solid var(--accent);
+            background: rgba(0, 0, 0, 0.85); border: 1px solid var(--accent);
             color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px;
             font-weight: bold; z-index: 70; display: none; pointer-events: none;
         }
@@ -125,45 +153,21 @@
         .audio-overlay i { font-size: 44px; margin-bottom: 6px; animation: beat 1s infinite alternate; }
         @keyframes beat { from { transform: scale(1); } to { transform: scale(1.15); } }
 
-        /* YOUTUBE STYLE CAPTIONS ON SCREEN */
-        .yt-caption-overlay {
-            position: absolute; bottom: 44px; left: 5%; width: 90%;
-            text-align: center; pointer-events: none; z-index: 55; display: none;
-        }
-        .yt-caption-text {
-            display: inline-block; background: rgba(0, 0, 0, 0.82);
-            color: var(--cap-color); font-size: var(--cap-size);
-            padding: 4px 10px; border-radius: 4px; font-weight: 500;
-            line-height: 1.35; text-shadow: 1px 1px 2px #000;
-        }
-
         /* OTHER CONTROLS BELOW PLAYER */
         .below-controls {
             display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px;
-            background: #0d0d0d; border-bottom: 1px solid #222; scrollbar-width: none;
+            background: var(--surface); border-bottom: 1px solid var(--border-color); scrollbar-width: none;
         }
         .below-controls::-webkit-scrollbar { display: none; }
         .b-btn {
-            background: var(--card-dark); border: 1px solid #2c2c2c; color: #eee;
+            background: var(--card); border: 1px solid var(--border-color); color: var(--text-main);
             padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
             display: flex; align-items: center; gap: 5px; white-space: nowrap;
         }
         .b-btn i { color: var(--accent); }
 
-        /* FULL VIDEO SOUND WITH TIMESTAMP TRANSCRIPT */
-        .transcript-panel {
-            background: var(--surface-dark); margin: 8px; padding: 10px;
-            border-radius: 8px; border: 1px solid #2a2a2a; max-height: 125px; overflow-y: auto;
-        }
-        .transcript-header {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 12px; color: var(--accent); margin-bottom: 6px; font-weight: bold;
-        }
-        .transcript-line { font-size: 13px; margin-bottom: 4px; border-bottom: 1px dashed #222; padding-bottom: 3px; }
-        .t-time { color: #00e5ff; font-family: monospace; margin-right: 6px; font-weight: bold; }
-
         /* NAVIGATION TABS */
-        .nav-tabs { display: flex; background: var(--surface-dark); border-top: 1px solid #222; border-bottom: 1px solid #222; }
+        .nav-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border-color); }
         .nav-tab { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; color: var(--text-muted); cursor: pointer; }
         .nav-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
 
@@ -171,7 +175,7 @@
         .list-area { padding: 10px; padding-bottom: 70px; }
         .media-card {
             display: flex; justify-content: space-between; align-items: center;
-            background: var(--card-dark); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+            background: var(--card); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer;
         }
         .media-left { display: flex; align-items: center; gap: 12px; overflow: hidden; }
         .media-left i { font-size: 22px; color: var(--accent); }
@@ -180,33 +184,39 @@
 
         /* MODALS */
         .modal {
-            position: fixed; bottom: 0; left: 0; width: 100%; background: #181818;
-            border-top: 2px solid var(--accent); border-radius: 16px 16px 0 0;
-            padding: 18px; z-index: 1000; display: none; box-shadow: 0 -5px 25px rgba(0,0,0,0.9);
+            position: fixed; bottom: 0; left: 0; width: 100%; background: var(--surface);
+            color: var(--text-main); border-top: 2px solid var(--accent); border-radius: 16px 16px 0 0;
+            padding: 18px; z-index: 1000; display: none; box-shadow: 0 -5px 25px rgba(0,0,0,0.65);
             max-height: 82vh; overflow-y: auto;
         }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .modal-title { font-size: 16px; font-weight: bold; color: var(--accent); }
-        .close-modal { background: #333; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+        .close-modal { background: var(--card); color: var(--text-main); border: 1px solid var(--border-color); padding: 5px 10px; border-radius: 5px; cursor: pointer; }
 
-        .control-row { margin-bottom: 12px; }
-        .control-row label { display: block; font-size: 12px; color: #ccc; margin-bottom: 5px; }
+        .control-row { margin-bottom: 14px; }
+        .control-row label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
         input[type="range"] { width: 100%; accent-color: var(--accent); }
         select, .action-btn {
-            background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 8px 12px;
-            border-radius: 6px; font-size: 13px; cursor: pointer;
+            background: var(--card); color: var(--text-main); border: 1px solid var(--border-color);
+            padding: 8px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
         }
-        .action-btn.primary { background: var(--accent); color: #000; font-weight: bold; border: none; }
+        .action-btn.primary { background: var(--accent); color: var(--accent-text); font-weight: bold; border: none; }
+
+        .perm-box {
+            background: var(--card); border: 1px solid var(--border-color);
+            padding: 10px; border-radius: 8px; margin-bottom: 12px;
+        }
+        .perm-status { font-size: 12px; color: var(--accent); margin-top: 6px; }
 
         /* SCREEN LOCK OVERLAY */
         #screenLockOverlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.4); z-index: 9500; display: none;
+            background: rgba(0,0,0,0.45); z-index: 9500; display: none;
             justify-content: flex-start; align-items: flex-start; padding: 20px;
         }
         .unlock-btn {
-            background: rgba(0,0,0,0.8); color: var(--accent); border: 2px solid var(--accent);
-            padding: 10px 15px; border-radius: 50px; font-size: 16px; cursor: pointer;
+            background: rgba(0,0,0,0.85); color: var(--accent); border: 2px solid var(--accent);
+            padding: 10px 15px; border-radius: 50px; font-size: 15px; cursor: pointer;
         }
 
         #storagePicker { display: none; }
@@ -219,31 +229,33 @@
 
     <!-- MINIMAL APP HEADER -->
     <div class="app-header">
-        <div class="brand"><i class="fas fa-play-circle"></i> VK Player</div>
+        <div class="brand"><i class="fas fa-play-circle"></i> <span data-i18n="appName">VK Player</span></div>
         <div class="header-actions">
-            <button class="h-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> फाइलें</button>
-            <button class="h-btn" onclick="openModal('settingsModal')"><i class="fas fa-cog"></i> सेटिंग्स</button>
+            <button class="h-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> <span data-i18n="filesBtn">फाइलें</span></button>
+            <button class="h-btn" onclick="openModal('settingsModal')"><i class="fas fa-cog"></i> <span data-i18n="settingsBtn">सेटिंग्स</span></button>
         </div>
+    </div>
+
+    <!-- YOUTUBE / STREAM LINK BAR -->
+    <div class="yt-link-bar">
+        <input type="text" class="yt-link-input" id="ytUrlInput" data-i18n-placeholder="ytPlaceholder" placeholder="YouTube लिंक यहाँ पेस्ट करें...">
+        <button class="yt-play-btn" onclick="playFromUrl()"><i class="fab fa-youtube"></i> <span data-i18n="playLinkBtn">चलाएं</span></button>
     </div>
 
     <input type="file" id="storagePicker" accept="video/*,audio/*" multiple onchange="handleFiles(event)">
 
     <!-- VIDEO PLAYER WITH YOUTUBE-STYLE TOP BAR & GESTURES -->
     <div class="player-container" id="playerBox">
-        <!-- YouTube Style Inside Top Bar -->
         <div class="yt-video-top-bar">
             <div class="yt-top-scroll">
                 <button class="yt-chip active" id="topPlayChip" onclick="togglePlayPause()">
                     <i class="fas fa-pause" id="topPlayIcon"></i> <span id="topPlayLabel">Pause</span>
                 </button>
-                <button class="yt-chip" id="btnCC" onclick="openModal('ccModal')">
-                    <i class="fas fa-closed-captioning"></i> CC/भाषा
-                </button>
                 <button class="yt-chip" onclick="openModal('speedModal')">
                     <i class="fas fa-tachometer-alt"></i> <span id="topSpeedVal">1.0x</span>
                 </button>
                 <button class="yt-chip" onclick="toggleRotation()">
-                    <i class="fas fa-sync-alt"></i> रोटेट
+                    <i class="fas fa-sync-alt"></i> <span data-i18n="rotateBtn">रोटेट</span>
                 </button>
                 <button class="yt-chip" onclick="cycleScreenFit()">
                     <i class="fas fa-expand"></i> <span id="fitLabel">Fit</span>
@@ -252,12 +264,11 @@
                     <i class="fas fa-tv"></i> <span id="ratioLabel">16:9</span>
                 </button>
                 <button class="yt-chip" id="btnNight" onclick="toggleNightMode()">
-                    <i class="fas fa-moon"></i> Night
+                    <i class="fas fa-moon"></i> <span data-i18n="nightBtn">Night</span>
                 </button>
             </div>
         </div>
 
-        <!-- Left = Brightness Swipe, Right = Volume Swipe, Tap = Play/Pause -->
         <div class="gesture-layer" id="gestureLayer">
             <div class="gesture-left" id="gestureLeft"></div>
             <div class="gesture-right" id="gestureRight"></div>
@@ -267,55 +278,39 @@
             <i class="fas fa-play" id="centerPlayIcon"></i>
         </div>
 
-        <div class="hud-toast" id="hudToast">ब्राइटनेस: 100%</div>
+        <div class="hud-toast" id="hudToast">Brightness: 100%</div>
 
         <video id="vkVideo" controls playsinline></video>
-        
+        <iframe class="yt-frame" id="ytIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
         <div class="audio-overlay" id="audioUI">
             <i class="fas fa-compact-disc fa-spin"></i>
-            <div id="audioTrackName" style="font-weight:bold; font-size:15px;">ऑडियो प्लेयर</div>
-            <small style="color:#aaa;">Background Play सक्रिय</small>
-        </div>
-
-        <!-- YouTube Style Captions -->
-        <div class="yt-caption-overlay" id="ytCaptionBox">
-            <span class="yt-caption-text" id="ytCaptionText">CC चालू है...</span>
+            <div id="audioTrackName" style="font-weight:bold; font-size:15px;">Audio Player</div>
+            <small style="color:#aaa;" data-i18n="bgActive">Background Play सक्रिय</small>
         </div>
     </div>
 
     <!-- OTHER PLAYER FEATURES BELOW VIDEO -->
     <div class="below-controls">
-        <button class="b-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i> Next</button>
-        <button class="b-btn" onclick="openModal('eqModal')"><i class="fas fa-sliders-h"></i> Equalizer</button>
-        <button class="b-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i> Mirror</button>
+        <button class="b-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i> <span data-i18n="nextBtn">Next</span></button>
+        <button class="b-btn" onclick="openModal('eqModal')"><i class="fas fa-sliders-h"></i> <span data-i18n="eqBtn">Equalizer</span></button>
+        <button class="b-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i> <span data-i18n="mirrorBtn">Mirror</span></button>
         <button class="b-btn" id="btnAB" onclick="handleABRepeat()"><i class="fas fa-redo"></i> <span id="abLabel">A-B Off</span></button>
-        <button class="b-btn" id="btnSleep" onclick="openModal('sleepModal')"><i class="fas fa-clock"></i> <span id="sleepLabel">Sleep Timer</span></button>
-        <button class="b-btn" onclick="openModal('aiModal')"><i class="fas fa-robot"></i> AI</button>
-        <button class="b-btn" onclick="lockScreen()"><i class="fas fa-lock"></i> Lock</button>
-    </div>
-
-    <!-- FULL VIDEO SOUND WITH TIMESTAMP TRANSCRIPT -->
-    <div class="transcript-panel">
-        <div class="transcript-header">
-            <span><i class="fas fa-wave-square"></i> लाइव साउंड टेक्स्ट (समय के साथ) — भाषा: <span id="activeLangBadge">हिंदी</span></span>
-            <button class="action-btn" style="padding:2px 8px; font-size:11px;" onclick="clearTranscript()">साफ़ करें</button>
-        </div>
-        <div id="transcriptLog">
-            <div style="font-size:12px; color:#777;">ऊपर CC/भाषा से कैप्शन चालू करें: आवाज़ समय के साथ यहाँ दिखेगी...</div>
-        </div>
+        <button class="b-btn" id="btnSleep" onclick="openModal('sleepModal')"><i class="fas fa-clock"></i> <span id="sleepLabel" data-i18n="timerBtn">Sleep Timer</span></button>
+        <button class="b-btn" onclick="lockScreen()"><i class="fas fa-lock"></i> <span data-i18n="lockBtn">Lock</span></button>
     </div>
 
     <!-- TABS: ALL FILES / FOLDERS -->
     <div class="nav-tabs">
-        <div class="nav-tab active" id="tabAll" onclick="switchView('all')"><i class="fas fa-film"></i> सभी फाइलें (<span id="countAll">0</span>)</div>
-        <div class="nav-tab" id="tabFolders" onclick="switchView('folders')"><i class="fas fa-folder"></i> फ़ोल्डर व्यू</div>
+        <div class="nav-tab active" id="tabAll" onclick="switchView('all')"><i class="fas fa-film"></i> <span data-i18n="allFilesTab">सभी फाइलें</span> (<span id="countAll">0</span>)</div>
+        <div class="nav-tab" id="tabFolders" onclick="switchView('folders')"><i class="fas fa-folder"></i> <span data-i18n="foldersTab">फ़ोल्डर व्यू</span></div>
     </div>
 
     <!-- MEDIA LIST -->
     <div class="list-area" id="mediaList">
-        <div style="text-align:center; padding:30px; color:#777;">
+        <div style="text-align:center; padding:30px; color:var(--text-muted);">
             <i class="fas fa-folder-plus" style="font-size:36px; margin-bottom:10px; color:var(--accent);"></i>
-            <p>ऊपर <b>"फाइलें"</b> पर क्लिक करके फोन स्टोरेज से वीडियो और गाने चुनें।</p>
+            <p data-i18n="emptyHint">ऊपर "फाइलें" पर क्लिक करें या YouTube लिंक डालकर चलाएं।</p>
         </div>
     </div>
 
@@ -324,11 +319,11 @@
     <!-- 1. Speed & Pitch Modal -->
     <div class="modal" id="speedModal">
         <div class="modal-header">
-            <span class="modal-title">स्पीड और पिच (0.5x - 5.0x)</span>
-            <button class="close-modal" onclick="closeModal('speedModal')">बंद करें</button>
+            <span class="modal-title" data-i18n="speedTitle">स्पीड और पिच (0.5x - 5.0x)</span>
+            <button class="close-modal" onclick="closeModal('speedModal')" data-i18n="closeBtn">बंद करें</button>
         </div>
         <div class="control-row">
-            <label>प्लेबैक स्पीड: <b id="speedDisplay" style="color:var(--accent);">1.0x</b></label>
+            <label><span data-i18n="playbackSpeedLbl">प्लेबैक स्पीड</span>: <b id="speedDisplay" style="color:var(--accent);">1.0x</b></label>
             <input type="range" id="speedSlider" min="0.5" max="5.0" step="0.1" value="1.0" oninput="setPlaybackSpeed(this.value)">
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
@@ -340,126 +335,94 @@
             <button class="action-btn" onclick="setPlaybackSpeed(5.0)">5.0x</button>
         </div>
         <div class="control-row">
-            <label><input type="checkbox" id="preservePitchCheck" checked onchange="togglePitchPreserve()"> पिच सुरक्षित रखें (Preserve Pitch)</label>
+            <label><input type="checkbox" id="preservePitchCheck" checked onchange="togglePitchPreserve()"> <span data-i18n="preservePitchLbl">पिच सुरक्षित रखें (Preserve Pitch)</span></label>
         </div>
     </div>
 
-    <!-- 2. YouTube Captions & Language Modal -->
-    <div class="modal" id="ccModal">
-        <div class="modal-header">
-            <span class="modal-title">YouTube स्टाइल कैप्शन व भाषा</span>
-            <button class="close-modal" onclick="closeModal('ccModal')">बंद करें</button>
-        </div>
-        <div class="control-row" style="display:flex; gap:8px;">
-            <button class="action-btn primary" style="flex:1;" id="toggleCapBtn" onclick="toggleCaptions()">कैप्शन चालू करें (ON)</button>
-            <button class="action-btn" onclick="insertSampleCaption()">टेस्ट कैप्शन</button>
-        </div>
-        <div class="control-row">
-            <label>भाषा चुनें (Language):</label>
-            <select id="capLangSelect" style="width:100%;" onchange="changeCaptionLang()">
-                <option value="hi-IN">हिंदी (Hindi - भारत)</option>
-                <option value="en-US">अंग्रेज़ी (English - US)</option>
-                <option value="en-IN">हिंग्लिश / भारतीय अंग्रेज़ी (English - India)</option>
-            </select>
-        </div>
-        <div class="control-row">
-            <label>टेक्स्ट का रंग (Caption Color):</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="action-btn" style="background:#ffeb3b; color:#000;" onclick="setCapColor('#ffeb3b')">पीला</button>
-                <button class="action-btn" style="background:#ffffff; color:#000;" onclick="setCapColor('#ffffff')">सफ़ेद</button>
-                <button class="action-btn" style="background:#00e5ff; color:#000;" onclick="setCapColor('#00e5ff')">नीला</button>
-                <button class="action-btn" style="background:#76ff03; color:#000;" onclick="setCapColor('#76ff03')">हरा</button>
-            </div>
-        </div>
-        <div class="control-row">
-            <label>टेक्स्ट साइज़ (Text Size): <span id="capSizeVal">16px</span></label>
-            <input type="range" min="12" max="28" value="16" oninput="setCapSize(this.value)">
-        </div>
-        <div id="ccStatusNote" style="font-size:11px; color:#00e5ff;">स्थिति: कैप्शन बंद है</div>
-    </div>
-
-    <!-- 3. Equalizer Modal -->
+    <!-- 2. Equalizer Modal -->
     <div class="modal" id="eqModal">
         <div class="modal-header">
-            <span class="modal-title">ऑडियो इक्वलाइज़र (Equalizer)</span>
-            <button class="close-modal" onclick="closeModal('eqModal')">बंद करें</button>
+            <span class="modal-title" data-i18n="eqTitle">ऑडियो इक्वलाइज़र (Equalizer)</span>
+            <button class="close-modal" onclick="closeModal('eqModal')" data-i18n="closeBtn">बंद करें</button>
         </div>
         <div class="control-row">
-            <label>Bass (60Hz - भारी आवाज़): <span id="bassVal">0 dB</span></label>
+            <label>Bass (60Hz): <span id="bassVal">0 dB</span></label>
             <input type="range" min="-15" max="15" value="0" oninput="setEQ('bass', this.value)">
         </div>
         <div class="control-row">
-            <label>Mid (1kHz - वोकल/आवाज़): <span id="midVal">0 dB</span></label>
+            <label>Mid (1kHz): <span id="midVal">0 dB</span></label>
             <input type="range" min="-15" max="15" value="0" oninput="setEQ('mid', this.value)">
         </div>
         <div class="control-row">
-            <label>Treble (8kHz - साफ़ झंकार): <span id="trebleVal">0 dB</span></label>
+            <label>Treble (8kHz): <span id="trebleVal">0 dB</span></label>
             <input type="range" min="-15" max="15" value="0" oninput="setEQ('treble', this.value)">
         </div>
     </div>
 
-    <!-- 4. Sleep Timer Modal -->
+    <!-- 3. Sleep Timer Modal -->
     <div class="modal" id="sleepModal">
         <div class="modal-header">
-            <span class="modal-title">स्लीप टाइमर (Sleep Timer)</span>
-            <button class="close-modal" onclick="closeModal('sleepModal')">बंद करें</button>
+            <span class="modal-title" data-i18n="timerTitle">स्लीप टाइमर (Sleep Timer)</span>
+            <button class="close-modal" onclick="closeModal('sleepModal')" data-i18n="closeBtn">बंद करें</button>
         </div>
-        <p style="font-size:12px; color:#aaa; margin-bottom:10px;">चुने गए समय के बाद वीडियो/गाना अपने आप बंद हो जाएगा:</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="action-btn" onclick="setSleepTimer(10)">10 मिनट</button>
-            <button class="action-btn" onclick="setSleepTimer(20)">20 मिनट</button>
-            <button class="action-btn" onclick="setSleepTimer(30)">30 मिनट</button>
-            <button class="action-btn" onclick="setSleepTimer(60)">1 घंटा</button>
-            <button class="action-btn" style="background:#ff4757;" onclick="setSleepTimer(0)">Timer OFF</button>
+            <button class="action-btn" onclick="setSleepTimer(10)">10m</button>
+            <button class="action-btn" onclick="setSleepTimer(20)">20m</button>
+            <button class="action-btn" onclick="setSleepTimer(30)">30m</button>
+            <button class="action-btn" onclick="setSleepTimer(60)">60m</button>
+            <button class="action-btn" style="background:#ff4757; color:#fff;" onclick="setSleepTimer(0)">OFF</button>
         </div>
     </div>
 
-    <!-- 5. AI Smart Features Modal -->
-    <div class="modal" id="aiModal">
-        <div class="modal-header">
-            <span class="modal-title"><i class="fas fa-robot"></i> VK AI असिस्टेंट</span>
-            <button class="close-modal" onclick="closeModal('aiModal')">बंद करें</button>
-        </div>
-        <p style="font-size:12px; color:#ccc; margin-bottom:10px;">AI लाइव कैप्शन से मुख्य बातें निकालें और ट्रांसक्रिप्ट डाउनलोड करें:</p>
-        <div style="display:flex; gap:10px; margin-bottom:10px;">
-            <button class="action-btn primary" onclick="generateAISummary()">AI सारांश (Summary) बनाएं</button>
-            <button class="action-btn" onclick="downloadTranscript()">टेक्स्ट सेव करें (.txt)</button>
-        </div>
-        <div id="aiResultBox" style="background:#111; padding:10px; border-radius:6px; font-size:13px; color:#00e5ff; min-height:50px;">
-            AI तैयार है। पहले CC चालू करके वीडियो चलाएं...
-        </div>
-    </div>
-
-    <!-- 6. App Settings Modal -->
+    <!-- 4. App Settings Modal (Language, Theme, Storage & Microphone Permissions) -->
     <div class="modal" id="settingsModal">
         <div class="modal-header">
-            <span class="modal-title">VK Player सेटिंग्स</span>
-            <button class="close-modal" onclick="closeModal('settingsModal')">बंद करें</button>
+            <span class="modal-title" data-i18n="settingsTitle">सेटिंग्स (Settings)</span>
+            <button class="close-modal" onclick="closeModal('settingsModal')" data-i18n="closeBtn">बंद करें</button>
         </div>
-        <div class="control-row">
-            <label><input type="checkbox" id="autoNextCheck" checked> वीडियो खत्म होने पर अगला वीडियो अपने आप चलाएं (Auto Next)</label>
+
+        <div class="perm-box">
+            <label data-i18n="permSectionLbl">अनुमतियाँ (Storage & Microphone):</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <button class="action-btn primary" onclick="requestStoragePermission()"><i class="fas fa-sd-card"></i> <span data-i18n="storagePermBtn">Storage Permission</span></button>
+                <button class="action-btn primary" onclick="requestMicrophonePermission()"><i class="fas fa-microphone"></i> <span data-i18n="micPermBtn">Microphone Permission</span></button>
+            </div>
+            <div class="perm-status" id="permStatusText">Storage / Microphone: Ready</div>
         </div>
+
         <div class="control-row">
-            <label><input type="checkbox" id="bgPlayCheck" checked> बैकग्राउंड प्ले (Background Audio Play) चालू रखें</label>
-        </div>
-        <div class="control-row">
-            <label>ऐप थीम रंग (Accent Color):</label>
-            <select onchange="document.documentElement.style.setProperty('--accent', this.value)">
-                <option value="#00e5ff">Cyan Blue (डिफ़ॉल्ट)</option>
-                <option value="#ffeb3b">Neon Yellow</option>
-                <option value="#ff4081">Pink Rose</option>
-                <option value="#76ff03">Matrix Green</option>
+            <label data-i18n="langLbl">भाषा (Language):</label>
+            <select id="appLangSelect" style="width:100%;" onchange="applyLanguage(this.value)">
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="en">English</option>
             </select>
+        </div>
+
+        <div class="control-row">
+            <label data-i18n="themeLbl">थीम (Theme):</label>
+            <select id="appThemeSelect" style="width:100%;" onchange="applyTheme(this.value)">
+                <option value="dark">Dark</option>
+                <option value="white">White</option>
+                <option value="system">System</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <label><input type="checkbox" id="autoNextCheck" checked> <span data-i18n="autoNextLbl">अगला वीडियो अपने आप चलाएं (Auto Next)</span></label>
+        </div>
+        <div class="control-row">
+            <label><input type="checkbox" id="bgPlayCheck" checked> <span data-i18n="bgPlayLbl">बैकग्राउंड प्ले (Background Play)</span></label>
         </div>
     </div>
 
     <!-- SCREEN LOCK OVERLAY -->
     <div id="screenLockOverlay">
-        <button class="unlock-btn" onclick="unlockScreen()"><i class="fas fa-unlock"></i> अनलॉक करें</button>
+        <button class="unlock-btn" onclick="unlockScreen()"><i class="fas fa-unlock"></i> <span data-i18n="unlockBtn">अनलॉक करें</span></button>
     </div>
 
     <script>
         const video = document.getElementById('vkVideo');
+        const ytIframe = document.getElementById('ytIframe');
         const playerBox = document.getElementById('playerBox');
         const audioUI = document.getElementById('audioUI');
         const audioTrackName = document.getElementById('audioTrackName');
@@ -473,9 +436,186 @@
         let mediaFiles = [];
         let currentIndex = -1;
         let currentView = 'all';
+        let isYouTubeMode = false;
+        let currentLang = 'hi';
 
-        // TOP PLAY / PAUSE BUTTON & SYNC
+        // STORAGE & MICROPHONE PERMISSION TRIGGERS
+        function requestStoragePermission() {
+            document.getElementById('permStatusText').innerText = 'Storage: Opening file picker / permission...';
+            pickFiles();
+        }
+
+        async function requestMicrophonePermission() {
+            const statusEl = document.getElementById('permStatusText');
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    stream.getTracks().forEach(t => t.stop());
+                    statusEl.innerText = 'Microphone: Allowed / Active';
+                } catch (err) {
+                    statusEl.innerText = 'Microphone: Permission requested / check App settings';
+                }
+            } else {
+                statusEl.innerText = 'Microphone: Check APK manifest RECORD_AUDIO';
+            }
+        }
+
+        // TRANSLATIONS (Hindi & English)
+        const i18n = {
+            hi: {
+                appName: 'VK Player',
+                filesBtn: 'फाइलें',
+                settingsBtn: 'सेटिंग्स',
+                ytPlaceholder: 'YouTube लिंक यहाँ पेस्ट करें...',
+                playLinkBtn: 'चलाएं',
+                rotateBtn: 'रोटेट',
+                nightBtn: 'Night',
+                bgActive: 'Background Play सक्रिय',
+                nextBtn: 'Next',
+                eqBtn: 'Equalizer',
+                mirrorBtn: 'Mirror',
+                timerBtn: 'Sleep Timer',
+                lockBtn: 'Lock',
+                allFilesTab: 'सभी फाइलें',
+                foldersTab: 'फ़ोल्डर व्यू',
+                emptyHint: 'ऊपर "फाइलें" पर क्लिक करें या YouTube लिंक डालकर चलाएं।',
+                speedTitle: 'स्पीड और पिच (0.5x - 5.0x)',
+                playbackSpeedLbl: 'प्लेबैक स्पीड',
+                preservePitchLbl: 'पिच सुरक्षित रखें (Preserve Pitch)',
+                eqTitle: 'ऑडियो इक्वलाइज़र (Equalizer)',
+                timerTitle: 'स्लीप टाइमर (Sleep Timer)',
+                settingsTitle: 'सेटिंग्स (Settings)',
+                permSectionLbl: 'अनुमतियाँ (Storage & Microphone):',
+                storagePermBtn: 'Storage Permission',
+                micPermBtn: 'Microphone Permission',
+                langLbl: 'भाषा (Language):',
+                themeLbl: 'थीम (Theme):',
+                autoNextLbl: 'अगला वीडियो अपने आप चलाएं (Auto Next)',
+                bgPlayLbl: 'बैकग्राउंड प्ले (Background Play)',
+                unlockBtn: 'अनलॉक करें',
+                closeBtn: 'बंद करें',
+                playWord: 'Play',
+                pauseWord: 'Pause',
+                brightPrefix: 'ब्राइटनेस',
+                volPrefix: 'साउंड'
+            },
+            en: {
+                appName: 'VK Player',
+                filesBtn: 'Files',
+                settingsBtn: 'Settings',
+                ytPlaceholder: 'Paste YouTube link here...',
+                playLinkBtn: 'Play',
+                rotateBtn: 'Rotate',
+                nightBtn: 'Night',
+                bgActive: 'Background Play Active',
+                nextBtn: 'Next',
+                eqBtn: 'Equalizer',
+                mirrorBtn: 'Mirror',
+                timerBtn: 'Sleep Timer',
+                lockBtn: 'Lock',
+                allFilesTab: 'All Files',
+                foldersTab: 'Folder View',
+                emptyHint: 'Tap "Files" above or paste a YouTube link to play.',
+                speedTitle: 'Speed & Pitch (0.5x - 5.0x)',
+                playbackSpeedLbl: 'Playback Speed',
+                preservePitchLbl: 'Preserve Pitch',
+                eqTitle: 'Audio Equalizer',
+                timerTitle: 'Sleep Timer',
+                settingsTitle: 'Settings',
+                permSectionLbl: 'Permissions (Storage & Microphone):',
+                storagePermBtn: 'Storage Permission',
+                micPermBtn: 'Microphone Permission',
+                langLbl: 'Language:',
+                themeLbl: 'Theme:',
+                autoNextLbl: 'Auto Next Video',
+                bgPlayLbl: 'Background Play',
+                unlockBtn: 'Unlock',
+                closeBtn: 'Close',
+                playWord: 'Play',
+                pauseWord: 'Pause',
+                brightPrefix: 'Brightness',
+                volPrefix: 'Volume'
+            }
+        };
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            localStorage.setItem('vk_lang', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.innerText = i18n[lang][key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+            });
+            syncPlayButtonUI();
+        }
+
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        function applyTheme(themeMode) {
+            localStorage.setItem('vk_theme', themeMode);
+            let effectiveDark = true;
+            if (themeMode === 'white') {
+                effectiveDark = false;
+            } else if (themeMode === 'system') {
+                effectiveDark = systemDarkQuery.matches;
+            }
+            document.body.classList.toggle('theme-light', !effectiveDark);
+        }
+
+        systemDarkQuery.addEventListener('change', () => {
+            if (localStorage.getItem('vk_theme') === 'system') {
+                applyTheme('system');
+            }
+        });
+
+        const savedLang = localStorage.getItem('vk_lang') || 'hi';
+        const savedTheme = localStorage.getItem('vk_theme') || 'dark';
+        document.getElementById('appLangSelect').value = savedLang;
+        document.getElementById('appThemeSelect').value = savedTheme;
+        applyLanguage(savedLang);
+        applyTheme(savedTheme);
+
+        function extractYouTubeId(url) {
+            const regExp = /^.*(?:youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]{11}).*/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function playFromUrl() {
+            const rawUrl = document.getElementById('ytUrlInput').value.trim();
+            if (!rawUrl) return;
+
+            const ytId = extractYouTubeId(rawUrl);
+            if (ytId) {
+                isYouTubeMode = true;
+                video.pause();
+                audioUI.style.display = 'none';
+                ytIframe.style.display = 'block';
+                ytIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0`;
+                topPlayIcon.className = 'fas fa-pause';
+                topPlayLabel.innerText = i18n[currentLang].pauseWord;
+            } else {
+                isYouTubeMode = false;
+                ytIframe.style.display = 'none';
+                ytIframe.src = '';
+                audioUI.style.display = 'none';
+                video.src = rawUrl;
+                video.play().catch(() => {});
+            }
+        }
+
         function togglePlayPause(showBadge = false) {
+            if (isYouTubeMode) {
+                const isPlaying = topPlayIcon.classList.contains('fa-pause');
+                topPlayIcon.className = isPlaying ? 'fas fa-play' : 'fas fa-pause';
+                topPlayLabel.innerText = isPlaying ? i18n[currentLang].playWord : i18n[currentLang].pauseWord;
+                if (showBadge) triggerCenterBadge(isPlaying ? 'fa-play' : 'fa-pause');
+                return;
+            }
+
             if (!video.src) {
                 if (mediaFiles.length > 0) {
                     playTrack(0);
@@ -500,24 +640,24 @@
         }
 
         function syncPlayButtonUI() {
+            if (isYouTubeMode) return;
             if (video.paused) {
                 topPlayIcon.className = 'fas fa-play';
-                topPlayLabel.innerText = 'Play';
+                topPlayLabel.innerText = i18n[currentLang].playWord;
             } else {
                 topPlayIcon.className = 'fas fa-pause';
-                topPlayLabel.innerText = 'Pause';
+                topPlayLabel.innerText = i18n[currentLang].pauseWord;
             }
         }
 
         video.addEventListener('play', syncPlayButtonUI);
         video.addEventListener('pause', syncPlayButtonUI);
 
-        // ON-SCREEN TAP PLAY/PAUSE + LEFT BRIGHTNESS / RIGHT SOUND SWIPE
         let touchStartY = 0;
         let touchStartX = 0;
         let isSwiping = false;
         let swipeSide = null;
-        let currentBrightness = 1.0; // 0.2 to 1.0
+        let currentBrightness = 1.0;
 
         function showHudToast(msg) {
             hudToast.innerText = msg;
@@ -537,7 +677,7 @@
         function handleGestureMove(e) {
             if (!swipeSide) return;
             const pt = e.touches ? e.touches[0] : e;
-            const dy = touchStartY - pt.clientY; // positive = swipe up
+            const dy = touchStartY - pt.clientY;
             const dx = Math.abs(pt.clientX - touchStartX);
 
             if (Math.abs(dy) > 10 && Math.abs(dy) > dx) {
@@ -545,17 +685,15 @@
                 const delta = dy / 140;
 
                 if (swipeSide === 'left') {
-                    // Brightness control (0.25 to 1.0)
                     currentBrightness = Math.min(1.0, Math.max(0.25, currentBrightness + delta * 0.25));
                     brightnessOverlay.style.opacity = (1.0 - currentBrightness) * 0.75;
-                    showHudToast('ब्राइटनेस: ' + Math.round(currentBrightness * 100) + '%');
+                    showHudToast(`${i18n[currentLang].brightPrefix}: ${Math.round(currentBrightness * 100)}%`);
                     touchStartY = pt.clientY;
                 } else if (swipeSide === 'right') {
-                    // Sound / Volume control (0.0 to 1.0)
                     video.muted = false;
                     let nextVol = Math.min(1.0, Math.max(0.0, video.volume + delta * 0.35));
                     video.volume = nextVol;
-                    showHudToast('साउंड: ' + Math.round(nextVol * 100) + '%');
+                    showHudToast(`${i18n[currentLang].volPrefix}: ${Math.round(nextVol * 100)}%`);
                     touchStartY = pt.clientY;
                 }
             }
@@ -563,7 +701,6 @@
 
         function handleGestureEnd() {
             if (!isSwiping && swipeSide) {
-                // Single tap toggles Play/Pause without interrupting playback
                 togglePlayPause(true);
             }
             swipeSide = null;
@@ -580,13 +717,11 @@
         leftZone.addEventListener('touchend', handleGestureEnd);
         rightZone.addEventListener('touchend', handleGestureEnd);
 
-        // Mouse support for desktop testing
         leftZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'left'));
         rightZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'right'));
         window.addEventListener('mousemove', handleGestureMove);
         window.addEventListener('mouseup', handleGestureEnd);
 
-        // 1. FILE & FOLDER PICKER
         function pickFiles() {
             document.getElementById('storagePicker').click();
         }
@@ -613,6 +748,10 @@
 
         function playTrack(index) {
             if (index < 0 || index >= mediaFiles.length) return;
+            isYouTubeMode = false;
+            ytIframe.style.display = 'none';
+            ytIframe.src = '';
+
             currentIndex = index;
             const item = mediaFiles[index];
             
@@ -630,7 +769,7 @@
             if ('mediaSession' in navigator) {
                 navigator.mediaSession.metadata = new MediaMetadata({
                     title: item.name,
-                    artist: 'VK Player Pro',
+                    artist: 'VK Player',
                     album: item.folder
                 });
                 navigator.mediaSession.setActionHandler('nexttrack', playNextVideo);
@@ -645,7 +784,7 @@
         });
 
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && document.getElementById('bgPlayCheck').checked && !video.paused) {
+            if (document.hidden && document.getElementById('bgPlayCheck').checked && !video.paused && !isYouTubeMode) {
                 video.play().catch(() => {});
             }
         });
@@ -656,7 +795,6 @@
             playTrack(next);
         }
 
-        // 2. FILE & FOLDER VIEW RENDER
         function switchView(view) {
             currentView = view;
             document.getElementById('tabAll').classList.toggle('active', view === 'all');
@@ -701,7 +839,7 @@
                                     <i class="fas ${item.isAudio ? 'fa-music' : 'fa-file-video'}"></i>
                                     <div class="media-title">${item.name}</div>
                                 </div>
-                                <span style="font-size:11px; color:#888;">${item.size}</span>
+                                <span style="font-size:11px; color:var(--text-muted);">${item.size}</span>
                             </div>
                         `;
                     });
@@ -709,7 +847,6 @@
             }
         }
 
-        // 3. SPEED & PITCH
         function setPlaybackSpeed(val) {
             const speed = parseFloat(val);
             video.playbackRate = speed;
@@ -722,7 +859,6 @@
             video.preservesPitch = document.getElementById('preservePitchCheck').checked;
         }
 
-        // 4. SCREEN FIT, RATIO, ROTATION, MIRROR, NIGHT COLOR
         const fitModes = ['contain', 'fill', 'cover', 'original'];
         const fitNames = ['Fit', 'Fill', 'Stretch', 'Original'];
         let fitIdx = 0;
@@ -760,7 +896,6 @@
             btn.classList.toggle('active', !isOn);
         }
 
-        // 5. A-B REPEAT
         let pointA = null, pointB = null;
         function handleABRepeat() {
             const label = document.getElementById('abLabel');
@@ -781,10 +916,9 @@
             }
         });
 
-        // 6. REAL WEB AUDIO EQUALIZER
         let audioCtx, bassFilter, midFilter, trebleFilter, eqConnected = false;
         function initAudioEQ() {
-            if (eqConnected) return;
+            if (eqConnected || isYouTubeMode) return;
             try {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContext();
@@ -814,180 +948,20 @@
             if (band === 'treble' && trebleFilter) { trebleFilter.gain.value = val; document.getElementById('trebleVal').innerText = val + ' dB'; }
         }
 
-        // 7. STABLE CC & LANGUAGE (No Mic On/Off Flicker Loop)
-        let recognition = null;
-        let captionsActive = false;
-        let fullTranscript = [];
-        const langLabels = {
-            'hi-IN': 'हिंदी',
-            'en-US': 'English (US)',
-            'en-IN': 'Hinglish / India'
-        };
-
-        function startStableRecognition() {
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRec) {
-                document.getElementById('ccStatusNote').innerText = 'स्थिति: On-Screen Caption Mode चालू (टेस्ट कैप्शन इस्तेमाल करें)';
-                return;
-            }
-            if (recognition) {
-                try { recognition.abort(); } catch (e) {}
-                recognition = null;
-            }
-            recognition = new SpeechRec();
-            recognition.lang = document.getElementById('capLangSelect').value;
-            recognition.continuous = true;
-            recognition.interimResults = true;
-
-            recognition.onresult = (event) => {
-                let liveText = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
-                    const text = event.results[i][0].transcript;
-                    liveText += text;
-                    if (event.results[i].isFinal) {
-                        addTranscriptWithTime(text.trim());
-                    }
-                }
-                if (liveText.trim()) {
-                    document.getElementById('ytCaptionText').innerText = liveText.trim();
-                }
-            };
-
-            recognition.onerror = (err) => {
-                // Do NOT restart immediately in a loop to avoid mic flicker
-                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन बॉक्स सक्रिय (' + (err.error || 'Ready') + ')';
-            };
-
-            try {
-                recognition.start();
-                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन चालू है (' + langLabels[recognition.lang] + ')';
-            } catch (e) {
-                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन बॉक्स सक्रिय';
-            }
-        }
-
-        function stopStableRecognition() {
-            if (recognition) {
-                try { recognition.stop(); } catch (e) {}
-                recognition = null;
-            }
-        }
-
-        function formatVideoTime(sec) {
-            const m = Math.floor(sec / 60).toString().padStart(2, '0');
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
-        function addTranscriptWithTime(text) {
-            if (!text) return;
-            const timeStr = formatVideoTime(video.currentTime);
-            fullTranscript.push(`[${timeStr}] ${text}`);
-            
-            const log = document.getElementById('transcriptLog');
-            if (fullTranscript.length === 1) log.innerHTML = '';
-            log.innerHTML += `<div class="transcript-line"><span class="t-time">[${timeStr}]</span>${text}</div>`;
-            log.scrollTop = log.scrollHeight;
-        }
-
-        function clearTranscript() {
-            fullTranscript = [];
-            document.getElementById('transcriptLog').innerHTML = '<div style="font-size:12px; color:#777;">ट्रांसक्रिप्ट साफ़ कर दिया गया है।</div>';
-        }
-
-        function toggleCaptions() {
-            captionsActive = !captionsActive;
-            const box = document.getElementById('ytCaptionBox');
-            const btn = document.getElementById('btnCC');
-            const toggleBtn = document.getElementById('toggleCapBtn');
-            const note = document.getElementById('ccStatusNote');
-
-            if (captionsActive) {
-                box.style.display = 'block';
-                btn.classList.add('active');
-                toggleBtn.innerText = 'कैप्शन बंद करें (OFF)';
-                const langVal = document.getElementById('capLangSelect').value;
-                document.getElementById('ytCaptionText').innerText =
-                    langVal === 'hi-IN' ? 'लाइव हिंदी कैप्शन चालू है...' :
-                    langVal === 'en-US' ? 'Live English captions active...' :
-                    'Live Hinglish captions active...';
-                startStableRecognition();
-            } else {
-                box.style.display = 'none';
-                btn.classList.remove('active');
-                toggleBtn.innerText = 'कैप्शन चालू करें (ON)';
-                note.innerText = 'स्थिति: कैप्शन बंद है';
-                stopStableRecognition();
-            }
-        }
-
-        function changeCaptionLang() {
-            const langVal = document.getElementById('capLangSelect').value;
-            document.getElementById('activeLangBadge').innerText = langLabels[langVal] || langVal;
-            if (captionsActive) {
-                startStableRecognition();
-                insertSampleCaption();
-            }
-        }
-
-        function insertSampleCaption() {
-            if (!captionsActive) {
-                toggleCaptions();
-            }
-            const langVal = document.getElementById('capLangSelect').value;
-            const sample =
-                langVal === 'hi-IN' ? 'यह VK Player का लाइव हिंदी कैप्शन है।' :
-                langVal === 'en-US' ? 'This is VK Player live English caption.' :
-                'Yeh VK Player ka live Hinglish caption chal raha hai.';
-            document.getElementById('ytCaptionText').innerText = sample;
-            addTranscriptWithTime(sample);
-        }
-
-        function setCapColor(color) {
-            document.documentElement.style.setProperty('--cap-color', color);
-        }
-
-        function setCapSize(size) {
-            document.documentElement.style.setProperty('--cap-size', size + 'px');
-            document.getElementById('capSizeVal').innerText = size + 'px';
-        }
-
-        // 8. AI SUMMARY & DOWNLOAD
-        function generateAISummary() {
-            const resBox = document.getElementById('aiResultBox');
-            if (fullTranscript.length === 0) {
-                resBox.innerText = "अभी तक कोई साउंड टेक्स्ट रिकॉर्ड नहीं हुआ है। पहले CC चालू करें या 'टेस्ट कैप्शन' दबाएं।";
-                return;
-            }
-            const combined = fullTranscript.join(' ');
-            const words = combined.split(' ').length;
-            resBox.innerHTML = `<b>AI सारांश (${words} शब्द विश्लेषण):</b><br>मुख्य बिंदु: ${fullTranscript.slice(0, 3).join(' | ')} ...`;
-        }
-
-        function downloadTranscript() {
-            if (fullTranscript.length === 0) { alert('सेव करने के लिए कोई टेक्स्ट नहीं है।'); return; }
-            const blob = new Blob([fullTranscript.join('\n')], { type: 'text/plain' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'VK_Player_Transcript.txt';
-            a.click();
-        }
-
-        // 9. SLEEP TIMER & LOCK & MODALS
         let sleepTimeout = null;
         function setSleepTimer(mins) {
             clearTimeout(sleepTimeout);
             const label = document.getElementById('sleepLabel');
             if (mins === 0) {
-                label.innerText = 'Sleep Timer';
+                label.innerText = i18n[currentLang].timerBtn;
                 closeModal('sleepModal');
                 return;
             }
             label.innerText = mins + 'm';
             sleepTimeout = setTimeout(() => {
                 video.pause();
-                label.innerText = 'Sleep Timer';
-                alert('स्लीप टाइमर पूरा हुआ: प्लेबैक रोक दिया गया है।');
+                ytIframe.src = '';
+                label.innerText = i18n[currentLang].timerBtn;
             }, mins * 60000);
             closeModal('sleepModal');
         }
