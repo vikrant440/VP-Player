@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
-  <title>StreamTube Pro - AMOLED Player</title>
+  <title>V Player - AMOLED Video & Stream App</title>
   <style>
     :root {
       --bg-black: #000000;
@@ -61,6 +61,7 @@
       padding: 3px 9px;
       border-radius: 7px;
       font-size: 0.95rem;
+      font-weight: 800;
     }
 
     .search-box {
@@ -390,8 +391,8 @@
   <!-- Top Header -->
   <header>
     <div class="logo">
-      <div class="logo-icon">▶</div>
-      <span>StreamTube</span>
+      <div class="logo-icon">V</div>
+      <span>V Player</span>
     </div>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search saved videos..." oninput="renderList()" />
@@ -429,7 +430,7 @@
 
     <div class="now-playing-info">
       <div class="now-playing-title" id="nowTitle">कोई वीडियो नहीं चल रहा है</div>
-      <div class="now-playing-meta" id="nowMeta">Ready to play • AMOLED Dark Mode</div>
+      <div class="now-playing-meta" id="nowMeta">V Player • AMOLED Dark Mode</div>
     </div>
   </div>
 
@@ -472,12 +473,11 @@
 
   <script>
     let currentTab = 'all';
-    let sessionLocalFiles = []; // Temporary URLs for current session local videos
-    let savedVideos = JSON.parse(localStorage.getItem('streamtube_videos') || '[]');
+    let sessionLocalFiles = [];
+    let savedVideos = JSON.parse(localStorage.getItem('vplayer_videos') || '[]');
     const speeds = [1, 1.25, 1.5, 2, 2.5, 3];
     let speedIndex = 0;
 
-    // Default sample videos if empty
     if (savedVideos.length === 0) {
       savedVideos = [
         {
@@ -494,17 +494,15 @@
     }
 
     function saveToStorage() {
-      localStorage.setItem('streamtube_videos', JSON.stringify(savedVideos));
+      localStorage.setItem('vplayer_videos', JSON.stringify(savedVideos));
     }
 
-    // Extract YouTube ID from any YouTube URL format
     function extractYouTubeID(url) {
       const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const match = url.match(regExp);
       return match ? match[1] : null;
     }
 
-    // Handle URL Input
     function handleLinkSubmit() {
       const input = document.getElementById('linkInput');
       const url = input.value.trim();
@@ -530,7 +528,6 @@
       renderList();
     }
 
-    // Handle Phone Saved Videos
     function handleLocalFiles(event) {
       const files = Array.from(event.target.files);
       if (!files.length) return;
@@ -552,7 +549,6 @@
       renderList();
     }
 
-    // Play Media in Player
     function playMedia(item) {
       const placeholder = document.getElementById('playerPlaceholder');
       const nativePlayer = document.getElementById('nativePlayer');
@@ -569,7 +565,7 @@
 
         ytPlayer.style.display = 'block';
         ytPlayer.src = `https://www.youtube.com/embed/${item.ytId}?autoplay=1&rel=0`;
-        document.getElementById('nowMeta').innerText = 'YouTube Stream • Online';
+        document.getElementById('nowMeta').innerText = 'V Player • YouTube Stream';
       } else {
         ytPlayer.src = '';
         ytPlayer.style.display = 'none';
@@ -579,14 +575,13 @@
         nativePlayer.src = item.url;
         nativePlayer.play();
         document.getElementById('nowMeta').innerText = item.type === 'local'
-          ? `Offline Device Video • ${item.size || ''}`
-          : 'Direct Video Stream';
+          ? `V Player • Offline File (${item.size || ''})`
+          : 'V Player • Direct Stream';
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Custom Controls Functions
     function skipTime(sec) {
       const v = document.getElementById('nativePlayer');
       v.currentTime += sec;
@@ -616,7 +611,6 @@
       document.getElementById('lockOverlay').style.display = lock ? 'flex' : 'none';
     }
 
-    // Tabs & Filtering
     function switchTab(tab, btn) {
       currentTab = tab;
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -661,7 +655,6 @@
       renderList();
     }
 
-    // Render Video List
     function renderList() {
       const listEl = document.getElementById('videoList');
       const query = document.getElementById('searchInput').value.toLowerCase();
