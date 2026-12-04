@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -15,6 +15,51 @@
             --accent: #08d9d6;
             --text: #ffffff;
             --text-muted: #9ca3af;
+            --bg-image: none;
+        }
+
+        /* Multiple Background Themes */
+        body.theme-amoled {
+            --bg-dark: #000000;
+            --surface: #0d0d10;
+            --surface-light: #18181f;
+            --primary: #ff2e63;
+            --accent: #08d9d6;
+        }
+        body.theme-cyber {
+            --bg-dark: #090514;
+            --surface: #140b29;
+            --surface-light: #211342;
+            --primary: #f706cf;
+            --accent: #00f5d4;
+        }
+        body.theme-gold {
+            --bg-dark: #0c0a06;
+            --surface: #1a150c;
+            --surface-light: #292113;
+            --primary: #f59e0b;
+            --accent: #fde047;
+        }
+        body.theme-emerald {
+            --bg-dark: #040f0a;
+            --surface: #0b2117;
+            --surface-light: #133324;
+            --primary: #10b981;
+            --accent: #34d399;
+        }
+        body.theme-ocean {
+            --bg-dark: #040b14;
+            --surface: #0b192c;
+            --surface-light: #132947;
+            --primary: #3b82f6;
+            --accent: #38bdf8;
+        }
+        body.theme-sunset {
+            --bg-dark: #12060a;
+            --surface: #240d15;
+            --surface-light: #381521;
+            --primary: #fb7185;
+            --accent: #fb923c;
         }
 
         * {
@@ -28,21 +73,26 @@
 
         body {
             background-color: var(--bg-dark);
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
             color: var(--text);
             height: 100vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            transition: background-color 0.3s ease;
         }
 
-        /* Header */
+        /* Header with Custom Logo */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 16px;
-            background: var(--surface);
-            border-bottom: 1px solid #2a2a35;
+            padding: 10px 14px;
+            background: rgba(15, 15, 22, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             z-index: 20;
         }
 
@@ -51,23 +101,36 @@
             align-items: center;
             gap: 8px;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .brand-text {
             background: linear-gradient(45deg, var(--primary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        #custom-logo-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: none;
+            border: 1px solid var(--accent);
+        }
+
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .icon-btn {
             background: var(--surface-light);
             border: none;
             color: var(--text);
-            padding: 8px;
+            padding: 7px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -79,16 +142,74 @@
         .icon-btn:active { transform: scale(0.92); }
         .icon-btn.active { background: var(--primary); color: white; }
 
+        /* Dynamic Multi-Style Banner Strip */
+        #banner-container {
+            width: 100%;
+            padding: 6px 12px;
+            background: var(--surface);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            z-index: 18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-box {
+            width: 100%;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            overflow: hidden;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .banner-style-1 {
+            background: linear-gradient(90deg, var(--primary), #4f46e5, var(--accent));
+        }
+        .banner-style-2 {
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            border: 1px solid var(--accent);
+        }
+        .banner-style-3 {
+            background: linear-gradient(90deg, #b45309, #d97706, #f59e0b);
+        }
+
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .banner-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .banner-sub {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.9);
+        }
+
         /* Video Container */
         #player-wrapper {
             position: relative;
             flex: 1;
-            background: #000;
+            background: rgba(0, 0, 0, 0.75);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            touch-action: none; /* Enables smooth custom touch gestures */
+            touch-action: none;
         }
 
         #aspect-box {
@@ -108,12 +229,38 @@
             transition: filter 0.1s linear;
         }
 
-        /* Mirror Mode */
         .mirrored {
             transform: scaleX(-1);
         }
 
-        /* Touch Gesture HUD (Brightness & Volume) */
+        /* Empty Screen Quick Library Overlay */
+        #empty-state-box {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+            padding: 20px;
+            z-index: 5;
+        }
+
+        .primary-pill-btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Touch Gesture HUD */
         #gesture-hud {
             position: absolute;
             top: 50%;
@@ -171,25 +318,36 @@
             50% { transform: scale(1.1); opacity: 1; }
         }
 
-        /* YouTube-Style Custom Captions */
+        /* YouTube-Style Live Voice & Subtitle Captions */
         #caption-overlay {
             position: absolute;
-            bottom: 18%;
+            bottom: 14%;
             left: 50%;
             transform: translateX(-50%);
-            max-width: 88%;
+            max-width: 92%;
             text-align: center;
-            padding: 6px 14px;
-            border-radius: 6px;
-            background: rgba(0, 0, 0, 0.72);
+            padding: 7px 14px;
+            border-radius: 7px;
+            background: rgba(0, 0, 0, 0.78);
             color: #ffffff;
             font-size: 18px;
             font-weight: 500;
-            line-height: 1.4;
+            line-height: 1.45;
             z-index: 10;
             pointer-events: none;
             display: none;
             text-shadow: 1px 1px 2px #000;
+        }
+
+        .live-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+            vertical-align: middle;
         }
 
         /* Screen Lock Button */
@@ -199,7 +357,7 @@
             left: 20px;
             z-index: 50;
             display: none;
-            background: rgba(255, 46, 99, 0.9);
+            background: var(--primary);
             padding: 10px 16px;
             border-radius: 25px;
             font-weight: bold;
@@ -209,25 +367,26 @@
         /* Toast Notification */
         #toast {
             position: absolute;
-            top: 20px;
+            top: 16px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(22, 22, 29, 0.92);
+            background: rgba(22, 22, 29, 0.94);
             border: 1px solid var(--accent);
             color: #fff;
             padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             z-index: 40;
             opacity: 0;
             transition: opacity 0.3s;
             pointer-events: none;
+            white-space: nowrap;
         }
 
         /* Controls Bar */
         #controls-panel {
-            background: linear-gradient(transparent, rgba(10, 10, 12, 0.98) 25%);
-            padding: 12px 16px 20px;
+            background: linear-gradient(transparent, var(--surface) 25%);
+            padding: 10px 14px 16px;
             z-index: 15;
             transition: opacity 0.3s;
         }
@@ -236,7 +395,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         input[type="range"] {
@@ -258,20 +417,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .play-btn {
             background: var(--primary);
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             border: none;
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(255, 46, 99, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
         /* Scrollable Feature Strip */
@@ -286,11 +445,11 @@
 
         .chip {
             background: var(--surface-light);
-            border: 1px solid #2f2f3d;
+            border: 1px solid rgba(255,255,255,0.1);
             color: var(--text);
             padding: 6px 12px;
             border-radius: 18px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             white-space: nowrap;
             display: flex;
             align-items: center;
@@ -300,7 +459,7 @@
 
         .chip.active {
             border-color: var(--accent);
-            background: rgba(8, 217, 214, 0.15);
+            background: rgba(8, 217, 214, 0.18);
             color: var(--accent);
         }
 
@@ -313,13 +472,13 @@
             background: var(--surface);
             border-top-left-radius: 20px;
             border-top-right-radius: 20px;
-            padding: 20px;
+            padding: 18px;
             z-index: 60;
             transform: translateY(100%);
             transition: transform 0.3s ease;
-            max-height: 78vh;
+            max-height: 82vh;
             overflow-y: auto;
-            border-top: 1px solid #333;
+            border-top: 1px solid rgba(255,255,255,0.15);
         }
 
         .modal.open { transform: translateY(0); }
@@ -328,31 +487,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             padding-bottom: 8px;
-            border-bottom: 1px solid #2a2a35;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         .grid-options {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
         .opt-btn {
             background: var(--surface-light);
-            border: 1px solid #333;
+            border: 1px solid rgba(255,255,255,0.12);
             color: #fff;
-            padding: 10px;
+            padding: 10px 8px;
             border-radius: 10px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             text-align: center;
+            cursor: pointer;
         }
 
         .opt-btn.selected {
             border-color: var(--primary);
-            background: rgba(255, 46, 99, 0.2);
+            background: rgba(255, 46, 99, 0.25);
         }
 
         .setting-row {
@@ -367,10 +527,64 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
-        /* Equalizer Sliders */
+        .text-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        /* Theme Color Swatch */
+        .theme-card {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .theme-card.active {
+            border-color: var(--accent);
+        }
+
+        /* Playlist & Auto-Stored Library Item */
+        .playlist-item {
+            padding: 10px;
+            background: var(--surface-light);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            gap: 8px;
+        }
+        .playlist-item.playing {
+            border-left: 4px solid var(--primary);
+            color: var(--accent);
+        }
+
+        .transcript-box {
+            background: #0d0d12;
+            border: 1px solid #2d2d3a;
+            border-radius: 10px;
+            padding: 10px;
+            max-height: 110px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e5e7eb;
+            margin-bottom: 12px;
+        }
+
         .eq-bands {
             display: flex;
             justify-content: space-around;
@@ -391,22 +605,6 @@
             height: 90px;
         }
 
-        /* Playlist Item */
-        .playlist-item {
-            padding: 10px;
-            background: var(--surface-light);
-            border-radius: 8px;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-        .playlist-item.playing {
-            border-left: 4px solid var(--primary);
-            color: var(--accent);
-        }
-
         .ai-box {
             background: linear-gradient(135deg, #1b1b29, #132229);
             border: 1px solid var(--accent);
@@ -418,39 +616,74 @@
         }
     </style>
 </head>
-<body>
+<body class="theme-amoled">
 
     <!-- Hidden File Inputs -->
     <input type="file" id="media-input" accept="video/*,audio/*" multiple hidden>
     <input type="file" id="sub-input" accept=".srt,.vtt" hidden>
+    <input type="file" id="logo-input" accept="image/*" hidden>
+    <input type="file" id="banner-img-input" accept="image/*" hidden>
+    <input type="file" id="bg-wall-input" accept="image/*" hidden>
 
     <!-- Header -->
     <header id="app-header">
-        <div class="brand">
-            <span class="material-icons-round">play_circle_filled</span>
-            <span>VK PLAYER</span>
+        <div class="brand" onclick="openModal('branding-modal')" title="Customize Logo & Banner">
+            <img id="custom-logo-img" alt="Logo">
+            <span class="material-icons-round" id="default-logo-icon" style="color: var(--primary);">play_circle_filled</span>
+            <span class="brand-text" id="app-title-text">VK PLAYER</span>
         </div>
         <div class="header-actions">
-            <button class="icon-btn" onclick="openModal('ai-modal')" title="VK AI Assistant">
-                <span class="material-icons-round" style="color: var(--accent);">auto_awesome</span>
+            <button class="icon-btn" onclick="openModal('theme-modal')" title="Change BG Theme">
+                <span class="material-icons-round" style="color: var(--accent);">palette</span>
             </button>
-            <button class="icon-btn" onclick="openModal('playlist-modal')" title="Playlist">
-                <span class="material-icons-round">queue_music</span>
+            <button class="icon-btn" id="hdr-voice-btn" onclick="toggleVoiceToText()" title="Live Sound to Text">
+                <span class="material-icons-round" style="color: var(--accent);">mic</span>
+            </button>
+            <button class="icon-btn" onclick="openModal('playlist-modal')" title="Auto-Stored Videos">
+                <span class="material-icons-round">video_library</span>
             </button>
             <button class="icon-btn" onclick="openModal('settings-modal')" title="All Settings">
                 <span class="material-icons-round">settings</span>
             </button>
-            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Open Gallery">
-                <span class="material-icons-round">folder_open</span>
+            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Add Gallery Media">
+                <span class="material-icons-round">add_circle</span>
             </button>
         </div>
     </header>
+
+    <!-- Multiple Option Banner Bar -->
+    <div id="banner-container">
+        <div class="banner-box banner-style-1" id="active-banner" onclick="cycleBannerPreset()">
+            <div class="banner-content">
+                <span class="material-icons-round" id="banner-icon">auto_awesome</span>
+                <div>
+                    <div class="banner-title" id="banner-title-display">VK PLAYER PRO — AI & HD MEDIA</div>
+                    <div class="banner-sub" id="banner-sub-display">Tap banner to switch style or customize</div>
+                </div>
+            </div>
+            <span class="material-icons-round" style="font-size:18px; opacity:0.85;">swap_horiz</span>
+        </div>
+    </div>
 
     <!-- Main Video/Audio Area -->
     <div id="player-wrapper">
         <div id="toast">Notification</div>
 
-        <!-- Touch Swipe HUD (Volume & Brightness) -->
+        <!-- Empty State Quick Start -->
+        <div id="empty-state-box">
+            <span class="material-icons-round" style="font-size:56px; color:var(--accent);">movie_filter</span>
+            <p style="font-size:0.9rem; color:var(--text-muted);">गैलरी से वीडियो चुनें — ऐप में ऑटो-सेव (Auto Store) हो जाएगा</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button class="primary-pill-btn" onclick="document.getElementById('media-input').click()">
+                    <span class="material-icons-round">folder_open</span> Select Video / Audio
+                </button>
+                <button class="opt-btn" style="border-radius:25px; padding:10px 16px;" onclick="openModal('playlist-modal')">
+                    Saved Videos (<span id="empty-saved-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Touch Swipe HUD -->
         <div id="gesture-hud">
             <span class="material-icons-round" id="hud-icon">volume_up</span>
             <strong id="hud-text">100%</strong>
@@ -471,7 +704,7 @@
             </div>
         </div>
 
-        <!-- Custom Captions Overlay -->
+        <!-- YouTube-Style Live Voice & Subtitle Overlay -->
         <div id="caption-overlay"></div>
     </div>
 
@@ -503,8 +736,20 @@
 
         <!-- Feature Strip -->
         <div class="feature-strip">
-            <button class="chip" onclick="openModal('settings-modal')">
-                <span class="material-icons-round" style="font-size:16px;">tune</span> All Settings
+            <button class="chip" onclick="openModal('theme-modal')">
+                <span class="material-icons-round" style="font-size:16px;">palette</span> BG Theme
+            </button>
+            <button class="chip" onclick="openModal('branding-modal')">
+                <span class="material-icons-round" style="font-size:16px;">verified</span> Logo & Banner
+            </button>
+            <button class="chip" onclick="openModal('playlist-modal')">
+                <span class="material-icons-round" style="font-size:16px;">video_library</span> Auto Videos (<span id="chip-saved-count">0</span>)
+            </button>
+            <button class="chip" id="chip-voice" onclick="toggleVoiceToText()">
+                <span class="material-icons-round" style="font-size:16px;">mic</span> <span id="voice-label">Sound Text</span>
+            </button>
+            <button class="chip" onclick="openModal('caption-modal')">
+                <span class="material-icons-round" style="font-size:16px;">closed_caption</span> Captions
             </button>
             <button class="chip" onclick="openModal('speed-modal')">
                 <span class="material-icons-round" style="font-size:16px;">speed</span> <span id="speed-label">1.0x</span>
@@ -514,9 +759,6 @@
             </button>
             <button class="chip" onclick="cycleAspect()">
                 <span class="material-icons-round" style="font-size:16px;">aspect_ratio</span> <span id="aspect-label">Fit</span>
-            </button>
-            <button class="chip" onclick="openModal('caption-modal')">
-                <span class="material-icons-round" style="font-size:16px;">closed_caption</span> Captions
             </button>
             <button class="chip" onclick="openModal('eq-modal')">
                 <span class="material-icons-round" style="font-size:16px;">equalizer</span> EQ
@@ -536,17 +778,119 @@
             <button class="chip" id="btn-sleep" onclick="openModal('sleep-modal')">
                 <span class="material-icons-round" style="font-size:16px;">timer</span> <span id="sleep-label">Sleep</span>
             </button>
+            <button class="chip" onclick="openModal('ai-modal')">
+                <span class="material-icons-round" style="font-size:16px;">auto_awesome</span> AI
+            </button>
         </div>
     </div>
 
-    <!-- MODAL 0: ALL SETTINGS (Sound, Brightness, Gestures, Video/Audio Preferences) -->
+    <!-- MODAL A: MULTIPLE BACKGROUND THEMES -->
+    <div class="modal" id="theme-modal">
+        <div class="modal-header">
+            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--accent);">palette</span> Change Background Theme</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+
+        <div class="grid-options" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="theme-card active" style="background:#000; border-color:#ff2e63;" onclick="setAppTheme('theme-amoled', this)">AMOLED Dark</div>
+            <div class="theme-card" style="background:#140b29; color:#00f5d4;" onclick="setAppTheme('theme-cyber', this)">Cyberpunk Neon</div>
+            <div class="theme-card" style="background:#1a150c; color:#fde047;" onclick="setAppTheme('theme-gold', this)">Royal Gold</div>
+            <div class="theme-card" style="background:#0b2117; color:#34d399;" onclick="setAppTheme('theme-emerald', this)">Emerald Forest</div>
+            <div class="theme-card" style="background:#0b192c; color:#38bdf8;" onclick="setAppTheme('theme-ocean', this)">Ocean Blue</div>
+            <div class="theme-card" style="background:#240d15; color:#fb923c;" onclick="setAppTheme('theme-sunset', this)">Sunset Purple</div>
+        </div>
+
+        <div class="setting-row">
+            <div class="setting-row-top">
+                <span>Custom Background Wallpaper (गैलरी से फोटो लगाएं)</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button class="opt-btn" style="flex:1; background:var(--primary);" onclick="document.getElementById('bg-wall-input').click()">
+                    Upload BG Photo
+                </button>
+                <button class="opt-btn" style="flex:1;" onclick="clearBgWallpaper()">
+                    Remove Photo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL B: LOGO & MULTIPLE BANNER SETTINGS -->
+    <div class="modal" id="branding-modal">
+        <div class="modal-header">
+            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">verified</span> Logo & Multi-Banner Setup</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+
+        <!-- Logo Customization -->
+        <div class="setting-row">
+            <div class="setting-row-top">
+                <strong>1. App Logo & Name (लोगो लगाएं)</strong>
+            </div>
+            <input type="text" id="brand-name-input" class="text-input" placeholder="App Name (e.g. VK PLAYER)" value="VK PLAYER" oninput="updateBrandName(this.value)">
+            <div style="display:flex; gap:8px;">
+                <button class="opt-btn" style="flex:1; background:var(--primary);" onclick="document.getElementById('logo-input').click()">
+                    Upload Custom Logo
+                </button>
+                <button class="opt-btn" style="flex:1;" onclick="resetLogo()">
+                    Default Logo
+                </button>
+            </div>
+        </div>
+
+        <!-- Banner Multiple Options -->
+        <div class="setting-row">
+            <div class="setting-row-top">
+                <strong>2. Multiple Banner Options (बैनर लगाएं)</strong>
+                <label style="font-size:0.8rem;"><input type="checkbox" id="banner-toggle" checked onchange="toggleBannerVisibility(this.checked)"> Show Banner</label>
+            </div>
+
+            <div class="grid-options">
+                <button class="opt-btn selected" onclick="applyBannerStyle(1, this)">Neon Gradient</button>
+                <button class="opt-btn" onclick="applyBannerStyle(2, this)">Cyber Study</button>
+                <button class="opt-btn" onclick="applyBannerStyle(3, this)">Royal Gold</button>
+            </div>
+
+            <input type="text" id="banner-title-input" class="text-input" placeholder="Banner Heading Text" value="VK PLAYER PRO — AI & HD MEDIA" oninput="updateBannerText()">
+            <input type="text" id="banner-sub-input" class="text-input" placeholder="Banner Sub-text" value="Tap banner to switch style or customize" oninput="updateBannerText()">
+
+            <div style="display:flex; gap:8px; margin-top:4px;">
+                <button class="opt-btn" style="flex:1; background:var(--accent); color:#000; font-weight:bold;" onclick="document.getElementById('banner-img-input').click()">
+                    Upload Banner Image
+                </button>
+                <button class="opt-btn" style="flex:1;" onclick="clearBannerImage()">
+                    Reset Banner Image
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL C: AUTO-STORED VIDEOS & GALLERY LIBRARY -->
+    <div class="modal" id="playlist-modal">
+        <div class="modal-header">
+            <h3>Auto-Stored Video Library (<span id="queue-count">0</span>)</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="opt-btn" style="flex:1; background:var(--primary); font-weight:bold;" onclick="document.getElementById('media-input').click()">
+                + Add & Auto-Store Videos
+            </button>
+            <button class="opt-btn" onclick="clearStoredVideos()">
+                Clear Storage
+            </button>
+        </div>
+        <div id="playlist-container">
+            <p style="color:var(--text-muted); text-align:center; padding:20px;">No auto-stored videos yet. Tap "+ Add & Auto-Store Videos" above.</p>
+        </div>
+    </div>
+
+    <!-- MODAL 0: ALL SETTINGS -->
     <div class="modal" id="settings-modal">
         <div class="modal-header">
             <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">settings</span> All Player Settings</h3>
             <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
         </div>
 
-        <!-- Sound / Volume Control (0% to 200% Boost) -->
         <div class="setting-row">
             <div class="setting-row-top">
                 <span><span class="material-icons-round" style="font-size:16px; vertical-align:middle;">volume_up</span> Sound / Volume Boost</span>
@@ -559,7 +903,6 @@
             </div>
         </div>
 
-        <!-- Brightness Control (20% to 150%) -->
         <div class="setting-row">
             <div class="setting-row-top">
                 <span><span class="material-icons-round" style="font-size:16px; vertical-align:middle;">brightness_high</span> Screen Brightness</span>
@@ -572,14 +915,13 @@
             </div>
         </div>
 
-        <!-- Quick Toggles Grid -->
         <div class="grid-options" style="grid-template-columns: 1fr 1fr; margin-top:12px;">
+            <button class="opt-btn" onclick="openModal('theme-modal')">Change BG Theme</button>
+            <button class="opt-btn" onclick="openModal('branding-modal')">Logo & Banner</button>
             <button class="opt-btn" onclick="toggleNightMode()">Night Color Filter</button>
             <button class="opt-btn" onclick="toggleMirror()">Mirror Video</button>
             <button class="opt-btn" onclick="toggleBgPlay()">Background Play</button>
-            <button class="opt-btn" onclick="toggleRotation()">Auto-Rotate Screen</button>
             <button class="opt-btn" onclick="openModal('speed-modal')">Speed & Pitch</button>
-            <button class="opt-btn" onclick="openModal('caption-modal')">Caption Settings</button>
         </div>
 
         <div class="setting-row" style="display:flex; justify-content:space-between; align-items:center;">
@@ -592,7 +934,7 @@
         </button>
     </div>
 
-    <!-- MODAL 1: Speed & Pitch (0.5x to 5.0x) -->
+    <!-- MODAL 1: Speed & Pitch -->
     <div class="modal" id="speed-modal">
         <div class="modal-header">
             <h3>Speed & Pitch Control (0.5x - 5.0x)</h3>
@@ -616,30 +958,34 @@
         </div>
     </div>
 
-    <!-- MODAL 2: YouTube Style Captions -->
+    <!-- MODAL 2: YouTube Style Sound-to-Text Captions -->
     <div class="modal" id="caption-modal">
         <div class="modal-header">
-            <h3>YouTube Style Captions</h3>
+            <h3>YouTube Style Sound-to-Text & CC</h3>
             <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
         </div>
-        <div style="display:flex; gap:10px; margin-bottom:15px;">
-            <button class="opt-btn" style="flex:1; background:var(--primary);" onclick="document.getElementById('sub-input').click()">
-                Load .SRT / .VTT File
+
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <button class="opt-btn" style="flex:1; background:var(--primary); font-weight:bold;" onclick="toggleVoiceToText()">
+                <span id="modal-voice-btn-text">Start Sound Text</span>
             </button>
-            <button class="opt-btn" style="flex:1;" onclick="toggleCaptions()">
-                Show / Hide CC
+            <button class="opt-btn" style="flex:1;" onclick="document.getElementById('sub-input').click()">
+                Load .SRT / .VTT
             </button>
         </div>
 
-        <label style="font-size:0.85rem; color:var(--text-muted);">Bhasha / Language Track:</label>
-        <div class="grid-options" style="margin-top:6px;">
-            <button class="opt-btn selected" id="lang-en" onclick="setCaptionLang('en')">English</button>
-            <button class="opt-btn" id="lang-hi" onclick="setCaptionLang('hi')">हिंदी (Hindi)</button>
-            <button class="opt-btn" id="lang-off" onclick="setCaptionLang('off')">Off</button>
+        <label style="font-size:0.85rem; color:var(--text-muted);">भाषा चुनें / Language:</label>
+        <div class="grid-options" style="grid-template-columns: 1fr 1fr; margin-top:6px;">
+            <button class="opt-btn selected" id="lang-hi" onclick="setSpeechLanguage('hi-IN', this)">हिंदी (Hindi)</button>
+            <button class="opt-btn" id="lang-en" onclick="setSpeechLanguage('en-IN', this)">English</button>
+        </div>
+
+        <div class="transcript-box" id="transcript-history">
+            यहाँ आवाज़ के साथ लिखा हुआ टेक्स्ट दिखाई देगा...
         </div>
 
         <label style="font-size:0.85rem; color:var(--text-muted);">Text Size: <span id="sub-size-val">18px</span></label>
-        <input type="range" min="12" max="36" value="18" style="width:100%; margin:8px 0 15px;" oninput="updateSubStyle('size', this.value)">
+        <input type="range" min="12" max="36" value="18" style="width:100%; margin:8px 0 14px;" oninput="updateSubStyle('size', this.value)">
 
         <label style="font-size:0.85rem; color:var(--text-muted);">Text Color:</label>
         <div class="grid-options" style="grid-template-columns: repeat(4, 1fr); margin-top:6px;">
@@ -651,8 +997,8 @@
 
         <label style="font-size:0.85rem; color:var(--text-muted);">Background Box:</label>
         <div class="grid-options" style="margin-top:6px;">
-            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.75)')">Dark Box</button>
-            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.3)')">Semi</button>
+            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.78)')">Dark Box</button>
+            <button class="opt-btn" onclick="updateSubStyle('bg', 'rgba(0,0,0,0.35)')">Semi</button>
             <button class="opt-btn" onclick="updateSubStyle('bg', 'transparent')">None</button>
         </div>
     </div>
@@ -708,17 +1054,6 @@
         </div>
     </div>
 
-    <!-- MODAL 5: Playlist -->
-    <div class="modal" id="playlist-modal">
-        <div class="modal-header">
-            <h3>Gallery Queue (<span id="queue-count">0</span>)</h3>
-            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
-        </div>
-        <div id="playlist-container">
-            <p style="color:var(--text-muted); text-align:center; padding:20px;">Tap folder icon above to select videos or audio from gallery.</p>
-        </div>
-    </div>
-
     <!-- MODAL 6: VK AI Assistant -->
     <div class="modal" id="ai-modal">
         <div class="modal-header">
@@ -726,10 +1061,10 @@
             <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
         </div>
         <div class="grid-options" style="grid-template-columns: 1fr 1fr;">
-            <button class="opt-btn" onclick="runAI('captions')">AI Auto-Captions (Hi/En)</button>
+            <button class="opt-btn" onclick="runAI('captions')">AI Sound-to-Text (Hi)</button>
             <button class="opt-btn" onclick="runAI('enhance')">AI Night & Audio Boost</button>
             <button class="opt-btn" onclick="runAI('summary')">AI Scene & Media Info</button>
-            <button class="opt-btn" onclick="runAI('translate')">Translate Subtitles Hi↔En</button>
+            <button class="opt-btn" onclick="runAI('translate')">Switch Language Hi↔En</button>
         </div>
         <div class="ai-box" id="ai-output">
             <strong>VK AI Ready:</strong> Select a video from your gallery and choose an AI enhancement above.
@@ -744,13 +1079,11 @@
         let playlist = [];
         let currentIndex = 0;
 
-        // Global Visual & Audio State
-        let currentBrightness = 100; // 20% to 150%
-        let currentVolume = 100;     // 0% to 200%
+        let currentBrightness = 100;
+        let currentVolume = 100;
         let nightModeActive = false;
         let isScreenLocked = false;
 
-        // Toast Helper
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.innerText = msg;
@@ -759,7 +1092,6 @@
             toast.timer = setTimeout(() => toast.style.opacity = '0', 2200);
         }
 
-        // Modal Controls
         function openModal(id) {
             closeModals();
             document.getElementById(id).classList.add('open');
@@ -769,143 +1101,241 @@
         }
 
         // ==========================================
-        // BRIGHTNESS & VOLUME (SOUND) + TOUCH GESTURES
+        // 1. MULTIPLE BACKGROUND THEMES & WALLPAPER
         // ==========================================
-        function applyVideoFilters() {
-            let filterStr = `brightness(${currentBrightness}%)`;
-            if (nightModeActive) {
-                filterStr += ` sepia(45%) contrast(110%) hue-rotate(-15deg)`;
+        function setAppTheme(themeClass, cardEl) {
+            document.body.className = themeClass;
+            document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+            if (cardEl) cardEl.classList.add('active');
+            localStorage.setItem('vk_theme', themeClass);
+            showToast("Background Theme Changed!");
+        }
+
+        document.getElementById('bg-wall-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.documentElement.style.setProperty('--bg-image', `url(${ev.target.result})`);
+                try { localStorage.setItem('vk_bg_wall', ev.target.result); } catch (err) {}
+                showToast("Custom BG Photo Applied!");
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function clearBgWallpaper() {
+            document.documentElement.style.setProperty('--bg-image', 'none');
+            localStorage.removeItem('vk_bg_wall');
+            showToast("Background Photo Removed");
+        }
+
+        // ==========================================
+        // 2. CUSTOM LOGO & MULTIPLE BANNER SYSTEM
+        // ==========================================
+        document.getElementById('logo-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                applyCustomLogo(ev.target.result);
+                try { localStorage.setItem('vk_custom_logo', ev.target.result); } catch (err) {}
+                showToast("Custom Logo Updated!");
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function applyCustomLogo(dataUrl) {
+            const img = document.getElementById('custom-logo-img');
+            img.src = dataUrl;
+            img.style.display = 'block';
+            document.getElementById('default-logo-icon').style.display = 'none';
+        }
+
+        function resetLogo() {
+            document.getElementById('custom-logo-img').style.display = 'none';
+            document.getElementById('default-logo-icon').style.display = 'inline-block';
+            localStorage.removeItem('vk_custom_logo');
+            showToast("Default Logo Restored");
+        }
+
+        function updateBrandName(val) {
+            const name = val.trim() || 'VK PLAYER';
+            document.getElementById('app-title-text').innerText = name;
+            localStorage.setItem('vk_brand_name', name);
+        }
+
+        let currentBannerStyle = 1;
+        const bannerPresets = [
+            { style: 1, title: "VK PLAYER PRO — AI & HD MEDIA", sub: "Tap banner to switch style or customize", icon: "auto_awesome" },
+            { style: 2, title: "FOCUS & STUDY MODE — 0.5x TO 5x SPEED", sub: "Live Hindi & English Voice Captions Active", icon: "school" },
+            { style: 3, title: "CINEMA BASS & 200% SOUND BOOSTER", sub: "Swipe Right for Sound, Left for Brightness", icon: "graphic_eq" }
+        ];
+
+        function cycleBannerPreset() {
+            currentBannerStyle = (currentBannerStyle % 3) + 1;
+            const preset = bannerPresets[currentBannerStyle - 1];
+            applyBannerStyle(preset.style);
+            document.getElementById('banner-title-display').innerText = preset.title;
+            document.getElementById('banner-sub-display').innerText = preset.sub;
+            document.getElementById('banner-icon').innerText = preset.icon;
+        }
+
+        function applyBannerStyle(styleNum, btnEl) {
+            currentBannerStyle = styleNum;
+            const box = document.getElementById('active-banner');
+            box.className = `banner-box banner-style-${styleNum}`;
+            if (btnEl) {
+                document.querySelectorAll('#branding-modal .grid-options .opt-btn').forEach(b => b.classList.remove('selected'));
+                btnEl.classList.add('selected');
             }
-            video.style.filter = filterStr;
+            localStorage.setItem('vk_banner_style', styleNum);
         }
 
-        function setBrightnessLevel(val) {
-            currentBrightness = Math.max(20, Math.min(150, Math.round(val)));
-            document.getElementById('bright-slider').value = currentBrightness;
-            document.getElementById('bright-setting-val').innerText = currentBrightness + '%';
-            applyVideoFilters();
-            showGestureHUD('brightness_high', `Brightness: ${currentBrightness}%`, ((currentBrightness - 20) / 130) * 100);
+        function updateBannerText() {
+            const t = document.getElementById('banner-title-input').value;
+            const s = document.getElementById('banner-sub-input').value;
+            document.getElementById('banner-title-display').innerText = t;
+            document.getElementById('banner-sub-display').innerText = s;
+            localStorage.setItem('vk_banner_title', t);
+            localStorage.setItem('vk_banner_sub', s);
         }
 
-        function changeBrightness(delta) {
-            setBrightnessLevel(currentBrightness + delta);
+        document.getElementById('banner-img-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('active-banner').style.backgroundImage = `url(${ev.target.result})`;
+                try { localStorage.setItem('vk_banner_img', ev.target.result); } catch (err) {}
+                showToast("Custom Banner Image Set!");
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function clearBannerImage() {
+            document.getElementById('active-banner').style.backgroundImage = '';
+            localStorage.removeItem('vk_banner_img');
+            showToast("Banner Image Cleared");
         }
 
-        function setVolumeLevel(val) {
-            currentVolume = Math.max(0, Math.min(200, Math.round(val)));
-            document.getElementById('vol-slider').value = currentVolume;
-            document.getElementById('vol-setting-val').innerText = currentVolume + '%';
-
-            if (currentVolume <= 100) {
-                video.volume = currentVolume / 100;
-                if (gainNode) gainNode.gain.value = 1;
-            } else {
-                video.volume = 1;
-                initAudioContext();
-                if (gainNode) gainNode.gain.value = currentVolume / 100;
-            }
-
-            const icon = currentVolume === 0 ? 'volume_off' : (currentVolume > 100 ? 'volume_up' : 'volume_down');
-            showGestureHUD(icon, `Sound: ${currentVolume}%`, (currentVolume / 200) * 100);
+        function toggleBannerVisibility(show) {
+            document.getElementById('banner-container').style.display = show ? 'flex' : 'none';
+            localStorage.setItem('vk_banner_show', show ? '1' : '0');
         }
 
-        function changeVolume(delta) {
-            setVolumeLevel(currentVolume + delta);
-        }
-
-        function showGestureHUD(iconName, text, barPercent) {
-            const hud = document.getElementById('gesture-hud');
-            document.getElementById('hud-icon').innerText = iconName;
-            document.getElementById('hud-text').innerText = text;
-            document.getElementById('hud-bar').style.width = `${Math.max(0, Math.min(100, barPercent))}%`;
-            hud.style.display = 'flex';
-            clearTimeout(hud.timer);
-            hud.timer = setTimeout(() => hud.style.display = 'none', 1100);
-        }
-
-        // Touch Swipe Handler (Left Side = Brightness, Right Side = Sound, Horizontal = Seek)
-        let touchStartX = 0, touchStartY = 0;
-        let initialBrightness = 100, initialVolume = 100, initialTime = 0;
-        let gestureMode = null; // 'brightness', 'volume', 'seek'
-
-        playerWrapper.addEventListener('touchstart', (e) => {
-            if (isScreenLocked || !document.getElementById('gesture-toggle').checked) return;
-            if (e.touches.length !== 1) return;
-
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            initialBrightness = currentBrightness;
-            initialVolume = currentVolume;
-            initialTime = video.currentTime;
-            gestureMode = null;
-        }, { passive: true });
-
-        playerWrapper.addEventListener('touchmove', (e) => {
-            if (isScreenLocked || !document.getElementById('gesture-toggle').checked) return;
-            if (e.touches.length !== 1) return;
-
-            const dx = e.touches[0].clientX - touchStartX;
-            const dy = touchStartY - e.touches[0].clientY; // Positive = swipe up
-
-            if (!gestureMode) {
-                if (Math.abs(dy) > 15 && Math.abs(dy) > Math.abs(dx)) {
-                    const screenMid = window.innerWidth / 2;
-                    gestureMode = touchStartX < screenMid ? 'brightness' : 'volume';
-                } else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
-                    gestureMode = 'seek';
+        // ==========================================
+        // 3. AUTO-STORE VIDEO LIBRARY (IndexedDB)
+        // ==========================================
+        let db = null;
+        function initMediaDB() {
+            const request = indexedDB.open('VKPlayerMediaDB', 1);
+            request.onupgradeneeded = (e) => {
+                const database = e.target.result;
+                if (!database.objectStoreNames.contains('videos')) {
+                    database.createObjectStore('videos', { keyPath: 'id', autoIncrement: true });
                 }
-            }
-
-            if (gestureMode === 'brightness') {
-                const delta = (dy / playerWrapper.clientHeight) * 140;
-                setBrightnessLevel(initialBrightness + delta);
-            } else if (gestureMode === 'volume') {
-                const delta = (dy / playerWrapper.clientHeight) * 200;
-                setVolumeLevel(initialVolume + delta);
-            } else if (gestureMode === 'seek' && !isNaN(video.duration)) {
-                const seekDelta = (dx / playerWrapper.clientWidth) * 60;
-                const targetTime = Math.max(0, Math.min(video.duration, initialTime + seekDelta));
-                video.currentTime = targetTime;
-                showGestureHUD(seekDelta >= 0 ? 'fast_forward' : 'fast_rewind', formatTime(targetTime), (targetTime / video.duration) * 100);
-            }
-        }, { passive: true });
-
-        // Reset All Settings
-        function resetAllSettings() {
-            setBrightnessLevel(100);
-            setVolumeLevel(100);
-            setSpeed(1.0);
-            nightModeActive = false;
-            document.getElementById('btn-night').classList.remove('active');
-            applyVideoFilters();
-            document.getElementById('aspect-box').classList.remove('mirrored');
-            document.getElementById('btn-mirror').classList.remove('active');
-            applyEQPreset([0, 0, 0, 0, 0]);
-            setSleepTimer(0);
-            showToast("All Settings Reset to Default");
-            closeModals();
+            };
+            request.onsuccess = (e) => {
+                db = e.target.result;
+                loadAutoStoredVideos();
+            };
         }
 
-        // ==========================================
-        // MEDIA LOADING & PLAYBACK
-        // ==========================================
+        function saveFilesToAutoStore(files) {
+            if (!db) return;
+            const tx = db.transaction('videos', 'readwrite');
+            const store = tx.objectStore('videos');
+            files.forEach(file => {
+                store.add({
+                    name: file.name,
+                    type: file.type,
+                    size: file.size,
+                    blob: file,
+                    addedAt: Date.now()
+                });
+            });
+            tx.oncomplete = () => {
+                loadAutoStoredVideos(true);
+                showToast(`${files.length} Video(s) Auto-Stored!`);
+            };
+        }
+
+        function loadAutoStoredVideos(autoPlayLatest = false) {
+            if (!db) return;
+            const tx = db.transaction('videos', 'readonly');
+            const store = tx.objectStore('videos');
+            const req = store.getAll();
+            req.onsuccess = () => {
+                const items = req.result || [];
+                playlist = items.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    type: item.type,
+                    fileObj: item.blob
+                }));
+                updateSavedCounts();
+                renderPlaylist();
+                if (autoPlayLatest && playlist.length > 0) {
+                    loadTrack(playlist.length - 1);
+                }
+            };
+        }
+
+        function deleteStoredVideo(id, event) {
+            event.stopPropagation();
+            if (!db) return;
+            const tx = db.transaction('videos', 'readwrite');
+            tx.objectStore('videos').delete(id);
+            tx.oncomplete = () => {
+                loadAutoStoredVideos(false);
+                showToast("Video Removed from Storage");
+            };
+        }
+
+        function clearStoredVideos() {
+            if (!db) return;
+            const tx = db.transaction('videos', 'readwrite');
+            tx.objectStore('videos').clear();
+            tx.oncomplete = () => {
+                playlist = [];
+                updateSavedCounts();
+                renderPlaylist();
+                showToast("Auto-Stored Library Cleared");
+            };
+        }
+
+        function updateSavedCounts() {
+            document.getElementById('queue-count').innerText = playlist.length;
+            document.getElementById('empty-saved-count').innerText = playlist.length;
+            document.getElementById('chip-saved-count').innerText = playlist.length;
+        }
+
         document.getElementById('media-input').addEventListener('change', (e) => {
             const files = Array.from(e.target.files);
             if (!files.length) return;
-            playlist = files;
-            renderPlaylist();
-            loadTrack(0);
+            saveFilesToAutoStore(files);
             initAudioContext();
         });
 
         function renderPlaylist() {
             const container = document.getElementById('playlist-container');
-            document.getElementById('queue-count').innerText = playlist.length;
+            if (playlist.length === 0) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No auto-stored videos yet. Tap "+ Add & Auto-Store Videos" above.</p>`;
+                return;
+            }
             container.innerHTML = '';
-            playlist.forEach((file, idx) => {
+            playlist.forEach((item, idx) => {
                 const div = document.createElement('div');
                 div.className = `playlist-item ${idx === currentIndex ? 'playing' : ''}`;
-                div.innerHTML = `<span>${idx + 1}. ${file.name}</span><span class="material-icons-round">play_arrow</span>`;
+                div.innerHTML = `
+                    <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <strong>${idx + 1}.</strong> ${item.name}
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <span class="material-icons-round" style="color:var(--accent);">play_circle</span>
+                        <span class="material-icons-round" style="color:var(--primary); font-size:18px;" onclick="deleteStoredVideo(${item.id}, event)">delete</span>
+                    </div>
+                `;
                 div.onclick = () => { loadTrack(idx); closeModals(); };
                 container.appendChild(div);
             });
@@ -914,18 +1344,18 @@
         function loadTrack(index) {
             if (index < 0 || index >= playlist.length) return;
             currentIndex = index;
-            const file = playlist[index];
-            const url = URL.createObjectURL(file);
-            video.src = url;
+            const item = playlist[index];
+            video.src = URL.createObjectURL(item.fileObj);
+            document.getElementById('empty-state-box').style.display = 'none';
 
-            const isAudio = file.type.startsWith('audio');
+            const isAudio = item.type && item.type.startsWith('audio');
             document.getElementById('audio-poster').style.display = isAudio ? 'flex' : 'none';
-            document.getElementById('audio-title').innerText = file.name;
+            document.getElementById('audio-title').innerText = item.name;
 
             video.play();
             updatePlayIcon();
             renderPlaylist();
-            showToast(`Playing: ${file.name.substring(0, 22)}...`);
+            showToast(`Playing: ${item.name.substring(0, 22)}...`);
         }
 
         function playNext() {
@@ -937,9 +1367,184 @@
         }
         video.addEventListener('ended', playNext);
 
+        // ==========================================
+        // 4. LIVE SOUND-TO-TEXT ENGINE
+        // ==========================================
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isVoiceCaptionActive = false;
+        let speechLang = 'hi-IN';
+        let finalTranscriptText = '';
+
+        function initSpeechRecognition() {
+            if (!SpeechRecognition) {
+                showToast("Speech Recognition not supported on this WebView");
+                return null;
+            }
+            const rec = new SpeechRecognition();
+            rec.continuous = true;
+            rec.interimResults = true;
+            rec.lang = speechLang;
+
+            rec.onresult = (event) => {
+                let interim = '';
+                let newlyFinal = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) newlyFinal += transcript + ' ';
+                    else interim += transcript;
+                }
+                if (newlyFinal) {
+                    finalTranscriptText += newlyFinal;
+                    const hist = document.getElementById('transcript-history');
+                    hist.innerText = finalTranscriptText.trim();
+                    hist.scrollTop = hist.scrollHeight;
+                }
+                const displayLine = (interim || newlyFinal || finalTranscriptText.split(' ').slice(-8).join(' ')).trim();
+                if (displayLine) {
+                    captionOverlay.style.display = 'block';
+                    captionOverlay.innerHTML = `<span class="live-badge">LIVE</span>${displayLine}`;
+                }
+            };
+
+            rec.onend = () => {
+                if (isVoiceCaptionActive) {
+                    try { rec.start(); } catch (err) {}
+                }
+            };
+            return rec;
+        }
+
+        function toggleVoiceToText() {
+            isVoiceCaptionActive ? stopVoiceToText() : startVoiceToText();
+        }
+
+        function startVoiceToText() {
+            if (!recognition) recognition = initSpeechRecognition();
+            if (!recognition) return;
+            recognition.lang = speechLang;
+            isVoiceCaptionActive = true;
+            try { recognition.start(); } catch (e) {}
+            document.getElementById('chip-voice').classList.add('active');
+            document.getElementById('hdr-voice-btn').classList.add('active');
+            document.getElementById('voice-label').innerText = speechLang === 'hi-IN' ? 'Sound Text ON' : 'EN Text ON';
+            document.getElementById('modal-voice-btn-text').innerText = 'Stop Sound Text';
+            captionOverlay.style.display = 'block';
+            captionOverlay.innerHTML = `<span class="live-badge">LIVE</span>${speechLang === 'hi-IN' ? 'आवाज़ सुनकर टेक्स्ट लिखा जा रहा है...' : 'Listening to sound...'}`;
+        }
+
+        function stopVoiceToText() {
+            isVoiceCaptionActive = false;
+            if (recognition) { try { recognition.stop(); } catch (e) {} }
+            document.getElementById('chip-voice').classList.remove('active');
+            document.getElementById('hdr-voice-btn').classList.remove('active');
+            document.getElementById('voice-label').innerText = 'Sound Text';
+            document.getElementById('modal-voice-btn-text').innerText = 'Start Sound Text';
+        }
+
+        function setSpeechLanguage(langCode, btnEl) {
+            speechLang = langCode;
+            document.querySelectorAll('#lang-hi, #lang-en').forEach(b => b.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            if (isVoiceCaptionActive && recognition) {
+                recognition.stop();
+                recognition.lang = speechLang;
+                setTimeout(() => { if (isVoiceCaptionActive) try { recognition.start(); } catch (e) {} }, 200);
+            }
+            showToast(langCode === 'hi-IN' ? "भाषा: हिंदी" : "Language: English");
+        }
+
+        // ==========================================
+        // 5. BRIGHTNESS, VOLUME & TOUCH SWIPES
+        // ==========================================
+        function applyVideoFilters() {
+            let filterStr = `brightness(${currentBrightness}%)`;
+            if (nightModeActive) filterStr += ` sepia(45%) contrast(110%) hue-rotate(-15deg)`;
+            video.style.filter = filterStr;
+        }
+
+        function setBrightnessLevel(val) {
+            currentBrightness = Math.max(20, Math.min(150, Math.round(val)));
+            document.getElementById('bright-slider').value = currentBrightness;
+            document.getElementById('bright-setting-val').innerText = currentBrightness + '%';
+            applyVideoFilters();
+            showGestureHUD('brightness_high', `Brightness: ${currentBrightness}%`, ((currentBrightness - 20) / 130) * 100);
+        }
+
+        function changeBrightness(delta) { setBrightnessLevel(currentBrightness + delta); }
+
+        function setVolumeLevel(val) {
+            currentVolume = Math.max(0, Math.min(200, Math.round(val)));
+            document.getElementById('vol-slider').value = currentVolume;
+            document.getElementById('vol-setting-val').innerText = currentVolume + '%';
+            if (currentVolume <= 100) {
+                video.volume = currentVolume / 100;
+                if (gainNode) gainNode.gain.value = 1;
+            } else {
+                video.volume = 1;
+                initAudioContext();
+                if (gainNode) gainNode.gain.value = currentVolume / 100;
+            }
+            const icon = currentVolume === 0 ? 'volume_off' : (currentVolume > 100 ? 'volume_up' : 'volume_down');
+            showGestureHUD(icon, `Sound: ${currentVolume}%`, (currentVolume / 200) * 100);
+        }
+
+        function changeVolume(delta) { setVolumeLevel(currentVolume + delta); }
+
+        function showGestureHUD(iconName, text, barPercent) {
+            const hud = document.getElementById('gesture-hud');
+            document.getElementById('hud-icon').innerText = iconName;
+            document.getElementById('hud-text').innerText = text;
+            document.getElementById('hud-bar').style.width = `${Math.max(0, Math.min(100, barPercent))}%`;
+            hud.style.display = 'flex';
+            clearTimeout(hud.timer);
+            hud.timer = setTimeout(() => hud.style.display = 'none', 1100);
+        }
+
+        let touchStartX = 0, touchStartY = 0, initialBrightness = 100, initialVolume = 100, initialTime = 0, gestureMode = null;
+
+        playerWrapper.addEventListener('touchstart', (e) => {
+            if (isScreenLocked || !document.getElementById('gesture-toggle').checked || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            initialBrightness = currentBrightness;
+            initialVolume = currentVolume;
+            initialTime = video.currentTime;
+            gestureMode = null;
+        }, { passive: true });
+
+        playerWrapper.addEventListener('touchmove', (e) => {
+            if (isScreenLocked || !document.getElementById('gesture-toggle').checked || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = touchStartY - e.touches[0].clientY;
+
+            if (!gestureMode) {
+                if (Math.abs(dy) > 15 && Math.abs(dy) > Math.abs(dx)) {
+                    gestureMode = touchStartX < window.innerWidth / 2 ? 'brightness' : 'volume';
+                } else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
+                    gestureMode = 'seek';
+                }
+            }
+
+            if (gestureMode === 'brightness') {
+                setBrightnessLevel(initialBrightness + (dy / playerWrapper.clientHeight) * 140);
+            } else if (gestureMode === 'volume') {
+                setVolumeLevel(initialVolume + (dy / playerWrapper.clientHeight) * 200);
+            } else if (gestureMode === 'seek' && !isNaN(video.duration)) {
+                const seekDelta = (dx / playerWrapper.clientWidth) * 60;
+                const targetTime = Math.max(0, Math.min(video.duration, initialTime + seekDelta));
+                video.currentTime = targetTime;
+                showGestureHUD(seekDelta >= 0 ? 'fast_forward' : 'fast_rewind', formatTime(targetTime), (targetTime / video.duration) * 100);
+            }
+        }, { passive: true });
+
+        // ==========================================
+        // 6. STANDARD PLAYER CONTROLS & RESTORE
+        // ==========================================
         function togglePlay() {
             if (!video.src) {
-                document.getElementById('media-input').click();
+                if (playlist.length > 0) loadTrack(0);
+                else document.getElementById('media-input').click();
                 return;
             }
             video.paused ? video.play() : video.pause();
@@ -947,8 +1552,7 @@
         }
 
         function updatePlayIcon() {
-            const btn = document.getElementById('play-pause-btn').querySelector('span');
-            btn.innerText = video.paused ? 'play_arrow' : 'pause';
+            document.getElementById('play-pause-btn').querySelector('span').innerText = video.paused ? 'play_arrow' : 'pause';
         }
 
         function skip(sec) {
@@ -963,13 +1567,11 @@
                 document.getElementById('duration').innerText = formatTime(video.duration);
             }
             checkABRepeat();
-            updateCaptions();
+            updateSRTCaptions();
         });
 
         seekBar.addEventListener('input', () => {
-            if (!isNaN(video.duration)) {
-                video.currentTime = (seekBar.value / 100) * video.duration;
-            }
+            if (!isNaN(video.duration)) video.currentTime = (seekBar.value / 100) * video.duration;
         });
 
         function formatTime(s) {
@@ -978,7 +1580,6 @@
             return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
         }
 
-        // Speed & Pitch (0.5x to 5.0x)
         const speedSlider = document.getElementById('speed-slider');
         speedSlider.addEventListener('input', (e) => setSpeed(parseFloat(e.target.value)));
 
@@ -997,7 +1598,6 @@
             video.webkitPreservesPitch = preserve;
         }
 
-        // Night Color Mode
         function toggleNightMode() {
             nightModeActive = !nightModeActive;
             document.getElementById('btn-night').classList.toggle('active', nightModeActive);
@@ -1005,7 +1605,6 @@
             showToast(nightModeActive ? "Night Color Filter: ON" : "Night Color Filter: OFF");
         }
 
-        // Aspect Ratios & Fit/Fill/Original/Stretch
         const aspectModes = [
             { name: 'Fit', fit: 'contain', ratio: '100%' },
             { name: 'Fill', fit: 'cover', ratio: '100%' },
@@ -1032,7 +1631,6 @@
             showToast(`Screen: ${mode.name}`);
         }
 
-        // Mirror & Auto Rotation
         function toggleMirror() {
             const box = document.getElementById('aspect-box');
             box.classList.toggle('mirrored');
@@ -1044,9 +1642,7 @@
         let isLandscape = false;
         async function toggleRotation() {
             try {
-                if (!document.fullscreenElement) {
-                    await document.documentElement.requestFullscreen();
-                }
+                if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
                 if (screen.orientation && screen.orientation.lock) {
                     isLandscape = !isLandscape;
                     await screen.orientation.lock(isLandscape ? 'landscape' : 'portrait');
@@ -1057,7 +1653,6 @@
             }
         }
 
-        // Background Play
         let bgPlayEnabled = true;
         function toggleBgPlay() {
             bgPlayEnabled = !bgPlayEnabled;
@@ -1072,16 +1667,15 @@
             }
         });
 
-        // Screen Lock
         function toggleLock(locked) {
             isScreenLocked = locked;
             document.getElementById('controls-panel').style.display = locked ? 'none' : 'block';
             document.getElementById('app-header').style.display = locked ? 'none' : 'flex';
+            document.getElementById('banner-container').style.display = locked ? 'none' : (document.getElementById('banner-toggle').checked ? 'flex' : 'none');
             document.getElementById('unlock-btn').style.display = locked ? 'flex' : 'none';
             showToast(locked ? "Screen Locked" : "Screen Unlocked");
         }
 
-        // A-B Repeat
         let pointA = null, pointB = null;
         function handleABRepeat() {
             const label = document.getElementById('ab-label');
@@ -1105,23 +1699,16 @@
         }
 
         function checkABRepeat() {
-            if (pointA !== null && pointB !== null && video.currentTime >= pointB) {
-                video.currentTime = pointA;
-            }
+            if (pointA !== null && pointB !== null && video.currentTime >= pointB) video.currentTime = pointA;
         }
 
-        // YouTube Style Captions
         let subtitles = [];
-        let captionLang = 'en';
-        let captionsVisible = true;
-
         document.getElementById('sub-input').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
                 parseSRT(ev.target.result);
-                captionsVisible = true;
                 captionOverlay.style.display = 'block';
                 showToast("Subtitles Loaded!");
             };
@@ -1130,17 +1717,12 @@
 
         function parseSRT(data) {
             subtitles = [];
-            const blocks = data.trim().split(/\n\s*\n/);
-            blocks.forEach(block => {
+            data.trim().split(/\n\s*\n/).forEach(block => {
                 const lines = block.split('\n');
                 if (lines.length >= 3) {
                     const times = lines[1].split(' --> ');
                     if (times.length === 2) {
-                        subtitles.push({
-                            start: timeToSec(times[0]),
-                            end: timeToSec(times[1]),
-                            text: lines.slice(2).join('\n')
-                        });
+                        subtitles.push({ start: timeToSec(times[0]), end: timeToSec(times[1]), text: lines.slice(2).join('\n') });
                     }
                 }
             });
@@ -1151,35 +1733,13 @@
             return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
         }
 
-        function setCaptionLang(lang) {
-            captionLang = lang;
-            document.querySelectorAll('#caption-modal .opt-btn').forEach(b => b.classList.remove('selected'));
-            document.getElementById('lang-' + lang).classList.add('selected');
-            if (lang === 'off') {
-                captionOverlay.style.display = 'none';
-            } else {
-                captionOverlay.style.display = 'block';
-                updateCaptions();
-            }
-        }
-
-        function toggleCaptions() {
-            captionsVisible = !captionsVisible;
-            captionOverlay.style.display = captionsVisible ? 'block' : 'none';
-        }
-
-        function updateCaptions() {
-            if (!captionsVisible || captionLang === 'off') return;
+        function updateSRTCaptions() {
+            if (isVoiceCaptionActive || subtitles.length === 0) return;
             const t = video.currentTime;
             const activeSub = subtitles.find(s => t >= s.start && t <= s.end);
             if (activeSub) {
                 captionOverlay.innerText = activeSub.text;
                 captionOverlay.style.display = 'block';
-            } else if (subtitles.length === 0 && !video.paused) {
-                captionOverlay.style.display = 'block';
-                captionOverlay.innerText = captionLang === 'hi'
-                    ? "वीके प्लेयर लाइव कैप्शन (हिंदी मोड सक्रिय)"
-                    : "VK Player Live Captions (English Mode Active)";
             }
         }
 
@@ -1187,14 +1747,10 @@
             if (prop === 'size') {
                 captionOverlay.style.fontSize = val + 'px';
                 document.getElementById('sub-size-val').innerText = val + 'px';
-            } else if (prop === 'color') {
-                captionOverlay.style.color = val;
-            } else if (prop === 'bg') {
-                captionOverlay.style.background = val;
-            }
+            } else if (prop === 'color') captionOverlay.style.color = val;
+            else if (prop === 'bg') captionOverlay.style.background = val;
         }
 
-        // 5-Band Web Audio Equalizer + 200% Volume Booster GainNode
         let audioCtx, filters = [], gainNode = null;
         function initAudioContext() {
             if (audioCtx) return;
@@ -1209,14 +1765,10 @@
                 filter.gain.value = 0;
                 return filter;
             });
-
             gainNode = audioCtx.createGain();
             gainNode.gain.value = currentVolume > 100 ? currentVolume / 100 : 1;
-
             source.connect(filters[0]);
-            for (let i = 0; i < filters.length - 1; i++) {
-                filters[i].connect(filters[i + 1]);
-            }
+            for (let i = 0; i < filters.length - 1; i++) filters[i].connect(filters[i + 1]);
             filters[filters.length - 1].connect(gainNode);
             gainNode.connect(audioCtx.destination);
         }
@@ -1236,7 +1788,6 @@
             showToast("EQ Preset Applied");
         }
 
-        // Sleep Timer
         let sleepTimeout = null;
         function setSleepTimer(mins) {
             clearTimeout(sleepTimeout);
@@ -1261,28 +1812,82 @@
             closeModals();
         }
 
-        // VK AI Assistant Engine
+        function resetAllSettings() {
+            setBrightnessLevel(100);
+            setVolumeLevel(100);
+            setSpeed(1.0);
+            stopVoiceToText();
+            nightModeActive = false;
+            document.getElementById('btn-night').classList.remove('active');
+            applyVideoFilters();
+            setAppTheme('theme-amoled');
+            clearBgWallpaper();
+            applyEQPreset([0, 0, 0, 0, 0]);
+            setSleepTimer(0);
+            showToast("All Settings Reset to Default");
+            closeModals();
+        }
+
         function runAI(feature) {
             const out = document.getElementById('ai-output');
             const fileName = playlist[currentIndex] ? playlist[currentIndex].name : "No file loaded";
 
             if (feature === 'captions') {
-                setCaptionLang('hi');
-                out.innerHTML = `<strong>AI Auto-Captions:</strong> Speech recognition initialized for <em>${fileName}</em>. Bilingual Hindi & English caption overlay enabled.`;
+                setSpeechLanguage('hi-IN', document.getElementById('lang-hi'));
+                startVoiceToText();
+                out.innerHTML = `<strong>AI Sound-to-Text:</strong> हिंदी (Hindi) में आवाज़ सुनकर लाइव टेक्स्ट लिखना शुरू कर दिया गया है।`;
             } else if (feature === 'enhance') {
                 if (!nightModeActive) toggleNightMode();
                 setVolumeLevel(140);
                 applyEQPreset([6, 3, 4, 3, 5]);
-                out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter activated + 140% Sound Boost & Clear Voice EQ applied.`;
+                out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter + 140% Sound Boost & Clear Voice EQ चालू किया गया।`;
             } else if (feature === 'summary') {
                 const dur = isNaN(video.duration) ? "00:00" : formatTime(video.duration);
-                out.innerHTML = `<strong>AI Media Analysis:</strong><br>• File: ${fileName}<br>• Duration: ${dur}<br>• Resolution: ${video.videoWidth || 'Audio'}x${video.videoHeight || 'Track'}<br>• Recommended Speed: 1.2x for speech`;
+                out.innerHTML = `<strong>AI Media Analysis:</strong><br>• File: ${fileName}<br>• Stored Videos: ${playlist.length}<br>• Duration: ${dur}`;
             } else if (feature === 'translate') {
-                const nextLang = captionLang === 'hi' ? 'en' : 'hi';
-                setCaptionLang(nextLang);
-                out.innerHTML = `<strong>AI Translator:</strong> Switched subtitle language track to <strong>${nextLang === 'hi' ? 'Hindi (हिंदी)' : 'English'}</strong>.`;
+                const nextLang = speechLang === 'hi-IN' ? 'en-IN' : 'hi-IN';
+                setSpeechLanguage(nextLang, document.getElementById(nextLang === 'hi-IN' ? 'lang-hi' : 'lang-en'));
+                out.innerHTML = `<strong>AI Language Switch:</strong> लाइव टेक्स्ट भाषा बदलकर <strong>${nextLang === 'hi-IN' ? 'हिंदी (Hindi)' : 'English'}</strong> कर दी गई है।`;
             }
         }
+
+        // Restore Saved Themes, Logo, Banner & Auto-Stored Videos on App Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('vk_theme');
+            if (savedTheme) document.body.className = savedTheme;
+
+            const savedWall = localStorage.getItem('vk_bg_wall');
+            if (savedWall) document.documentElement.style.setProperty('--bg-image', `url(${savedWall})`);
+
+            const savedLogo = localStorage.getItem('vk_custom_logo');
+            if (savedLogo) applyCustomLogo(savedLogo);
+
+            const savedBrand = localStorage.getItem('vk_brand_name');
+            if (savedBrand) {
+                document.getElementById('app-title-text').innerText = savedBrand;
+                document.getElementById('brand-name-input').value = savedBrand;
+            }
+
+            const savedBStyle = localStorage.getItem('vk_banner_style');
+            if (savedBStyle) applyBannerStyle(parseInt(savedBStyle));
+
+            const savedBTitle = localStorage.getItem('vk_banner_title');
+            if (savedBTitle) {
+                document.getElementById('banner-title-display').innerText = savedBTitle;
+                document.getElementById('banner-title-input').value = savedBTitle;
+            }
+
+            const savedBSub = localStorage.getItem('vk_banner_sub');
+            if (savedBSub) {
+                document.getElementById('banner-sub-display').innerText = savedBSub;
+                document.getElementById('banner-sub-input').value = savedBSub;
+            }
+
+            const savedBImg = localStorage.getItem('vk_banner_img');
+            if (savedBImg) document.getElementById('active-banner').style.backgroundImage = `url(${savedBImg})`;
+
+            initMediaDB();
+        });
     </script>
 </body>
 </html>
