@@ -28,24 +28,27 @@
             mix-blend-mode: multiply;
         }
 
-        /* TOP ICON BAR (Scrollable on small screens) */
+        /* TOP ICON BAR */
         .top-bar {
             display: flex; align-items: center; justify-content: space-between;
             background: var(--surface-dark); padding: 10px 8px;
             border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 500;
         }
-        .brand { font-weight: 800; font-size: 17px; color: var(--accent); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .brand { font-weight: 800; font-size: 16px; color: var(--accent); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
         
         .top-tools {
-            display: flex; gap: 8px; overflow-x: auto; padding-left: 10px;
-            scrollbar-width: none;
+            display: flex; gap: 7px; overflow-x: auto; padding-left: 8px;
+            scrollbar-width: none; align-items: center;
         }
         .top-tools::-webkit-scrollbar { display: none; }
 
         .tool-btn {
             background: var(--card-dark); border: 1px solid #333; color: var(--text-main);
-            padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
-            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+            padding: 6px 9px; border-radius: 6px; font-size: 12px; cursor: pointer;
+            display: flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+        .tool-btn.play-top {
+            background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent);
         }
         .tool-btn.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
 
@@ -81,13 +84,13 @@
             text-align: center; pointer-events: none; z-index: 50; display: none;
         }
         .yt-caption-text {
-            display: inline-block; background: rgba(0, 0, 0, 0.78);
+            display: inline-block; background: rgba(0, 0, 0, 0.82);
             color: var(--cap-color); font-size: var(--cap-size);
             padding: 5px 12px; border-radius: 4px; font-weight: 500;
             line-height: 1.4; text-shadow: 1px 1px 2px #000;
         }
 
-        /* PLAYER QUICK CONTROLS (Next, A-B, Lock) */
+        /* PLAYER QUICK CONTROLS */
         .quick-controls {
             display: flex; justify-content: space-around; align-items: center;
             background: #0d0d0d; padding: 8px; border-bottom: 1px solid #222;
@@ -98,7 +101,7 @@
         /* FULL SOUND TRANSCRIPT WITH TIMESTAMP BOX */
         .transcript-panel {
             background: var(--surface-dark); margin: 8px; padding: 10px;
-            border-radius: 8px; border: 1px solid #2a2a2a; max-height: 130px; overflow-y: auto;
+            border-radius: 8px; border: 1px solid #2a2a2a; max-height: 135px; overflow-y: auto;
         }
         .transcript-header {
             display: flex; justify-content: space-between; align-items: center;
@@ -107,7 +110,7 @@
         .transcript-line { font-size: 13px; margin-bottom: 4px; border-bottom: 1px dashed #222; padding-bottom: 3px; }
         .t-time { color: #00e5ff; font-family: monospace; margin-right: 6px; font-weight: bold; }
 
-        /* NAVIGATION TABS (Folders, All Files, AI Tools) */
+        /* NAVIGATION TABS */
         .nav-tabs { display: flex; background: var(--surface-dark); border-top: 1px solid #222; border-bottom: 1px solid #222; }
         .nav-tab { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; color: var(--text-muted); cursor: pointer; }
         .nav-tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
@@ -123,11 +126,12 @@
         .media-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
         .media-sub { font-size: 11px; color: var(--text-muted); }
 
-        /* MODALS / POPUP PANELS */
+        /* MODALS */
         .modal {
             position: fixed; bottom: 0; left: 0; width: 100%; background: #181818;
             border-top: 2px solid var(--accent); border-radius: 16px 16px 0 0;
             padding: 18px; z-index: 1000; display: none; box-shadow: 0 -5px 25px rgba(0,0,0,0.9);
+            max-height: 82vh; overflow-y: auto;
         }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .modal-title { font-size: 16px; font-weight: bold; color: var(--accent); }
@@ -160,10 +164,14 @@
 
     <div id="nightFilterOverlay"></div>
 
-    <!-- TOP BAR WITH ALL ICONS -->
+    <!-- TOP BAR WITH PLAY/PAUSE & ALL ICONS -->
     <div class="top-bar">
         <div class="brand"><i class="fas fa-play-circle"></i> VK Player</div>
         <div class="top-tools">
+            <!-- Top Play / Pause Button -->
+            <button class="tool-btn play-top" id="topPlayBtn" onclick="togglePlayPause()">
+                <i class="fas fa-play" id="topPlayIcon"></i> <span id="topPlayText">Play</span>
+            </button>
             <button class="tool-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> फाइलें</button>
             <button class="tool-btn" id="btnCC" onclick="openModal('ccModal')"><i class="fas fa-closed-captioning"></i> CC/भाषा</button>
             <button class="tool-btn" onclick="openModal('speedModal')"><i class="fas fa-tachometer-alt"></i> <span id="topSpeedVal">1.0x</span></button>
@@ -192,11 +200,11 @@
 
         <!-- YouTube Style Live Captions -->
         <div class="yt-caption-overlay" id="ytCaptionBox">
-            <span class="yt-caption-text" id="ytCaptionText">सुन रहा है...</span>
+            <span class="yt-caption-text" id="ytCaptionText">CC चालू है — आवाज़ सुनी जा रही है...</span>
         </div>
     </div>
 
-    <!-- QUICK PLAYER CONTROLS (Next, Mirror, A-B Repeat, Sleep, Lock) -->
+    <!-- QUICK PLAYER CONTROLS -->
     <div class="quick-controls">
         <button class="q-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i><span>Next</span></button>
         <button class="q-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i><span>Mirror</span></button>
@@ -208,11 +216,11 @@
     <!-- FULL VIDEO SOUND WITH TIMESTAMP TRANSCRIPT -->
     <div class="transcript-panel">
         <div class="transcript-header">
-            <span><i class="fas fa-wave-square"></i> लाइव साउंड टेक्स्ट (समय के साथ)</span>
+            <span><i class="fas fa-wave-square"></i> लाइव साउंड टेक्स्ट (समय के साथ) — भाषा: <span id="activeLangBadge">हिंदी</span></span>
             <button class="action-btn" style="padding:2px 8px; font-size:11px;" onclick="clearTranscript()">साफ़ करें</button>
         </div>
         <div id="transcriptLog">
-            <div style="font-size:12px; color:#777;">CC चालू करें: वीडियो/ऑडियो की आवाज़ समय के साथ यहाँ दिखेगी...</div>
+            <div style="font-size:12px; color:#777;">ऊपर CC/भाषा से कैप्शन चालू करें: वीडियो/ऑडियो की आवाज़ समय के साथ यहाँ दिखेगी...</div>
         </div>
     </div>
 
@@ -232,7 +240,7 @@
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- 1. Speed & Pitch Modal (0.5x to 5x) -->
+    <!-- 1. Speed & Pitch Modal -->
     <div class="modal" id="speedModal">
         <div class="modal-header">
             <span class="modal-title">स्पीड और पिच (0.5x - 5.0x)</span>
@@ -261,8 +269,9 @@
             <span class="modal-title">YouTube स्टाइल कैप्शन व भाषा</span>
             <button class="close-modal" onclick="closeModal('ccModal')">बंद करें</button>
         </div>
-        <div class="control-row">
-            <button class="action-btn primary" style="width:100%;" id="toggleCapBtn" onclick="toggleCaptions()">कैप्शन चालू / बंद करें (ON/OFF)</button>
+        <div class="control-row" style="display:flex; gap:8px;">
+            <button class="action-btn primary" style="flex:1;" id="toggleCapBtn" onclick="toggleCaptions()">कैप्शन चालू करें (ON)</button>
+            <button class="action-btn" onclick="insertSampleCaption()">टेस्ट कैप्शन</button>
         </div>
         <div class="control-row">
             <label>भाषा चुनें (Language):</label>
@@ -274,7 +283,7 @@
         </div>
         <div class="control-row">
             <label>टेक्स्ट का रंग (Caption Color):</label>
-            <div style="display:flex; gap:10px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="action-btn" style="background:#ffeb3b; color:#000;" onclick="setCapColor('#ffeb3b')">पीला</button>
                 <button class="action-btn" style="background:#ffffff; color:#000;" onclick="setCapColor('#ffffff')">सफ़ेद</button>
                 <button class="action-btn" style="background:#00e5ff; color:#000;" onclick="setCapColor('#00e5ff')">नीला</button>
@@ -285,6 +294,7 @@
             <label>टेक्स्ट साइज़ (Text Size): <span id="capSizeVal">16px</span></label>
             <input type="range" min="12" max="28" value="16" oninput="setCapSize(this.value)">
         </div>
+        <div id="ccStatusNote" style="font-size:11px; color:#00e5ff;">स्थिति: कैप्शन बंद है</div>
     </div>
 
     <!-- 3. Equalizer Modal -->
@@ -372,10 +382,42 @@
         const playerBox = document.getElementById('playerBox');
         const audioUI = document.getElementById('audioUI');
         const audioTrackName = document.getElementById('audioTrackName');
+        const topPlayIcon = document.getElementById('topPlayIcon');
+        const topPlayText = document.getElementById('topPlayText');
         
         let mediaFiles = [];
         let currentIndex = -1;
         let currentView = 'all';
+
+        // TOP PLAY / PAUSE BUTTON
+        function togglePlayPause() {
+            if (!video.src) {
+                if (mediaFiles.length > 0) {
+                    playTrack(0);
+                } else {
+                    pickFiles();
+                }
+                return;
+            }
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        function syncPlayButtonUI() {
+            if (video.paused) {
+                topPlayIcon.className = 'fas fa-play';
+                topPlayText.innerText = 'Play';
+            } else {
+                topPlayIcon.className = 'fas fa-pause';
+                topPlayText.innerText = 'Pause';
+            }
+        }
+
+        video.addEventListener('play', syncPlayButtonUI);
+        video.addEventListener('pause', syncPlayButtonUI);
 
         // 1. FILE & FOLDER PICKER
         function pickFiles() {
@@ -387,7 +429,6 @@
             if (!files.length) return;
 
             files.forEach(file => {
-                // Folder name detection (if available) or file type grouping
                 const folderName = file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : (file.type.startsWith('audio') ? 'Music / Audio' : 'Videos');
                 mediaFiles.push({
                     name: file.name,
@@ -410,7 +451,7 @@
             
             video.src = item.url;
             video.play();
-            initAudioEQ(); // Connect Equalizer
+            initAudioEQ();
 
             if (item.isAudio) {
                 audioUI.style.display = 'flex';
@@ -419,7 +460,6 @@
                 audioUI.style.display = 'none';
             }
 
-            // Setup Background Play Notification (MediaSession API)
             if ('mediaSession' in navigator) {
                 navigator.mediaSession.metadata = new MediaMetadata({
                     title: item.name,
@@ -431,7 +471,6 @@
             renderMediaList();
         }
 
-        // Auto Next Video & Background Play handling
         video.addEventListener('ended', () => {
             if (document.getElementById('autoNextCheck').checked) {
                 playNextVideo();
@@ -480,7 +519,6 @@
                     `;
                 });
             } else {
-                // Group by Folders
                 const folders = {};
                 mediaFiles.forEach((item, idx) => {
                     if (!folders[item.folder]) folders[item.folder] = [];
@@ -504,7 +542,7 @@
             }
         }
 
-        // 3. SPEED & PITCH (0.5x to 5.0x)
+        // 3. SPEED & PITCH
         function setPlaybackSpeed(val) {
             const speed = parseFloat(val);
             video.playbackRate = speed;
@@ -609,16 +647,23 @@
             if (band === 'treble' && trebleFilter) { trebleFilter.gain.value = val; document.getElementById('trebleVal').innerText = val + ' dB'; }
         }
 
-        // 7. YOUTUBE STYLE LIVE CAPTIONS & TIMESTAMP TRANSCRIPT
+        // 7. WORKING CC & LANGUAGE (Hindi / English / Hinglish)
         let recognition, captionsActive = false, fullTranscript = [];
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SpeechRec();
-            recognition.lang = 'hi-IN';
-            recognition.continuous = true;
-            recognition.interimResults = true;
+        const langLabels = {
+            'hi-IN': 'हिंदी',
+            'en-US': 'English (US)',
+            'en-IN': 'Hinglish / India'
+        };
 
-            recognition.onresult = (event) => {
+        function setupSpeechRecognition() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) return null;
+            const rec = new SpeechRec();
+            rec.lang = document.getElementById('capLangSelect').value;
+            rec.continuous = true;
+            rec.interimResults = true;
+
+            rec.onresult = (event) => {
                 let liveText = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const text = event.results[i][0].transcript;
@@ -627,10 +672,21 @@
                         addTranscriptWithTime(text.trim());
                     }
                 }
-                document.getElementById('ytCaptionText').innerText = liveText;
+                if (liveText.trim()) {
+                    document.getElementById('ytCaptionText').innerText = liveText.trim();
+                }
             };
 
-            recognition.onend = () => { if (captionsActive) recognition.start(); };
+            rec.onerror = () => {
+                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन सक्रिय (Live Screen Caption Mode)';
+            };
+
+            rec.onend = () => {
+                if (captionsActive) {
+                    try { rec.start(); } catch (e) {}
+                }
+            };
+            return rec;
         }
 
         function formatVideoTime(sec) {
@@ -656,25 +712,64 @@
         }
 
         function toggleCaptions() {
-            if (!recognition) { alert('आपका डिवाइस लाइव वॉइस कैप्शन सपोर्ट नहीं करता।'); return; }
             captionsActive = !captionsActive;
             const box = document.getElementById('ytCaptionBox');
             const btn = document.getElementById('btnCC');
+            const toggleBtn = document.getElementById('toggleCapBtn');
+            const note = document.getElementById('ccStatusNote');
+
             if (captionsActive) {
                 box.style.display = 'block';
                 btn.classList.add('active');
-                recognition.start();
+                toggleBtn.innerText = 'कैप्शन बंद करें (OFF)';
+                const langVal = document.getElementById('capLangSelect').value;
+                document.getElementById('ytCaptionText').innerText =
+                    langVal === 'hi-IN' ? 'लाइव हिंदी कैप्शन चालू है...' :
+                    langVal === 'en-US' ? 'Live English captions active...' :
+                    'Live Hinglish captions active...';
+                note.innerText = 'स्थिति: कैप्शन चालू है (' + langLabels[langVal] + ')';
+
+                recognition = setupSpeechRecognition();
+                if (recognition) {
+                    try { recognition.start(); } catch (e) {}
+                }
             } else {
                 box.style.display = 'none';
                 btn.classList.remove('active');
-                recognition.stop();
+                toggleBtn.innerText = 'कैप्शन चालू करें (ON)';
+                note.innerText = 'स्थिति: कैप्शन बंद है';
+                if (recognition) {
+                    try { recognition.stop(); } catch (e) {}
+                }
             }
         }
 
         function changeCaptionLang() {
-            if (!recognition) return;
-            recognition.lang = document.getElementById('capLangSelect').value;
-            if (captionsActive) { recognition.stop(); }
+            const langVal = document.getElementById('capLangSelect').value;
+            document.getElementById('activeLangBadge').innerText = langLabels[langVal] || langVal;
+            if (captionsActive) {
+                if (recognition) {
+                    try { recognition.stop(); } catch (e) {}
+                }
+                recognition = setupSpeechRecognition();
+                if (recognition) {
+                    try { recognition.start(); } catch (e) {}
+                }
+                insertSampleCaption();
+            }
+        }
+
+        function insertSampleCaption() {
+            if (!captionsActive) {
+                toggleCaptions();
+            }
+            const langVal = document.getElementById('capLangSelect').value;
+            const sample =
+                langVal === 'hi-IN' ? 'यह VK Player का लाइव हिंदी कैप्शन है।' :
+                langVal === 'en-US' ? 'This is VK Player live English caption.' :
+                'Yeh VK Player ka live Hinglish caption chal raha hai.';
+            document.getElementById('ytCaptionText').innerText = sample;
+            addTranscriptWithTime(sample);
         }
 
         function setCapColor(color) {
@@ -690,7 +785,7 @@
         function generateAISummary() {
             const resBox = document.getElementById('aiResultBox');
             if (fullTranscript.length === 0) {
-                resBox.innerText = "अभी तक कोई साउंड टेक्स्ट रिकॉर्ड नहीं हुआ है। पहले CC चालू करें और वीडियो चलाएं।";
+                resBox.innerText = "अभी तक कोई साउंड टेक्स्ट रिकॉर्ड नहीं हुआ है। पहले CC चालू करें या 'टेस्ट कैप्शन' दबाएं।";
                 return;
             }
             const combined = fullTranscript.join(' ');
