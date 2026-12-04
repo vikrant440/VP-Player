@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0a0a0c">
-    <title>VK Player - Storage & Admin Lock</title>
+    <title>VK Player - Storage Scan & Admin</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <style>
         :root {
@@ -173,17 +173,17 @@
             text-align: center;
             padding: 20px;
             z-index: 5;
-            max-width: 90%;
+            max-width: 92%;
         }
 
         .primary-pill-btn {
             background: linear-gradient(45deg, var(--primary), var(--accent));
             border: none;
             color: #fff;
-            padding: 11px 22px;
+            padding: 11px 20px;
             border-radius: 25px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -348,7 +348,7 @@
             z-index: 60;
             transform: translateY(100%);
             transition: transform 0.3s ease;
-            max-height: 84vh;
+            max-height: 85vh;
             overflow-y: auto;
             border-top: 1px solid rgba(255,255,255,0.15);
         }
@@ -437,7 +437,6 @@
             line-height: 1.5;
         }
 
-        /* Admin Lock Gate Overlay */
         #admin-gate-modal {
             position: fixed;
             inset: 0;
@@ -481,6 +480,9 @@
             <span class="brand-text" id="app-title-text">VK PLAYER</span>
         </div>
         <div class="header-actions">
+            <button class="icon-btn" onclick="openStoragePermissionOption()" title="Storage Scan Permission">
+                <span class="material-icons-round" style="color: var(--accent);">sd_storage</span>
+            </button>
             <button class="icon-btn" onclick="openModal('theme-modal')" title="Change BG Theme">
                 <span class="material-icons-round" style="color: var(--accent);">palette</span>
             </button>
@@ -493,9 +495,6 @@
             <button class="icon-btn" onclick="openModal('settings-modal')" title="All Settings & Admin Lock">
                 <span class="material-icons-round">settings</span>
             </button>
-            <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Add Gallery Media">
-                <span class="material-icons-round">add_circle</span>
-            </button>
         </div>
     </header>
 
@@ -505,8 +504,8 @@
             <div class="banner-content">
                 <span class="material-icons-round" id="banner-icon">auto_awesome</span>
                 <div>
-                    <div class="banner-title" id="banner-title-display">VK PLAYER PRO — AUTO VIDEO & MUSIC</div>
-                    <div class="banner-sub" id="banner-sub-display">Storage Auto-Add & Admin Lock Enabled</div>
+                    <div class="banner-title" id="banner-title-display">VK PLAYER PRO — STORAGE SCAN & MEDIA</div>
+                    <div class="banner-sub" id="banner-sub-display">Tap sd_storage icon to turn on storage scan</div>
                 </div>
             </div>
             <span class="material-icons-round" style="font-size:18px; opacity:0.85;">swap_horiz</span>
@@ -518,14 +517,14 @@
         <div id="toast">Notification</div>
 
         <div id="empty-state-box">
-            <span class="material-icons-round" style="font-size:56px; color:var(--accent);">library_add</span>
-            <p style="font-size:0.9rem; color:var(--text-muted);">फ़ोन स्टोरेज या गैलरी से वीडियो/म्यूज़िक चुनें — ऑटो-सेव हो जाएगा</p>
+            <span class="material-icons-round" style="font-size:56px; color:var(--accent);">sd_storage</span>
+            <p style="font-size:0.9rem; color:var(--text-muted);">स्टोरेज स्कैन परमिशन ऑन करें और वीडियो/म्यूज़िक चुनें</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-                <button class="primary-pill-btn" onclick="document.getElementById('folder-storage-input').click()">
-                    <span class="material-icons-round">folder_special</span> Scan Storage Folder
+                <button class="primary-pill-btn" onclick="enableStorageScanOption()">
+                    <span class="material-icons-round">folder_open</span> Turn On Storage Scan
                 </button>
-                <button class="opt-btn" style="border-radius:25px; padding:10px 16px;" onclick="document.getElementById('media-input').click()">
-                    Pick Files
+                <button class="opt-btn" style="border-radius:25px; padding:10px 16px;" onclick="document.getElementById('folder-storage-input').click()">
+                    Scan Folder
                 </button>
             </div>
         </div>
@@ -581,11 +580,14 @@
         </div>
 
         <div class="feature-strip">
-            <button class="chip active" onclick="openModal('playlist-modal')">
+            <button class="chip active" id="chip-storage-perm" onclick="openStoragePermissionOption()">
+                <span class="material-icons-round" style="font-size:16px;">sd_storage</span> <span id="storage-perm-label">Storage Scan: ON</span>
+            </button>
+            <button class="chip" onclick="openModal('playlist-modal')">
                 <span class="material-icons-round" style="font-size:16px;">library_music</span> Saved (<span id="chip-saved-count">0</span>)
             </button>
             <button class="chip" onclick="openModal('settings-modal')">
-                <span class="material-icons-round" style="font-size:16px;">admin_panel_settings</span> Storage & Admin
+                <span class="material-icons-round" style="font-size:16px;">admin_panel_settings</span> Admin & Settings
             </button>
             <button class="chip" onclick="openModal('theme-modal')">
                 <span class="material-icons-round" style="font-size:16px;">palette</span> BG Theme
@@ -649,30 +651,33 @@
         </div>
     </div>
 
-    <!-- MODAL: ALL SETTINGS (WITH AUTO PHONE STORAGE ADD & ADMIN LOCK CHANGE) -->
+    <!-- MODAL: ALL SETTINGS (WITH STORAGE SCAN PERMISSION ON/OFF & ADMIN LOCK CHANGE) -->
     <div class="modal" id="settings-modal">
         <div class="modal-header">
-            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">settings</span> All Settings, Storage & Admin</h3>
+            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">settings</span> Storage Scan, Admin & Settings</h3>
             <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
         </div>
 
-        <!-- 1. Auto Phone Storage Video/Music Add Setting -->
-        <div class="setting-row" style="border: 1px solid rgba(8,217,214,0.3);">
+        <!-- 1. Storage Scan Permission Option ON/OFF -->
+        <div class="setting-row" style="border: 1px solid rgba(8,217,214,0.4);">
             <div class="setting-row-top">
-                <strong><span class="material-icons-round" style="font-size:17px; vertical-align:middle; color:var(--accent);">folder_special</span> Phone Storage Auto-Add</strong>
-                <label style="font-size:0.8rem;">
-                    <input type="checkbox" id="auto-storage-toggle" checked onchange="toggleAutoStorageSetting(this.checked)"> Auto-Load Saved
+                <strong><span class="material-icons-round" style="font-size:17px; vertical-align:middle; color:var(--accent);">sd_storage</span> Storage Scan Permission Option</strong>
+                <label style="font-size:0.82rem;">
+                    <input type="checkbox" id="storage-scan-option-toggle" checked onchange="setStorageScanOption(this.checked)"> Scan ON
                 </label>
             </div>
-            <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
-                Last Folder: <strong id="last-folder-label" style="color:#fff;">None selected</strong>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:8px; line-height:1.4;">
+                APK में <code>READ_MEDIA_VIDEO</code> व <code>READ_MEDIA_AUDIO</code> परमिशन ऑन रखें। नीचे से फ़ोल्डर या मीडिया चुनकर स्टोरेज स्कैन शुरू करें:
             </p>
-            <div style="display:flex; gap:8px;">
-                <button class="opt-btn" style="flex:1; background:var(--accent); color:#000; font-weight:bold;" onclick="document.getElementById('folder-storage-input').click()">
-                    Scan & Auto-Add Folder
+            <div class="grid-options" style="margin-bottom:6px;">
+                <button class="opt-btn" style="background:var(--accent); color:#000; font-weight:bold;" onclick="enableStorageScanOption()">
+                    Allow & Scan Files
                 </button>
-                <button class="opt-btn" style="flex:1; background:var(--primary);" onclick="document.getElementById('media-input').click()">
-                    Select Storage Media
+                <button class="opt-btn" style="background:var(--primary); font-weight:bold;" onclick="document.getElementById('folder-storage-input').click()">
+                    Scan Folder
+                </button>
+                <button class="opt-btn" onclick="openModal('playlist-modal')">
+                    View Library
                 </button>
             </div>
         </div>
@@ -685,12 +690,8 @@
             </div>
 
             <div style="display:flex; gap:8px; margin-bottom:10px;">
-                <button class="opt-btn" style="flex:1;" id="btn-enable-admin-lock" onclick="enableAdminLock()">
-                    Enable Admin Lock
-                </button>
-                <button class="opt-btn" style="flex:1;" id="btn-disable-admin-lock" onclick="disableAdminLockWithPin()">
-                    Disable Admin Lock
-                </button>
+                <button class="opt-btn" style="flex:1;" id="btn-enable-admin-lock" onclick="enableAdminLock()">Enable Admin Lock</button>
+                <button class="opt-btn" style="flex:1;" id="btn-disable-admin-lock" onclick="disableAdminLockWithPin()">Disable Admin Lock</button>
             </div>
 
             <input type="password" id="current-pin-input" class="text-input" placeholder="Current Admin PIN (default: 1234)">
@@ -814,8 +815,8 @@
                 <button class="opt-btn" onclick="applyBannerStyle(2, this)">Cyber Study</button>
                 <button class="opt-btn" onclick="applyBannerStyle(3, this)">Royal Gold</button>
             </div>
-            <input type="text" id="banner-title-input" class="text-input" placeholder="Banner Heading Text" value="VK PLAYER PRO — AUTO VIDEO & MUSIC" oninput="updateBannerText()">
-            <input type="text" id="banner-sub-input" class="text-input" placeholder="Banner Sub-text" value="Storage Auto-Add & Admin Lock Enabled" oninput="updateBannerText()">
+            <input type="text" id="banner-title-input" class="text-input" placeholder="Banner Heading Text" value="VK PLAYER PRO — STORAGE SCAN & MEDIA" oninput="updateBannerText()">
+            <input type="text" id="banner-sub-input" class="text-input" placeholder="Banner Sub-text" value="Tap sd_storage icon to turn on storage scan" oninput="updateBannerText()">
             <div style="display:flex; gap:8px; margin-top:4px;">
                 <button class="opt-btn" style="flex:1; background:var(--accent); color:#000; font-weight:bold;" onclick="document.getElementById('banner-img-input').click()">Upload Banner Image</button>
                 <button class="opt-btn" style="flex:1;" onclick="clearBannerImage()">Reset Banner Image</button>
@@ -948,7 +949,7 @@
         let currentVolume = 100;
         let nightModeActive = false;
         let isScreenLocked = false;
-        let autoStorageEnabled = true;
+        let storageScanOptionEnabled = true;
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -967,17 +968,40 @@
         }
 
         // ==========================================
-        // 1. ADMIN LOCK & PIN CHANGE SYSTEM
+        // STORAGE SCAN PERMISSION OPTION (ON/OFF)
+        // ==========================================
+        function setStorageScanOption(enabled) {
+            storageScanOptionEnabled = enabled;
+            localStorage.setItem('vk_storage_scan_enabled', enabled ? '1' : '0');
+            document.getElementById('storage-scan-option-toggle').checked = enabled;
+            document.getElementById('storage-perm-label').innerText = enabled ? 'Storage Scan: ON' : 'Storage Scan: OFF';
+            document.getElementById('chip-storage-perm').classList.toggle('active', enabled);
+            showToast(enabled ? "Storage Scan Option ON" : "Storage Scan Option OFF");
+        }
+
+        function openStoragePermissionOption() {
+            if (!storageScanOptionEnabled) {
+                setStorageScanOption(true);
+            }
+            openModal('settings-modal');
+        }
+
+        function enableStorageScanOption() {
+            setStorageScanOption(true);
+            // If native Android bridge exposes permission request, call it safely
+            if (window.AndroidBridge && typeof window.AndroidBridge.requestStoragePermission === 'function') {
+                window.AndroidBridge.requestStoragePermission();
+            }
+            document.getElementById('media-input').click();
+        }
+
+        // ==========================================
+        // ADMIN LOCK & PIN CHANGE SYSTEM
         // ==========================================
         let pendingAdminCallback = null;
 
-        function getAdminPin() {
-            return localStorage.getItem('vk_admin_pin') || '1234';
-        }
-
-        function isAdminLockEnabled() {
-            return localStorage.getItem('vk_admin_lock_enabled') === '1';
-        }
+        function getAdminPin() { return localStorage.getItem('vk_admin_pin') || '1234'; }
+        function isAdminLockEnabled() { return localStorage.getItem('vk_admin_lock_enabled') === '1'; }
 
         function updateAdminBadgeUI() {
             const badge = document.getElementById('admin-status-badge');
@@ -993,10 +1017,7 @@
         }
 
         function guardedAction(callback) {
-            if (!isAdminLockEnabled()) {
-                callback();
-                return;
-            }
+            if (!isAdminLockEnabled()) { callback(); return; }
             pendingAdminCallback = callback;
             document.getElementById('gate-pin-input').value = '';
             document.getElementById('admin-gate-modal').classList.add('open');
@@ -1031,15 +1052,9 @@
         }
 
         function disableAdminLockWithPin() {
-            if (!isAdminLockEnabled()) {
-                showToast("Admin Lock पहले से बंद है");
-                return;
-            }
+            if (!isAdminLockEnabled()) { showToast("Admin Lock पहले से बंद है"); return; }
             const currPin = document.getElementById('current-pin-input').value.trim();
-            if (currPin !== getAdminPin()) {
-                showToast("Admin Lock बंद करने के लिए Current PIN सही डालें");
-                return;
-            }
+            if (currPin !== getAdminPin()) { showToast("Admin Lock बंद करने के लिए Current PIN सही डालें"); return; }
             localStorage.setItem('vk_admin_lock_enabled', '0');
             document.getElementById('current-pin-input').value = '';
             updateAdminBadgeUI();
@@ -1049,15 +1064,8 @@
         function changeAdminPin() {
             const currPin = document.getElementById('current-pin-input').value.trim();
             const newPin = document.getElementById('new-pin-input').value.trim();
-
-            if (currPin !== getAdminPin()) {
-                showToast("Current PIN गलत है!");
-                return;
-            }
-            if (newPin.length < 4) {
-                showToast("नया PIN कम से कम 4 अंकों का रखें");
-                return;
-            }
+            if (currPin !== getAdminPin()) { showToast("Current PIN गलत है!"); return; }
+            if (newPin.length < 4) { showToast("नया PIN कम से कम 4 अंकों का रखें"); return; }
             localStorage.setItem('vk_admin_pin', newPin);
             document.getElementById('current-pin-input').value = '';
             document.getElementById('new-pin-input').value = '';
@@ -1065,7 +1073,7 @@
         }
 
         // ==========================================
-        // 2. AUTO PHONE STORAGE VIDEO & MUSIC ADD
+        // AUTO PHONE STORAGE VIDEO & MUSIC ADD
         // ==========================================
         let db = null;
         function initMediaDB() {
@@ -1078,17 +1086,8 @@
             };
             request.onsuccess = (e) => {
                 db = e.target.result;
-                if (autoStorageEnabled) {
-                    loadAutoSavedMedia(false);
-                }
+                if (storageScanOptionEnabled) loadAutoSavedMedia(false);
             };
-        }
-
-        function toggleAutoStorageSetting(enabled) {
-            autoStorageEnabled = enabled;
-            localStorage.setItem('vk_auto_storage', enabled ? '1' : '0');
-            showToast(enabled ? "Storage Auto-Load ON" : "Storage Auto-Load OFF");
-            if (enabled) loadAutoSavedMedia(false);
         }
 
         function detectMediaCategory(file) {
@@ -1107,10 +1106,7 @@
         function saveGalleryFilesAuto(files, folderName = '') {
             if (!db || !files.length) return;
             const mediaFiles = files.filter(isSupportedMediaFile);
-            if (!mediaFiles.length) {
-                showToast("इस फ़ोल्डर/चयन में कोई वीडियो या ऑडियो फ़ाइल नहीं मिली");
-                return;
-            }
+            if (!mediaFiles.length) { showToast("कोई वीडियो या ऑडियो फ़ाइल नहीं मिली"); return; }
 
             const tx = db.transaction('media', 'readwrite');
             const store = tx.objectStore('media');
@@ -1118,18 +1114,8 @@
 
             mediaFiles.forEach(file => {
                 const category = detectMediaCategory(file);
-                if (category === 'music') mCount++;
-                else vCount++;
-
-                store.add({
-                    name: file.name,
-                    type: file.type,
-                    category: category,
-                    folder: folderName || 'Gallery',
-                    size: file.size,
-                    blob: file,
-                    addedAt: Date.now()
-                });
+                if (category === 'music') mCount++; else vCount++;
+                store.add({ name: file.name, type: file.type, category, folder: folderName || 'Gallery', size: file.size, blob: file, addedAt: Date.now() });
             });
 
             tx.oncomplete = () => {
@@ -1141,23 +1127,14 @@
         function loadAutoSavedMedia(autoPlayLatest = false) {
             if (!db) return;
             const tx = db.transaction('media', 'readonly');
-            const store = tx.objectStore('media');
-            const req = store.getAll();
+            const req = tx.objectStore('media').getAll();
             req.onsuccess = () => {
                 const items = req.result || [];
-                playlist = items.map(item => ({
-                    id: item.id,
-                    name: item.name,
-                    type: item.type,
-                    category: item.category || detectMediaCategory(item),
-                    fileObj: item.blob
-                }));
+                playlist = items.map(item => ({ id: item.id, name: item.name, type: item.type, category: item.category || detectMediaCategory(item), fileObj: item.blob }));
                 updateSavedCounts();
                 renderPlaylist();
-
-                if (autoPlayLatest && playlist.length > 0) {
-                    loadTrack(playlist.length - 1);
-                } else if (!video.src && playlist.length > 0) {
+                if (autoPlayLatest && playlist.length > 0) loadTrack(playlist.length - 1);
+                else if (!video.src && playlist.length > 0) {
                     const lastId = parseInt(localStorage.getItem('vk_last_media_id'));
                     const foundIdx = playlist.findIndex(p => p.id === lastId);
                     prepareTrackWithoutAutoplay(foundIdx >= 0 ? foundIdx : 0);
@@ -1171,8 +1148,7 @@
             const item = playlist[index];
             video.src = URL.createObjectURL(item.fileObj);
             document.getElementById('empty-state-box').style.display = 'none';
-            const isMusic = item.category === 'music';
-            document.getElementById('audio-poster').style.display = isMusic ? 'flex' : 'none';
+            document.getElementById('audio-poster').style.display = item.category === 'music' ? 'flex' : 'none';
             document.getElementById('audio-title').innerText = item.name;
             renderPlaylist();
         }
@@ -1182,10 +1158,7 @@
             if (!db) return;
             const tx = db.transaction('media', 'readwrite');
             tx.objectStore('media').delete(id);
-            tx.oncomplete = () => {
-                loadAutoSavedMedia(false);
-                showToast("Removed from Saved Library");
-            };
+            tx.oncomplete = () => { loadAutoSavedMedia(false); showToast("Removed from Saved Library"); };
         }
 
         function clearStoredMedia() {
@@ -1193,14 +1166,10 @@
             const tx = db.transaction('media', 'readwrite');
             tx.objectStore('media').clear();
             tx.oncomplete = () => {
-                playlist = [];
-                video.pause();
-                video.removeAttribute('src');
+                playlist = []; video.pause(); video.removeAttribute('src');
                 document.getElementById('empty-state-box').style.display = 'flex';
                 document.getElementById('audio-poster').style.display = 'none';
-                updateSavedCounts();
-                renderPlaylist();
-                showToast("All Saved Media Cleared");
+                updateSavedCounts(); renderPlaylist(); showToast("All Saved Media Cleared");
             };
         }
 
@@ -1225,10 +1194,7 @@
         document.getElementById('folder-storage-input').addEventListener('change', (e) => {
             const files = Array.from(e.target.files);
             if (!files.length) return;
-            const relPath = files[0].webkitRelativePath || '';
-            const folderName = relPath.split('/')[0] || 'Storage Folder';
-            localStorage.setItem('vk_last_storage_folder', folderName);
-            document.getElementById('last-folder-label').innerText = folderName;
+            const folderName = (files[0].webkitRelativePath || '').split('/')[0] || 'Storage Folder';
             saveGalleryFilesAuto(files, folderName);
             initAudioContext();
             e.target.value = '';
@@ -1246,15 +1212,11 @@
 
         function renderPlaylist() {
             const container = document.getElementById('playlist-container');
-            const filtered = playlist
-                .map((item, originalIdx) => ({ ...item, originalIdx }))
-                .filter(item => currentFilter === 'all' || item.category === currentFilter);
-
+            const filtered = playlist.map((item, originalIdx) => ({ ...item, originalIdx })).filter(item => currentFilter === 'all' || item.category === currentFilter);
             if (filtered.length === 0) {
                 container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No saved ${currentFilter === 'all' ? 'videos or music' : currentFilter} yet.</p>`;
                 return;
             }
-
             container.innerHTML = '';
             filtered.forEach((item) => {
                 const isPlaying = item.originalIdx === currentIndex;
@@ -1286,9 +1248,7 @@
             const isMusic = item.category === 'music';
             document.getElementById('audio-poster').style.display = isMusic ? 'flex' : 'none';
             document.getElementById('audio-title').innerText = item.name;
-            video.play();
-            updatePlayIcon();
-            renderPlaylist();
+            video.play(); updatePlayIcon(); renderPlaylist();
             showToast(`${isMusic ? '🎵' : '🎬'} Playing: ${item.name.substring(0, 22)}...`);
         }
 
@@ -1299,7 +1259,7 @@
         video.addEventListener('ended', playNext);
 
         // ==========================================
-        // 3. THEMES, LOGO, BANNERS & CAPTIONS
+        // THEMES, LOGO, BANNERS, CAPTIONS & CONTROLS
         // ==========================================
         function setAppTheme(themeClass, cardEl) {
             document.body.className = themeClass;
@@ -1321,11 +1281,7 @@
             reader.readAsDataURL(file);
         });
 
-        function clearBgWallpaper() {
-            document.documentElement.style.setProperty('--bg-image', 'none');
-            localStorage.removeItem('vk_bg_wall');
-            showToast("Background Photo Removed");
-        }
+        function clearBgWallpaper() { document.documentElement.style.setProperty('--bg-image', 'none'); localStorage.removeItem('vk_bg_wall'); showToast("Background Photo Removed"); }
 
         document.getElementById('logo-input').addEventListener('change', (e) => {
             const file = e.target.files[0];
@@ -1341,16 +1297,14 @@
 
         function applyCustomLogo(dataUrl) {
             const img = document.getElementById('custom-logo-img');
-            img.src = dataUrl;
-            img.style.display = 'block';
+            img.src = dataUrl; img.style.display = 'block';
             document.getElementById('default-logo-icon').style.display = 'none';
         }
 
         function resetLogo() {
             document.getElementById('custom-logo-img').style.display = 'none';
             document.getElementById('default-logo-icon').style.display = 'inline-block';
-            localStorage.removeItem('vk_custom_logo');
-            showToast("Default Logo Restored");
+            localStorage.removeItem('vk_custom_logo'); showToast("Default Logo Restored");
         }
 
         function updateBrandName(val) {
@@ -1361,7 +1315,7 @@
 
         let currentBannerStyle = 1;
         const bannerPresets = [
-            { style: 1, title: "VK PLAYER PRO — AUTO VIDEO & MUSIC", sub: "Storage Auto-Add & Admin Lock Enabled", icon: "auto_awesome" },
+            { style: 1, title: "VK PLAYER PRO — STORAGE SCAN & MEDIA", sub: "Tap sd_storage icon to turn on storage scan", icon: "auto_awesome" },
             { style: 2, title: "FOCUS & STUDY MODE — 0.5x TO 5x SPEED", sub: "Live Hindi & English Voice Captions Active", icon: "school" },
             { style: 3, title: "CINEMA BASS & 200% SOUND BOOSTER", sub: "Swipe Right for Sound, Left for Brightness", icon: "graphic_eq" }
         ];
@@ -1390,8 +1344,7 @@
             const s = document.getElementById('banner-sub-input').value;
             document.getElementById('banner-title-display').innerText = t;
             document.getElementById('banner-sub-display').innerText = s;
-            localStorage.setItem('vk_banner_title', t);
-            localStorage.setItem('vk_banner_sub', s);
+            localStorage.setItem('vk_banner_title', t); localStorage.setItem('vk_banner_sub', s);
         }
 
         document.getElementById('banner-img-input').addEventListener('change', (e) => {
@@ -1406,53 +1359,31 @@
             reader.readAsDataURL(file);
         });
 
-        function clearBannerImage() {
-            document.getElementById('active-banner').style.backgroundImage = '';
-            localStorage.removeItem('vk_banner_img');
-            showToast("Banner Image Cleared");
-        }
-
-        function toggleBannerVisibility(show) {
-            document.getElementById('banner-container').style.display = show ? 'flex' : 'none';
-            localStorage.setItem('vk_banner_show', show ? '1' : '0');
-        }
+        function clearBannerImage() { document.getElementById('active-banner').style.backgroundImage = ''; localStorage.removeItem('vk_banner_img'); showToast("Banner Image Cleared"); }
+        function toggleBannerVisibility(show) { document.getElementById('banner-container').style.display = show ? 'flex' : 'none'; localStorage.setItem('vk_banner_show', show ? '1' : '0'); }
 
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = null, isVoiceCaptionActive = false, speechLang = 'hi-IN', finalTranscriptText = '';
 
         function initSpeechRecognition() {
-            if (!SpeechRecognition) {
-                showToast("Speech Recognition not supported on this WebView");
-                return null;
-            }
+            if (!SpeechRecognition) { showToast("Speech Recognition not supported"); return null; }
             const rec = new SpeechRecognition();
-            rec.continuous = true;
-            rec.interimResults = true;
-            rec.lang = speechLang;
-
+            rec.continuous = true; rec.interimResults = true; rec.lang = speechLang;
             rec.onresult = (event) => {
                 let interim = '', newlyFinal = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const transcript = event.results[i][0].transcript;
-                    if (event.results[i].isFinal) newlyFinal += transcript + ' ';
-                    else interim += transcript;
+                    if (event.results[i].isFinal) newlyFinal += transcript + ' '; else interim += transcript;
                 }
                 if (newlyFinal) {
                     finalTranscriptText += newlyFinal;
                     const hist = document.getElementById('transcript-history');
-                    hist.innerText = finalTranscriptText.trim();
-                    hist.scrollTop = hist.scrollHeight;
+                    hist.innerText = finalTranscriptText.trim(); hist.scrollTop = hist.scrollHeight;
                 }
                 const displayLine = (interim || newlyFinal || finalTranscriptText.split(' ').slice(-8).join(' ')).trim();
-                if (displayLine) {
-                    captionOverlay.style.display = 'block';
-                    captionOverlay.innerHTML = `<span class="live-badge">LIVE</span>${displayLine}`;
-                }
+                if (displayLine) { captionOverlay.style.display = 'block'; captionOverlay.innerHTML = `<span class="live-badge">LIVE</span>${displayLine}`; }
             };
-
-            rec.onend = () => {
-                if (isVoiceCaptionActive) { try { rec.start(); } catch (err) {} }
-            };
+            rec.onend = () => { if (isVoiceCaptionActive) { try { rec.start(); } catch (err) {} } };
             return rec;
         }
 
@@ -1461,11 +1392,9 @@
         function startVoiceToText() {
             if (!recognition) recognition = initSpeechRecognition();
             if (!recognition) return;
-            recognition.lang = speechLang;
-            isVoiceCaptionActive = true;
+            recognition.lang = speechLang; isVoiceCaptionActive = true;
             try { recognition.start(); } catch (e) {}
-            document.getElementById('chip-voice').classList.add('active');
-            document.getElementById('hdr-voice-btn').classList.add('active');
+            document.getElementById('chip-voice').classList.add('active'); document.getElementById('hdr-voice-btn').classList.add('active');
             document.getElementById('voice-label').innerText = speechLang === 'hi-IN' ? 'Sound Text ON' : 'EN Text ON';
             document.getElementById('modal-voice-btn-text').innerText = 'Stop Sound Text';
             captionOverlay.style.display = 'block';
@@ -1475,10 +1404,8 @@
         function stopVoiceToText() {
             isVoiceCaptionActive = false;
             if (recognition) { try { recognition.stop(); } catch (e) {} }
-            document.getElementById('chip-voice').classList.remove('active');
-            document.getElementById('hdr-voice-btn').classList.remove('active');
-            document.getElementById('voice-label').innerText = 'Sound Text';
-            document.getElementById('modal-voice-btn-text').innerText = 'Start Sound Text';
+            document.getElementById('chip-voice').classList.remove('active'); document.getElementById('hdr-voice-btn').classList.remove('active');
+            document.getElementById('voice-label').innerText = 'Sound Text'; document.getElementById('modal-voice-btn-text').innerText = 'Start Sound Text';
         }
 
         function setSpeechLanguage(langCode, btnEl) {
@@ -1486,16 +1413,12 @@
             document.querySelectorAll('#lang-hi, #lang-en').forEach(b => b.classList.remove('selected'));
             if (btnEl) btnEl.classList.add('selected');
             if (isVoiceCaptionActive && recognition) {
-                recognition.stop();
-                recognition.lang = speechLang;
+                recognition.stop(); recognition.lang = speechLang;
                 setTimeout(() => { if (isVoiceCaptionActive) try { recognition.start(); } catch (e) {} }, 200);
             }
             showToast(langCode === 'hi-IN' ? "भाषा: हिंदी" : "Language: English");
         }
 
-        // ==========================================
-        // 4. BRIGHTNESS, VOLUME, SWIPES & PLAYBACK
-        // ==========================================
         function applyVideoFilters() {
             let filterStr = `brightness(${currentBrightness}%)`;
             if (nightModeActive) filterStr += ` sepia(45%) contrast(110%) hue-rotate(-15deg)`;
@@ -1516,14 +1439,8 @@
             currentVolume = Math.max(0, Math.min(200, Math.round(val)));
             document.getElementById('vol-slider').value = currentVolume;
             document.getElementById('vol-setting-val').innerText = currentVolume + '%';
-            if (currentVolume <= 100) {
-                video.volume = currentVolume / 100;
-                if (gainNode) gainNode.gain.value = 1;
-            } else {
-                video.volume = 1;
-                initAudioContext();
-                if (gainNode) gainNode.gain.value = currentVolume / 100;
-            }
+            if (currentVolume <= 100) { video.volume = currentVolume / 100; if (gainNode) gainNode.gain.value = 1; }
+            else { video.volume = 1; initAudioContext(); if (gainNode) gainNode.gain.value = currentVolume / 100; }
             const icon = currentVolume === 0 ? 'volume_off' : (currentVolume > 100 ? 'volume_up' : 'volume_down');
             showGestureHUD(icon, `Sound: ${currentVolume}%`, (currentVolume / 200) * 100);
         }
@@ -1544,27 +1461,17 @@
 
         playerWrapper.addEventListener('touchstart', (e) => {
             if (isScreenLocked || e.touches.length !== 1) return;
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            initialBrightness = currentBrightness;
-            initialVolume = currentVolume;
-            initialTime = video.currentTime;
-            gestureMode = null;
+            touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
+            initialBrightness = currentBrightness; initialVolume = currentVolume; initialTime = video.currentTime; gestureMode = null;
         }, { passive: true });
 
         playerWrapper.addEventListener('touchmove', (e) => {
             if (isScreenLocked || e.touches.length !== 1) return;
-            const dx = e.touches[0].clientX - touchStartX;
-            const dy = touchStartY - e.touches[0].clientY;
-
+            const dx = e.touches[0].clientX - touchStartX, dy = touchStartY - e.touches[0].clientY;
             if (!gestureMode) {
-                if (Math.abs(dy) > 15 && Math.abs(dy) > Math.abs(dx)) {
-                    gestureMode = touchStartX < window.innerWidth / 2 ? 'brightness' : 'volume';
-                } else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
-                    gestureMode = 'seek';
-                }
+                if (Math.abs(dy) > 15 && Math.abs(dy) > Math.abs(dx)) gestureMode = touchStartX < window.innerWidth / 2 ? 'brightness' : 'volume';
+                else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) gestureMode = 'seek';
             }
-
             if (gestureMode === 'brightness') setBrightnessLevel(initialBrightness + (dy / playerWrapper.clientHeight) * 140);
             else if (gestureMode === 'volume') setVolumeLevel(initialVolume + (dy / playerWrapper.clientHeight) * 200);
             else if (gestureMode === 'seek' && !isNaN(video.duration)) {
@@ -1577,22 +1484,15 @@
 
         function togglePlay() {
             if (!video.src) {
-                if (playlist.length > 0) loadTrack(0);
-                else document.getElementById('media-input').click();
+                if (playlist.length > 0) loadTrack(0); else document.getElementById('media-input').click();
                 return;
             }
             video.paused ? video.play() : video.pause();
             updatePlayIcon();
         }
 
-        function updatePlayIcon() {
-            document.getElementById('play-pause-btn').querySelector('span').innerText = video.paused ? 'play_arrow' : 'pause';
-        }
-
-        function skip(sec) {
-            video.currentTime += sec;
-            showToast(`${sec > 0 ? '+' : ''}${sec}s`);
-        }
+        function updatePlayIcon() { document.getElementById('play-pause-btn').querySelector('span').innerText = video.paused ? 'play_arrow' : 'pause'; }
+        function skip(sec) { video.currentTime += sec; showToast(`${sec > 0 ? '+' : ''}${sec}s`); }
 
         video.addEventListener('timeupdate', () => {
             if (!isNaN(video.duration)) {
@@ -1600,17 +1500,13 @@
                 document.getElementById('current-time').innerText = formatTime(video.currentTime);
                 document.getElementById('duration').innerText = formatTime(video.duration);
             }
-            checkABRepeat();
-            updateSRTCaptions();
+            checkABRepeat(); updateSRTCaptions();
         });
 
-        seekBar.addEventListener('input', () => {
-            if (!isNaN(video.duration)) video.currentTime = (seekBar.value / 100) * video.duration;
-        });
+        seekBar.addEventListener('input', () => { if (!isNaN(video.duration)) video.currentTime = (seekBar.value / 100) * video.duration; });
 
         function formatTime(s) {
-            const min = Math.floor(s / 60);
-            const sec = Math.floor(s % 60);
+            const min = Math.floor(s / 60), sec = Math.floor(s % 60);
             return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
         }
 
@@ -1618,8 +1514,7 @@
         speedSlider.addEventListener('input', (e) => setSpeed(parseFloat(e.target.value)));
 
         function setSpeed(rate) {
-            video.playbackRate = rate;
-            speedSlider.value = rate;
+            video.playbackRate = rate; speedSlider.value = rate;
             document.getElementById('speed-val').innerText = rate.toFixed(1) + 'x';
             document.getElementById('speed-label').innerText = rate.toFixed(1) + 'x';
             updatePitchSetting();
@@ -1627,26 +1522,19 @@
 
         function updatePitchSetting() {
             const preserve = document.getElementById('pitch-toggle').checked;
-            video.preservesPitch = preserve;
-            video.mozPreservesPitch = preserve;
-            video.webkitPreservesPitch = preserve;
+            video.preservesPitch = preserve; video.mozPreservesPitch = preserve; video.webkitPreservesPitch = preserve;
         }
 
         function toggleNightMode() {
             nightModeActive = !nightModeActive;
             document.getElementById('btn-night').classList.toggle('active', nightModeActive);
-            applyVideoFilters();
-            showToast(nightModeActive ? "Night Color Filter: ON" : "Night Color Filter: OFF");
+            applyVideoFilters(); showToast(nightModeActive ? "Night Color Filter: ON" : "Night Color Filter: OFF");
         }
 
         const aspectModes = [
-            { name: 'Fit', fit: 'contain', ratio: '100%' },
-            { name: 'Fill', fit: 'cover', ratio: '100%' },
-            { name: 'Stretch', fit: 'fill', ratio: '100%' },
-            { name: 'Original', fit: 'none', ratio: '100%' },
-            { name: '16:9', fit: 'fill', ratio: '16/9' },
-            { name: '4:3', fit: 'fill', ratio: '4/3' },
-            { name: '18:9', fit: 'fill', ratio: '18/9' }
+            { name: 'Fit', fit: 'contain', ratio: '100%' }, { name: 'Fill', fit: 'cover', ratio: '100%' },
+            { name: 'Stretch', fit: 'fill', ratio: '100%' }, { name: 'Original', fit: 'none', ratio: '100%' },
+            { name: '16:9', fit: 'fill', ratio: '16/9' }, { name: '4:3', fit: 'fill', ratio: '4/3' }, { name: '18:9', fit: 'fill', ratio: '18/9' }
         ];
         let currentAspectIdx = 0;
 
@@ -1654,23 +1542,16 @@
             currentAspectIdx = (currentAspectIdx + 1) % aspectModes.length;
             const mode = aspectModes[currentAspectIdx];
             video.style.objectFit = mode.fit;
-            if (mode.ratio === '100%') {
-                video.style.aspectRatio = 'auto';
-                video.style.height = '100%';
-            } else {
-                video.style.aspectRatio = mode.ratio;
-                video.style.height = 'auto';
-            }
-            document.getElementById('aspect-label').innerText = mode.name;
-            showToast(`Screen: ${mode.name}`);
+            if (mode.ratio === '100%') { video.style.aspectRatio = 'auto'; video.style.height = '100%'; }
+            else { video.style.aspectRatio = mode.ratio; video.style.height = 'auto'; }
+            document.getElementById('aspect-label').innerText = mode.name; showToast(`Screen: ${mode.name}`);
         }
 
         function toggleMirror() {
             const box = document.getElementById('aspect-box');
             box.classList.toggle('mirrored');
             const active = box.classList.contains('mirrored');
-            document.getElementById('btn-mirror').classList.toggle('active', active);
-            showToast(active ? "Mirror: ON" : "Mirror: OFF");
+            document.getElementById('btn-mirror').classList.toggle('active', active); showToast(active ? "Mirror: ON" : "Mirror: OFF");
         }
 
         let isLandscape = false;
@@ -1693,10 +1574,7 @@
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && !bgPlayEnabled && !video.paused) {
-                video.pause();
-                updatePlayIcon();
-            }
+            if (document.hidden && !bgPlayEnabled && !video.paused) { video.pause(); updatePlayIcon(); }
         });
 
         function toggleLock(locked) {
@@ -1710,39 +1588,19 @@
 
         let pointA = null, pointB = null;
         function handleABRepeat() {
-            const label = document.getElementById('ab-label');
-            const btn = document.getElementById('btn-ab');
-            if (pointA === null) {
-                pointA = video.currentTime;
-                label.innerText = "A Set";
-                btn.classList.add('active');
-                showToast(`Point A set at ${formatTime(pointA)}`);
-            } else if (pointB === null) {
-                pointB = video.currentTime;
-                label.innerText = "A-B Loop";
-                showToast(`Looping A (${formatTime(pointA)}) to B (${formatTime(pointB)})`);
-            } else {
-                pointA = null; pointB = null;
-                label.innerText = "A-B Off";
-                btn.classList.remove('active');
-                showToast("A-B Repeat Off");
-            }
+            const label = document.getElementById('ab-label'), btn = document.getElementById('btn-ab');
+            if (pointA === null) { pointA = video.currentTime; label.innerText = "A Set"; btn.classList.add('active'); showToast(`Point A set at ${formatTime(pointA)}`); }
+            else if (pointB === null) { pointB = video.currentTime; label.innerText = "A-B Loop"; showToast(`Looping A (${formatTime(pointA)}) to B (${formatTime(pointB)})`); }
+            else { pointA = null; pointB = null; label.innerText = "A-B Off"; btn.classList.remove('active'); showToast("A-B Repeat Off"); }
         }
 
-        function checkABRepeat() {
-            if (pointA !== null && pointB !== null && video.currentTime >= pointB) video.currentTime = pointA;
-        }
+        function checkABRepeat() { if (pointA !== null && pointB !== null && video.currentTime >= pointB) video.currentTime = pointA; }
 
         let subtitles = [];
         document.getElementById('sub-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+            const file = e.target.files[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                parseSRT(ev.target.result);
-                captionOverlay.style.display = 'block';
-                showToast("Subtitles Loaded!");
-            };
+            reader.onload = (ev) => { parseSRT(ev.target.result); captionOverlay.style.display = 'block'; showToast("Subtitles Loaded!"); };
             reader.readAsText(file);
         });
 
@@ -1752,9 +1610,7 @@
                 const lines = block.split('\n');
                 if (lines.length >= 3) {
                     const times = lines[1].split(' --> ');
-                    if (times.length === 2) {
-                        subtitles.push({ start: timeToSec(times[0]), end: timeToSec(times[1]), text: lines.slice(2).join('\n') });
-                    }
+                    if (times.length === 2) subtitles.push({ start: timeToSec(times[0]), end: timeToSec(times[1]), text: lines.slice(2).join('\n') });
                 }
             });
         }
@@ -1766,19 +1622,13 @@
 
         function updateSRTCaptions() {
             if (isVoiceCaptionActive || subtitles.length === 0) return;
-            const t = video.currentTime;
-            const activeSub = subtitles.find(s => t >= s.start && t <= s.end);
-            if (activeSub) {
-                captionOverlay.innerText = activeSub.text;
-                captionOverlay.style.display = 'block';
-            }
+            const activeSub = subtitles.find(s => video.currentTime >= s.start && video.currentTime <= s.end);
+            if (activeSub) { captionOverlay.innerText = activeSub.text; captionOverlay.style.display = 'block'; }
         }
 
         function updateSubStyle(prop, val) {
-            if (prop === 'size') {
-                captionOverlay.style.fontSize = val + 'px';
-                document.getElementById('sub-size-val').innerText = val + 'px';
-            } else if (prop === 'color') captionOverlay.style.color = val;
+            if (prop === 'size') { captionOverlay.style.fontSize = val + 'px'; document.getElementById('sub-size-val').innerText = val + 'px'; }
+            else if (prop === 'color') captionOverlay.style.color = val;
             else if (prop === 'bg') captionOverlay.style.background = val;
         }
 
@@ -1788,92 +1638,49 @@
             audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const source = audioCtx.createMediaElementSource(video);
             const freqs = [60, 230, 910, 3600, 14000];
-            filters = freqs.map(f => {
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'peaking';
-                filter.frequency.value = f;
-                filter.Q.value = 1;
-                filter.gain.value = 0;
-                return filter;
-            });
-            gainNode = audioCtx.createGain();
-            gainNode.gain.value = currentVolume > 100 ? currentVolume / 100 : 1;
+            filters = freqs.map(f => { const filter = audioCtx.createBiquadFilter(); filter.type = 'peaking'; filter.frequency.value = f; filter.Q.value = 1; filter.gain.value = 0; return filter; });
+            gainNode = audioCtx.createGain(); gainNode.gain.value = currentVolume > 100 ? currentVolume / 100 : 1;
             source.connect(filters[0]);
             for (let i = 0; i < filters.length - 1; i++) filters[i].connect(filters[i + 1]);
-            filters[filters.length - 1].connect(gainNode);
-            gainNode.connect(audioCtx.destination);
+            filters[filters.length - 1].connect(gainNode); gainNode.connect(audioCtx.destination);
         }
 
-        function setEQ(bandIdx, gain) {
-            initAudioContext();
-            if (filters[bandIdx]) filters[bandIdx].gain.value = gain;
-        }
+        function setEQ(bandIdx, gain) { initAudioContext(); if (filters[bandIdx]) filters[bandIdx].gain.value = gain; }
 
         function applyEQPreset(gains) {
             initAudioContext();
             const sliders = document.querySelectorAll('.eq-band input');
-            gains.forEach((g, i) => {
-                sliders[i].value = g;
-                if (filters[i]) filters[i].gain.value = g;
-            });
+            gains.forEach((g, i) => { sliders[i].value = g; if (filters[i]) filters[i].gain.value = g; });
             showToast("EQ Preset Applied");
         }
 
         let sleepTimeout = null;
         function setSleepTimer(mins) {
             clearTimeout(sleepTimeout);
-            const btn = document.getElementById('btn-sleep');
-            const label = document.getElementById('sleep-label');
-            if (mins === 0) {
-                btn.classList.remove('active');
-                label.innerText = "Sleep";
-                showToast("Sleep Timer Off");
-            } else {
-                btn.classList.add('active');
-                label.innerText = mins + "m";
-                showToast(`Sleep Timer set for ${mins} mins`);
-                sleepTimeout = setTimeout(() => {
-                    video.pause();
-                    updatePlayIcon();
-                    btn.classList.remove('active');
-                    label.innerText = "Sleep";
-                    showToast("Sleep Timer: Playback Paused");
-                }, mins * 60000);
+            const btn = document.getElementById('btn-sleep'), label = document.getElementById('sleep-label');
+            if (mins === 0) { btn.classList.remove('active'); label.innerText = "Sleep"; showToast("Sleep Timer Off"); }
+            else {
+                btn.classList.add('active'); label.innerText = mins + "m"; showToast(`Sleep Timer set for ${mins} mins`);
+                sleepTimeout = setTimeout(() => { video.pause(); updatePlayIcon(); btn.classList.remove('active'); label.innerText = "Sleep"; showToast("Sleep Timer: Playback Paused"); }, mins * 60000);
             }
             closeModals();
         }
 
         function resetAllSettings() {
-            setBrightnessLevel(100);
-            setVolumeLevel(100);
-            setSpeed(1.0);
-            stopVoiceToText();
-            nightModeActive = false;
-            document.getElementById('btn-night').classList.remove('active');
-            applyVideoFilters();
-            setAppTheme('theme-amoled');
-            clearBgWallpaper();
-            applyEQPreset([0, 0, 0, 0, 0]);
-            setSleepTimer(0);
-            showToast("All Settings Reset to Default");
-            closeModals();
+            setBrightnessLevel(100); setVolumeLevel(100); setSpeed(1.0); stopVoiceToText();
+            nightModeActive = false; document.getElementById('btn-night').classList.remove('active');
+            applyVideoFilters(); setAppTheme('theme-amoled'); clearBgWallpaper();
+            applyEQPreset([0, 0, 0, 0, 0]); setSleepTimer(0);
+            showToast("All Settings Reset to Default"); closeModals();
         }
 
         function runAI(feature) {
             const out = document.getElementById('ai-output');
             const fileName = playlist[currentIndex] ? playlist[currentIndex].name : "No file loaded";
-            if (feature === 'captions') {
-                setSpeechLanguage('hi-IN', document.getElementById('lang-hi'));
-                startVoiceToText();
-                out.innerHTML = `<strong>AI Sound-to-Text:</strong> हिंदी (Hindi) में आवाज़ सुनकर लाइव टेक्स्ट लिखना शुरू कर दिया गया है।`;
-            } else if (feature === 'enhance') {
-                if (!nightModeActive) toggleNightMode();
-                setVolumeLevel(140);
-                applyEQPreset([6, 3, 4, 3, 5]);
-                out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter + 140% Sound Boost & Clear Voice EQ चालू किया गया।`;
-            } else if (feature === 'summary') {
-                const vCount = playlist.filter(i => i.category === 'video').length;
-                const mCount = playlist.filter(i => i.category === 'music').length;
+            if (feature === 'captions') { setSpeechLanguage('hi-IN', document.getElementById('lang-hi')); startVoiceToText(); out.innerHTML = `<strong>AI Sound-to-Text:</strong> हिंदी (Hindi) में आवाज़ सुनकर लाइव टेक्स्ट लिखना शुरू कर दिया गया है।`; }
+            else if (feature === 'enhance') { if (!nightModeActive) toggleNightMode(); setVolumeLevel(140); applyEQPreset([6, 3, 4, 3, 5]); out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter + 140% Sound Boost & Clear Voice EQ चालू किया गया।`; }
+            else if (feature === 'summary') {
+                const vCount = playlist.filter(i => i.category === 'video').length, mCount = playlist.filter(i => i.category === 'music').length;
                 out.innerHTML = `<strong>AI Saved Library Report:</strong><br>• Current: ${fileName}<br>• Auto-Saved Videos: ${vCount}<br>• Auto-Saved Music: ${mCount}`;
             } else if (feature === 'translate') {
                 const nextLang = speechLang === 'hi-IN' ? 'en-IN' : 'hi-IN';
@@ -1883,44 +1690,20 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('vk_theme');
-            if (savedTheme) document.body.className = savedTheme;
-
-            const savedWall = localStorage.getItem('vk_bg_wall');
-            if (savedWall) document.documentElement.style.setProperty('--bg-image', `url(${savedWall})`);
-
-            const savedLogo = localStorage.getItem('vk_custom_logo');
-            if (savedLogo) applyCustomLogo(savedLogo);
-
+            const savedTheme = localStorage.getItem('vk_theme'); if (savedTheme) document.body.className = savedTheme;
+            const savedWall = localStorage.getItem('vk_bg_wall'); if (savedWall) document.documentElement.style.setProperty('--bg-image', `url(${savedWall})`);
+            const savedLogo = localStorage.getItem('vk_custom_logo'); if (savedLogo) applyCustomLogo(savedLogo);
             const savedBrand = localStorage.getItem('vk_brand_name');
-            if (savedBrand) {
-                document.getElementById('app-title-text').innerText = savedBrand;
-                document.getElementById('brand-name-input').value = savedBrand;
-            }
-
-            const savedBStyle = localStorage.getItem('vk_banner_style');
-            if (savedBStyle) applyBannerStyle(parseInt(savedBStyle));
-
+            if (savedBrand) { document.getElementById('app-title-text').innerText = savedBrand; document.getElementById('brand-name-input').value = savedBrand; }
+            const savedBStyle = localStorage.getItem('vk_banner_style'); if (savedBStyle) applyBannerStyle(parseInt(savedBStyle));
             const savedBTitle = localStorage.getItem('vk_banner_title');
-            if (savedBTitle) {
-                document.getElementById('banner-title-display').innerText = savedBTitle;
-                document.getElementById('banner-title-input').value = savedBTitle;
-            }
-
+            if (savedBTitle) { document.getElementById('banner-title-display').innerText = savedBTitle; document.getElementById('banner-title-input').value = savedBTitle; }
             const savedBSub = localStorage.getItem('vk_banner_sub');
-            if (savedBSub) {
-                document.getElementById('banner-sub-display').innerText = savedBSub;
-                document.getElementById('banner-sub-input').value = savedBSub;
-            }
+            if (savedBSub) { document.getElementById('banner-sub-display').innerText = savedBSub; document.getElementById('banner-sub-input').value = savedBSub; }
+            const savedBImg = localStorage.getItem('vk_banner_img'); if (savedBImg) document.getElementById('active-banner').style.backgroundImage = `url(${savedBImg})`;
 
-            const savedBImg = localStorage.getItem('vk_banner_img');
-            if (savedBImg) document.getElementById('active-banner').style.backgroundImage = `url(${savedBImg})`;
-
-            const savedFolder = localStorage.getItem('vk_last_storage_folder');
-            if (savedFolder) document.getElementById('last-folder-label').innerText = savedFolder;
-
-            autoStorageEnabled = localStorage.getItem('vk_auto_storage') !== '0';
-            document.getElementById('auto-storage-toggle').checked = autoStorageEnabled;
+            const savedScanOpt = localStorage.getItem('vk_storage_scan_enabled');
+            setStorageScanOption(savedScanOpt !== '0');
 
             updateAdminBadgeUI();
             initMediaDB();
