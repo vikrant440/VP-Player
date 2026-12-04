@@ -60,7 +60,7 @@
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .icon-btn {
@@ -88,6 +88,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            touch-action: none; /* Enables smooth custom touch gestures */
         }
 
         #aspect-box {
@@ -103,18 +104,51 @@
         video {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Default: Fit */
-            transition: filter 0.3s ease;
-        }
-
-        /* Night Color Filter */
-        .night-mode video {
-            filter: sepia(45%) brightness(80%) contrast(110%) hue-rotate(-15deg);
+            object-fit: contain;
+            transition: filter 0.1s linear;
         }
 
         /* Mirror Mode */
         .mirrored {
             transform: scaleX(-1);
+        }
+
+        /* Touch Gesture HUD (Brightness & Volume) */
+        #gesture-hud {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 15, 22, 0.88);
+            border: 1px solid var(--accent);
+            padding: 14px 22px;
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 45;
+            min-width: 130px;
+            pointer-events: none;
+        }
+
+        #gesture-hud .material-icons-round {
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .hud-bar-bg {
+            width: 100px;
+            height: 6px;
+            background: #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .hud-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 50%;
         }
 
         /* Audio Visualizer Placeholder */
@@ -178,7 +212,7 @@
             top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(22, 22, 29, 0.9);
+            background: rgba(22, 22, 29, 0.92);
             border: 1px solid var(--accent);
             color: #fff;
             padding: 6px 16px;
@@ -283,7 +317,7 @@
             z-index: 60;
             transform: translateY(100%);
             transition: transform 0.3s ease;
-            max-height: 75vh;
+            max-height: 78vh;
             overflow-y: auto;
             border-top: 1px solid #333;
         }
@@ -319,6 +353,21 @@
         .opt-btn.selected {
             border-color: var(--primary);
             background: rgba(255, 46, 99, 0.2);
+        }
+
+        .setting-row {
+            background: var(--surface-light);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .setting-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
         }
 
         /* Equalizer Sliders */
@@ -388,6 +437,9 @@
             <button class="icon-btn" onclick="openModal('playlist-modal')" title="Playlist">
                 <span class="material-icons-round">queue_music</span>
             </button>
+            <button class="icon-btn" onclick="openModal('settings-modal')" title="All Settings">
+                <span class="material-icons-round">settings</span>
+            </button>
             <button class="icon-btn" onclick="document.getElementById('media-input').click()" title="Open Gallery">
                 <span class="material-icons-round">folder_open</span>
             </button>
@@ -397,6 +449,15 @@
     <!-- Main Video/Audio Area -->
     <div id="player-wrapper">
         <div id="toast">Notification</div>
+
+        <!-- Touch Swipe HUD (Volume & Brightness) -->
+        <div id="gesture-hud">
+            <span class="material-icons-round" id="hud-icon">volume_up</span>
+            <strong id="hud-text">100%</strong>
+            <div class="hud-bar-bg">
+                <div class="hud-bar-fill" id="hud-bar"></div>
+            </div>
+        </div>
 
         <button id="unlock-btn" class="icon-btn" onclick="toggleLock(false)">
             <span class="material-icons-round">lock_open</span> Unlock
@@ -442,6 +503,9 @@
 
         <!-- Feature Strip -->
         <div class="feature-strip">
+            <button class="chip" onclick="openModal('settings-modal')">
+                <span class="material-icons-round" style="font-size:16px;">tune</span> All Settings
+            </button>
             <button class="chip" onclick="openModal('speed-modal')">
                 <span class="material-icons-round" style="font-size:16px;">speed</span> <span id="speed-label">1.0x</span>
             </button>
@@ -475,6 +539,59 @@
         </div>
     </div>
 
+    <!-- MODAL 0: ALL SETTINGS (Sound, Brightness, Gestures, Video/Audio Preferences) -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-header">
+            <h3><span class="material-icons-round" style="vertical-align:middle; color:var(--primary);">settings</span> All Player Settings</h3>
+            <button class="icon-btn" onclick="closeModals()"><span class="material-icons-round">close</span></button>
+        </div>
+
+        <!-- Sound / Volume Control (0% to 200% Boost) -->
+        <div class="setting-row">
+            <div class="setting-row-top">
+                <span><span class="material-icons-round" style="font-size:16px; vertical-align:middle;">volume_up</span> Sound / Volume Boost</span>
+                <strong id="vol-setting-val" style="color:var(--accent);">100%</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="icon-btn" onclick="changeVolume(-10)"><span class="material-icons-round">remove</span></button>
+                <input type="range" id="vol-slider" min="0" max="200" value="100" oninput="setVolumeLevel(this.value)">
+                <button class="icon-btn" onclick="changeVolume(10)"><span class="material-icons-round">add</span></button>
+            </div>
+        </div>
+
+        <!-- Brightness Control (20% to 150%) -->
+        <div class="setting-row">
+            <div class="setting-row-top">
+                <span><span class="material-icons-round" style="font-size:16px; vertical-align:middle;">brightness_high</span> Screen Brightness</span>
+                <strong id="bright-setting-val" style="color:var(--accent);">100%</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="icon-btn" onclick="changeBrightness(-10)"><span class="material-icons-round">remove</span></button>
+                <input type="range" id="bright-slider" min="20" max="150" value="100" oninput="setBrightnessLevel(this.value)">
+                <button class="icon-btn" onclick="changeBrightness(10)"><span class="material-icons-round">add</span></button>
+            </div>
+        </div>
+
+        <!-- Quick Toggles Grid -->
+        <div class="grid-options" style="grid-template-columns: 1fr 1fr; margin-top:12px;">
+            <button class="opt-btn" onclick="toggleNightMode()">Night Color Filter</button>
+            <button class="opt-btn" onclick="toggleMirror()">Mirror Video</button>
+            <button class="opt-btn" onclick="toggleBgPlay()">Background Play</button>
+            <button class="opt-btn" onclick="toggleRotation()">Auto-Rotate Screen</button>
+            <button class="opt-btn" onclick="openModal('speed-modal')">Speed & Pitch</button>
+            <button class="opt-btn" onclick="openModal('caption-modal')">Caption Settings</button>
+        </div>
+
+        <div class="setting-row" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Touch Swipe Gestures (Left: Bright, Right: Sound)</span>
+            <input type="checkbox" id="gesture-toggle" checked style="width:20px; height:20px;">
+        </div>
+
+        <button class="opt-btn" style="width:100%; background:var(--primary); border:none; font-weight:bold; margin-top:6px;" onclick="resetAllSettings()">
+            Reset All Settings to Default
+        </button>
+    </div>
+
     <!-- MODAL 1: Speed & Pitch (0.5x to 5.0x) -->
     <div class="modal" id="speed-modal">
         <div class="modal-header">
@@ -499,7 +616,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: YouTube Style Captions (Hindi/English + Colors + Size) -->
+    <!-- MODAL 2: YouTube Style Captions -->
     <div class="modal" id="caption-modal">
         <div class="modal-header">
             <h3>YouTube Style Captions</h3>
@@ -514,7 +631,7 @@
             </button>
         </div>
 
-        <label style="font-size:0.85rem; color:var(--text-muted);">Bhasha / Language Demo & Track:</label>
+        <label style="font-size:0.85rem; color:var(--text-muted);">Bhasha / Language Track:</label>
         <div class="grid-options" style="margin-top:6px;">
             <button class="opt-btn selected" id="lang-en" onclick="setCaptionLang('en')">English</button>
             <button class="opt-btn" id="lang-hi" onclick="setCaptionLang('hi')">हिंदी (Hindi)</button>
@@ -623,8 +740,15 @@
         const video = document.getElementById('video-player');
         const seekBar = document.getElementById('seek-bar');
         const captionOverlay = document.getElementById('caption-overlay');
+        const playerWrapper = document.getElementById('player-wrapper');
         let playlist = [];
         let currentIndex = 0;
+
+        // Global Visual & Audio State
+        let currentBrightness = 100; // 20% to 150%
+        let currentVolume = 100;     // 0% to 200%
+        let nightModeActive = false;
+        let isScreenLocked = false;
 
         // Toast Helper
         function showToast(msg) {
@@ -644,7 +768,127 @@
             document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
         }
 
-        // Load Media from Gallery
+        // ==========================================
+        // BRIGHTNESS & VOLUME (SOUND) + TOUCH GESTURES
+        // ==========================================
+        function applyVideoFilters() {
+            let filterStr = `brightness(${currentBrightness}%)`;
+            if (nightModeActive) {
+                filterStr += ` sepia(45%) contrast(110%) hue-rotate(-15deg)`;
+            }
+            video.style.filter = filterStr;
+        }
+
+        function setBrightnessLevel(val) {
+            currentBrightness = Math.max(20, Math.min(150, Math.round(val)));
+            document.getElementById('bright-slider').value = currentBrightness;
+            document.getElementById('bright-setting-val').innerText = currentBrightness + '%';
+            applyVideoFilters();
+            showGestureHUD('brightness_high', `Brightness: ${currentBrightness}%`, ((currentBrightness - 20) / 130) * 100);
+        }
+
+        function changeBrightness(delta) {
+            setBrightnessLevel(currentBrightness + delta);
+        }
+
+        function setVolumeLevel(val) {
+            currentVolume = Math.max(0, Math.min(200, Math.round(val)));
+            document.getElementById('vol-slider').value = currentVolume;
+            document.getElementById('vol-setting-val').innerText = currentVolume + '%';
+
+            if (currentVolume <= 100) {
+                video.volume = currentVolume / 100;
+                if (gainNode) gainNode.gain.value = 1;
+            } else {
+                video.volume = 1;
+                initAudioContext();
+                if (gainNode) gainNode.gain.value = currentVolume / 100;
+            }
+
+            const icon = currentVolume === 0 ? 'volume_off' : (currentVolume > 100 ? 'volume_up' : 'volume_down');
+            showGestureHUD(icon, `Sound: ${currentVolume}%`, (currentVolume / 200) * 100);
+        }
+
+        function changeVolume(delta) {
+            setVolumeLevel(currentVolume + delta);
+        }
+
+        function showGestureHUD(iconName, text, barPercent) {
+            const hud = document.getElementById('gesture-hud');
+            document.getElementById('hud-icon').innerText = iconName;
+            document.getElementById('hud-text').innerText = text;
+            document.getElementById('hud-bar').style.width = `${Math.max(0, Math.min(100, barPercent))}%`;
+            hud.style.display = 'flex';
+            clearTimeout(hud.timer);
+            hud.timer = setTimeout(() => hud.style.display = 'none', 1100);
+        }
+
+        // Touch Swipe Handler (Left Side = Brightness, Right Side = Sound, Horizontal = Seek)
+        let touchStartX = 0, touchStartY = 0;
+        let initialBrightness = 100, initialVolume = 100, initialTime = 0;
+        let gestureMode = null; // 'brightness', 'volume', 'seek'
+
+        playerWrapper.addEventListener('touchstart', (e) => {
+            if (isScreenLocked || !document.getElementById('gesture-toggle').checked) return;
+            if (e.touches.length !== 1) return;
+
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            initialBrightness = currentBrightness;
+            initialVolume = currentVolume;
+            initialTime = video.currentTime;
+            gestureMode = null;
+        }, { passive: true });
+
+        playerWrapper.addEventListener('touchmove', (e) => {
+            if (isScreenLocked || !document.getElementById('gesture-toggle').checked) return;
+            if (e.touches.length !== 1) return;
+
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = touchStartY - e.touches[0].clientY; // Positive = swipe up
+
+            if (!gestureMode) {
+                if (Math.abs(dy) > 15 && Math.abs(dy) > Math.abs(dx)) {
+                    const screenMid = window.innerWidth / 2;
+                    gestureMode = touchStartX < screenMid ? 'brightness' : 'volume';
+                } else if (Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)) {
+                    gestureMode = 'seek';
+                }
+            }
+
+            if (gestureMode === 'brightness') {
+                const delta = (dy / playerWrapper.clientHeight) * 140;
+                setBrightnessLevel(initialBrightness + delta);
+            } else if (gestureMode === 'volume') {
+                const delta = (dy / playerWrapper.clientHeight) * 200;
+                setVolumeLevel(initialVolume + delta);
+            } else if (gestureMode === 'seek' && !isNaN(video.duration)) {
+                const seekDelta = (dx / playerWrapper.clientWidth) * 60;
+                const targetTime = Math.max(0, Math.min(video.duration, initialTime + seekDelta));
+                video.currentTime = targetTime;
+                showGestureHUD(seekDelta >= 0 ? 'fast_forward' : 'fast_rewind', formatTime(targetTime), (targetTime / video.duration) * 100);
+            }
+        }, { passive: true });
+
+        // Reset All Settings
+        function resetAllSettings() {
+            setBrightnessLevel(100);
+            setVolumeLevel(100);
+            setSpeed(1.0);
+            nightModeActive = false;
+            document.getElementById('btn-night').classList.remove('active');
+            applyVideoFilters();
+            document.getElementById('aspect-box').classList.remove('mirrored');
+            document.getElementById('btn-mirror').classList.remove('active');
+            applyEQPreset([0, 0, 0, 0, 0]);
+            setSleepTimer(0);
+            showToast("All Settings Reset to Default");
+            closeModals();
+        }
+
+        // ==========================================
+        // MEDIA LOADING & PLAYBACK
+        // ==========================================
         document.getElementById('media-input').addEventListener('change', (e) => {
             const files = Array.from(e.target.files);
             if (!files.length) return;
@@ -693,7 +937,6 @@
         }
         video.addEventListener('ended', playNext);
 
-        // Play / Pause & Seek
         function togglePlay() {
             if (!video.src) {
                 document.getElementById('media-input').click();
@@ -735,7 +978,7 @@
             return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
         }
 
-        // 1. Speed & Pitch (0.5x to 5.0x)
+        // Speed & Pitch (0.5x to 5.0x)
         const speedSlider = document.getElementById('speed-slider');
         speedSlider.addEventListener('input', (e) => setSpeed(parseFloat(e.target.value)));
 
@@ -754,15 +997,15 @@
             video.webkitPreservesPitch = preserve;
         }
 
-        // 2. Night Color Mode
+        // Night Color Mode
         function toggleNightMode() {
-            document.body.classList.toggle('night-mode');
-            const active = document.body.classList.contains('night-mode');
-            document.getElementById('btn-night').classList.toggle('active', active);
-            showToast(active ? "Night Color Filter: ON" : "Night Color Filter: OFF");
+            nightModeActive = !nightModeActive;
+            document.getElementById('btn-night').classList.toggle('active', nightModeActive);
+            applyVideoFilters();
+            showToast(nightModeActive ? "Night Color Filter: ON" : "Night Color Filter: OFF");
         }
 
-        // 3. Aspect Ratios & Fit/Fill/Original/Stretch
+        // Aspect Ratios & Fit/Fill/Original/Stretch
         const aspectModes = [
             { name: 'Fit', fit: 'contain', ratio: '100%' },
             { name: 'Fill', fit: 'cover', ratio: '100%' },
@@ -789,7 +1032,7 @@
             showToast(`Screen: ${mode.name}`);
         }
 
-        // 4. Mirror & Auto Rotation
+        // Mirror & Auto Rotation
         function toggleMirror() {
             const box = document.getElementById('aspect-box');
             box.classList.toggle('mirrored');
@@ -814,7 +1057,7 @@
             }
         }
 
-        // 5. Background Play
+        // Background Play
         let bgPlayEnabled = true;
         function toggleBgPlay() {
             bgPlayEnabled = !bgPlayEnabled;
@@ -829,15 +1072,16 @@
             }
         });
 
-        // 6. Screen Lock
+        // Screen Lock
         function toggleLock(locked) {
+            isScreenLocked = locked;
             document.getElementById('controls-panel').style.display = locked ? 'none' : 'block';
             document.getElementById('app-header').style.display = locked ? 'none' : 'flex';
             document.getElementById('unlock-btn').style.display = locked ? 'flex' : 'none';
             showToast(locked ? "Screen Locked" : "Screen Unlocked");
         }
 
-        // 7. A-B Repeat
+        // A-B Repeat
         let pointA = null, pointB = null;
         function handleABRepeat() {
             const label = document.getElementById('ab-label');
@@ -866,7 +1110,7 @@
             }
         }
 
-        // 8. YouTube Style Captions (SRT/VTT + Hindi/English)
+        // YouTube Style Captions
         let subtitles = [];
         let captionLang = 'en';
         let captionsVisible = true;
@@ -932,7 +1176,6 @@
                 captionOverlay.innerText = activeSub.text;
                 captionOverlay.style.display = 'block';
             } else if (subtitles.length === 0 && !video.paused) {
-                // Live Demo Bilingual Captions when no SRT file is uploaded
                 captionOverlay.style.display = 'block';
                 captionOverlay.innerText = captionLang === 'hi'
                     ? "वीके प्लेयर लाइव कैप्शन (हिंदी मोड सक्रिय)"
@@ -951,8 +1194,8 @@
             }
         }
 
-        // 9. 5-Band Web Audio Equalizer
-        let audioCtx, filters = [];
+        // 5-Band Web Audio Equalizer + 200% Volume Booster GainNode
+        let audioCtx, filters = [], gainNode = null;
         function initAudioContext() {
             if (audioCtx) return;
             audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -966,11 +1209,16 @@
                 filter.gain.value = 0;
                 return filter;
             });
+
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = currentVolume > 100 ? currentVolume / 100 : 1;
+
             source.connect(filters[0]);
             for (let i = 0; i < filters.length - 1; i++) {
                 filters[i].connect(filters[i + 1]);
             }
-            filters[filters.length - 1].connect(audioCtx.destination);
+            filters[filters.length - 1].connect(gainNode);
+            gainNode.connect(audioCtx.destination);
         }
 
         function setEQ(bandIdx, gain) {
@@ -988,7 +1236,7 @@
             showToast("EQ Preset Applied");
         }
 
-        // 10. Sleep Timer
+        // Sleep Timer
         let sleepTimeout = null;
         function setSleepTimer(mins) {
             clearTimeout(sleepTimeout);
@@ -1013,7 +1261,7 @@
             closeModals();
         }
 
-        // 11. VK AI Assistant Engine
+        // VK AI Assistant Engine
         function runAI(feature) {
             const out = document.getElementById('ai-output');
             const fileName = playlist[currentIndex] ? playlist[currentIndex].name : "No file loaded";
@@ -1022,9 +1270,10 @@
                 setCaptionLang('hi');
                 out.innerHTML = `<strong>AI Auto-Captions:</strong> Speech recognition initialized for <em>${fileName}</em>. Bilingual Hindi & English caption overlay enabled.`;
             } else if (feature === 'enhance') {
-                if (!document.body.classList.contains('night-mode')) toggleNightMode();
+                if (!nightModeActive) toggleNightMode();
+                setVolumeLevel(140);
                 applyEQPreset([6, 3, 4, 3, 5]);
-                out.innerHTML = `<strong>AI Smart Boost:</strong> Eye-comfort Night Color filter activated + Clear Voice & Bass EQ applied automatically.`;
+                out.innerHTML = `<strong>AI Smart Boost:</strong> Night Color filter activated + 140% Sound Boost & Clear Voice EQ applied.`;
             } else if (feature === 'summary') {
                 const dur = isNaN(video.duration) ? "00:00" : formatTime(video.duration);
                 out.innerHTML = `<strong>AI Media Analysis:</strong><br>• File: ${fileName}<br>• Duration: ${dur}<br>• Resolution: ${video.videoWidth || 'Audio'}x${video.videoHeight || 'Track'}<br>• Recommended Speed: 1.2x for speech`;
