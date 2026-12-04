@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VK Player Pro - AI Media Player</title>
+    <title>VK Player Pro - YouTube Style</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -28,35 +28,36 @@
             mix-blend-mode: multiply;
         }
 
-        /* TOP ICON BAR */
-        .top-bar {
+        /* Brightness Overlay */
+        #brightnessOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9997;
+            transition: opacity 0.1s linear;
+        }
+
+        /* MINIMAL TOP APP HEADER */
+        .app-header {
             display: flex; align-items: center; justify-content: space-between;
-            background: var(--surface-dark); padding: 10px 8px;
+            background: var(--surface-dark); padding: 10px 12px;
             border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 500;
         }
-        .brand { font-weight: 800; font-size: 16px; color: var(--accent); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-        
-        .top-tools {
-            display: flex; gap: 7px; overflow-x: auto; padding-left: 8px;
-            scrollbar-width: none; align-items: center;
+        .brand { font-weight: 800; font-size: 16px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .header-actions { display: flex; gap: 8px; }
+        .h-btn {
+            background: var(--card-dark); border: 1px solid #333; color: #fff;
+            padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px;
         }
-        .top-tools::-webkit-scrollbar { display: none; }
+        .h-btn.active { background: var(--accent); color: #000; font-weight: bold; }
 
-        .tool-btn {
-            background: var(--card-dark); border: 1px solid #333; color: var(--text-main);
-            padding: 6px 9px; border-radius: 6px; font-size: 12px; cursor: pointer;
-            display: flex; align-items: center; gap: 4px; white-space: nowrap;
-        }
-        .tool-btn.play-top {
-            background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent);
-        }
-        .tool-btn.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
-
-        /* VIDEO PLAYER CONTAINER */
+        /* VIDEO PLAYER CONTAINER (YouTube Style Inside Top Controls + Gesture Zones) */
         .player-container {
             position: relative; width: 100%; background: #000;
             aspect-ratio: 16 / 9; display: flex; justify-content: center; align-items: center;
-            overflow: hidden; transition: all 0.3s ease;
+            overflow: hidden; transition: all 0.3s ease; touch-action: none;
         }
         .player-container.ratio-4-3 { aspect-ratio: 4 / 3; }
         .player-container.ratio-18-9 { aspect-ratio: 18 / 9; }
@@ -70,38 +71,89 @@
         video.fit-original { object-fit: none; }
         video.mirrored { transform: scaleX(-1); }
 
+        /* YOUTUBE-STYLE TOP BAR INSIDE VIDEO PLAYER */
+        .yt-video-top-bar {
+            position: absolute; top: 0; left: 0; width: 100%;
+            padding: 8px 10px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; z-index: 60;
+        }
+        .yt-top-scroll {
+            display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center;
+        }
+        .yt-top-scroll::-webkit-scrollbar { display: none; }
+        .yt-chip {
+            background: rgba(20, 20, 20, 0.78); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; padding: 5px 9px; border-radius: 999px; font-size: 11px;
+            cursor: pointer; display: flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+        .yt-chip.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
+
+        /* Left/Right Gesture Zones for Brightness & Sound */
+        .gesture-layer {
+            position: absolute; top: 38px; bottom: 38px; left: 0; width: 100%;
+            display: flex; z-index: 30;
+        }
+        .gesture-left, .gesture-right {
+            flex: 1; height: 100%;
+        }
+
+        /* Center Play/Pause Indicator */
+        .center-play-badge {
+            position: absolute; z-index: 45; pointer-events: none;
+            background: rgba(0,0,0,0.65); color: #fff;
+            width: 54px; height: 54px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; opacity: 0; transition: opacity 0.2s;
+        }
+        .center-play-badge.show { opacity: 1; }
+
+        /* Volume / Brightness HUD Toast inside Video */
+        .hud-toast {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.82); border: 1px solid var(--accent);
+            color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px;
+            font-weight: bold; z-index: 70; display: none; pointer-events: none;
+        }
+
         /* Audio Mode Visual */
         .audio-overlay {
             position: absolute; display: none; flex-direction: column; align-items: center;
-            color: var(--accent); pointer-events: none; text-align: center; padding: 10px;
+            color: var(--accent); pointer-events: none; text-align: center; padding: 10px; z-index: 20;
         }
-        .audio-overlay i { font-size: 48px; margin-bottom: 8px; animation: beat 1s infinite alternate; }
+        .audio-overlay i { font-size: 44px; margin-bottom: 6px; animation: beat 1s infinite alternate; }
         @keyframes beat { from { transform: scale(1); } to { transform: scale(1.15); } }
 
         /* YOUTUBE STYLE CAPTIONS ON SCREEN */
         .yt-caption-overlay {
-            position: absolute; bottom: 42px; left: 5%; width: 90%;
-            text-align: center; pointer-events: none; z-index: 50; display: none;
+            position: absolute; bottom: 44px; left: 5%; width: 90%;
+            text-align: center; pointer-events: none; z-index: 55; display: none;
         }
         .yt-caption-text {
             display: inline-block; background: rgba(0, 0, 0, 0.82);
             color: var(--cap-color); font-size: var(--cap-size);
-            padding: 5px 12px; border-radius: 4px; font-weight: 500;
-            line-height: 1.4; text-shadow: 1px 1px 2px #000;
+            padding: 4px 10px; border-radius: 4px; font-weight: 500;
+            line-height: 1.35; text-shadow: 1px 1px 2px #000;
         }
 
-        /* PLAYER QUICK CONTROLS */
-        .quick-controls {
-            display: flex; justify-content: space-around; align-items: center;
-            background: #0d0d0d; padding: 8px; border-bottom: 1px solid #222;
+        /* OTHER CONTROLS BELOW PLAYER */
+        .below-controls {
+            display: flex; gap: 8px; overflow-x: auto; padding: 8px 10px;
+            background: #0d0d0d; border-bottom: 1px solid #222; scrollbar-width: none;
         }
-        .q-btn { background: none; border: none; color: #ddd; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-        .q-btn i { font-size: 16px; color: var(--accent); }
+        .below-controls::-webkit-scrollbar { display: none; }
+        .b-btn {
+            background: var(--card-dark); border: 1px solid #2c2c2c; color: #eee;
+            padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+        }
+        .b-btn i { color: var(--accent); }
 
-        /* FULL SOUND TRANSCRIPT WITH TIMESTAMP BOX */
+        /* FULL VIDEO SOUND WITH TIMESTAMP TRANSCRIPT */
         .transcript-panel {
             background: var(--surface-dark); margin: 8px; padding: 10px;
-            border-radius: 8px; border: 1px solid #2a2a2a; max-height: 135px; overflow-y: auto;
+            border-radius: 8px; border: 1px solid #2a2a2a; max-height: 125px; overflow-y: auto;
         }
         .transcript-header {
             display: flex; justify-content: space-between; align-items: center;
@@ -162,34 +214,61 @@
 </head>
 <body>
 
+    <div id="brightnessOverlay"></div>
     <div id="nightFilterOverlay"></div>
 
-    <!-- TOP BAR WITH PLAY/PAUSE & ALL ICONS -->
-    <div class="top-bar">
+    <!-- MINIMAL APP HEADER -->
+    <div class="app-header">
         <div class="brand"><i class="fas fa-play-circle"></i> VK Player</div>
-        <div class="top-tools">
-            <!-- Top Play / Pause Button -->
-            <button class="tool-btn play-top" id="topPlayBtn" onclick="togglePlayPause()">
-                <i class="fas fa-play" id="topPlayIcon"></i> <span id="topPlayText">Play</span>
-            </button>
-            <button class="tool-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> फाइलें</button>
-            <button class="tool-btn" id="btnCC" onclick="openModal('ccModal')"><i class="fas fa-closed-captioning"></i> CC/भाषा</button>
-            <button class="tool-btn" onclick="openModal('speedModal')"><i class="fas fa-tachometer-alt"></i> <span id="topSpeedVal">1.0x</span></button>
-            <button class="tool-btn" onclick="toggleRotation()"><i class="fas fa-sync-alt"></i> रोटेट</button>
-            <button class="tool-btn" onclick="cycleScreenFit()"><i class="fas fa-expand"></i> <span id="fitLabel">Fit</span></button>
-            <button class="tool-btn" onclick="cycleAspectRatio()"><i class="fas fa-tv"></i> <span id="ratioLabel">16:9</span></button>
-            <button class="tool-btn" id="btnNight" onclick="toggleNightMode()"><i class="fas fa-moon"></i> Night</button>
-            <button class="tool-btn" onclick="openModal('eqModal')"><i class="fas fa-sliders-h"></i> EQ</button>
-            <button class="tool-btn" onclick="openModal('aiModal')"><i class="fas fa-robot"></i> AI</button>
-            <button class="tool-btn" onclick="openModal('settingsModal')"><i class="fas fa-cog"></i> सेटिंग्स</button>
+        <div class="header-actions">
+            <button class="h-btn" onclick="pickFiles()"><i class="fas fa-folder-open"></i> फाइलें</button>
+            <button class="h-btn" onclick="openModal('settingsModal')"><i class="fas fa-cog"></i> सेटिंग्स</button>
         </div>
     </div>
 
-    <!-- Hidden File/Folder Input -->
     <input type="file" id="storagePicker" accept="video/*,audio/*" multiple onchange="handleFiles(event)">
 
-    <!-- VIDEO & AUDIO PLAYER -->
+    <!-- VIDEO PLAYER WITH YOUTUBE-STYLE TOP BAR & GESTURES -->
     <div class="player-container" id="playerBox">
+        <!-- YouTube Style Inside Top Bar -->
+        <div class="yt-video-top-bar">
+            <div class="yt-top-scroll">
+                <button class="yt-chip active" id="topPlayChip" onclick="togglePlayPause()">
+                    <i class="fas fa-pause" id="topPlayIcon"></i> <span id="topPlayLabel">Pause</span>
+                </button>
+                <button class="yt-chip" id="btnCC" onclick="openModal('ccModal')">
+                    <i class="fas fa-closed-captioning"></i> CC/भाषा
+                </button>
+                <button class="yt-chip" onclick="openModal('speedModal')">
+                    <i class="fas fa-tachometer-alt"></i> <span id="topSpeedVal">1.0x</span>
+                </button>
+                <button class="yt-chip" onclick="toggleRotation()">
+                    <i class="fas fa-sync-alt"></i> रोटेट
+                </button>
+                <button class="yt-chip" onclick="cycleScreenFit()">
+                    <i class="fas fa-expand"></i> <span id="fitLabel">Fit</span>
+                </button>
+                <button class="yt-chip" onclick="cycleAspectRatio()">
+                    <i class="fas fa-tv"></i> <span id="ratioLabel">16:9</span>
+                </button>
+                <button class="yt-chip" id="btnNight" onclick="toggleNightMode()">
+                    <i class="fas fa-moon"></i> Night
+                </button>
+            </div>
+        </div>
+
+        <!-- Left = Brightness Swipe, Right = Volume Swipe, Tap = Play/Pause -->
+        <div class="gesture-layer" id="gestureLayer">
+            <div class="gesture-left" id="gestureLeft"></div>
+            <div class="gesture-right" id="gestureRight"></div>
+        </div>
+
+        <div class="center-play-badge" id="centerPlayBadge">
+            <i class="fas fa-play" id="centerPlayIcon"></i>
+        </div>
+
+        <div class="hud-toast" id="hudToast">ब्राइटनेस: 100%</div>
+
         <video id="vkVideo" controls playsinline></video>
         
         <div class="audio-overlay" id="audioUI">
@@ -198,19 +277,21 @@
             <small style="color:#aaa;">Background Play सक्रिय</small>
         </div>
 
-        <!-- YouTube Style Live Captions -->
+        <!-- YouTube Style Captions -->
         <div class="yt-caption-overlay" id="ytCaptionBox">
-            <span class="yt-caption-text" id="ytCaptionText">CC चालू है — आवाज़ सुनी जा रही है...</span>
+            <span class="yt-caption-text" id="ytCaptionText">CC चालू है...</span>
         </div>
     </div>
 
-    <!-- QUICK PLAYER CONTROLS -->
-    <div class="quick-controls">
-        <button class="q-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i><span>Next</span></button>
-        <button class="q-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i><span>Mirror</span></button>
-        <button class="q-btn" id="btnAB" onclick="handleABRepeat()"><i class="fas fa-redo"></i><span id="abLabel">A-B Off</span></button>
-        <button class="q-btn" id="btnSleep" onclick="openModal('sleepModal')"><i class="fas fa-clock"></i><span id="sleepLabel">Timer</span></button>
-        <button class="q-btn" onclick="lockScreen()"><i class="fas fa-lock"></i><span>Lock</span></button>
+    <!-- OTHER PLAYER FEATURES BELOW VIDEO -->
+    <div class="below-controls">
+        <button class="b-btn" onclick="playNextVideo()"><i class="fas fa-step-forward"></i> Next</button>
+        <button class="b-btn" onclick="openModal('eqModal')"><i class="fas fa-sliders-h"></i> Equalizer</button>
+        <button class="b-btn" id="btnMirror" onclick="toggleMirror()"><i class="fas fa-arrows-alt-h"></i> Mirror</button>
+        <button class="b-btn" id="btnAB" onclick="handleABRepeat()"><i class="fas fa-redo"></i> <span id="abLabel">A-B Off</span></button>
+        <button class="b-btn" id="btnSleep" onclick="openModal('sleepModal')"><i class="fas fa-clock"></i> <span id="sleepLabel">Sleep Timer</span></button>
+        <button class="b-btn" onclick="openModal('aiModal')"><i class="fas fa-robot"></i> AI</button>
+        <button class="b-btn" onclick="lockScreen()"><i class="fas fa-lock"></i> Lock</button>
     </div>
 
     <!-- FULL VIDEO SOUND WITH TIMESTAMP TRANSCRIPT -->
@@ -220,7 +301,7 @@
             <button class="action-btn" style="padding:2px 8px; font-size:11px;" onclick="clearTranscript()">साफ़ करें</button>
         </div>
         <div id="transcriptLog">
-            <div style="font-size:12px; color:#777;">ऊपर CC/भाषा से कैप्शन चालू करें: वीडियो/ऑडियो की आवाज़ समय के साथ यहाँ दिखेगी...</div>
+            <div style="font-size:12px; color:#777;">ऊपर CC/भाषा से कैप्शन चालू करें: आवाज़ समय के साथ यहाँ दिखेगी...</div>
         </div>
     </div>
 
@@ -383,14 +464,18 @@
         const audioUI = document.getElementById('audioUI');
         const audioTrackName = document.getElementById('audioTrackName');
         const topPlayIcon = document.getElementById('topPlayIcon');
-        const topPlayText = document.getElementById('topPlayText');
-        
+        const topPlayLabel = document.getElementById('topPlayLabel');
+        const centerPlayBadge = document.getElementById('centerPlayBadge');
+        const centerPlayIcon = document.getElementById('centerPlayIcon');
+        const hudToast = document.getElementById('hudToast');
+        const brightnessOverlay = document.getElementById('brightnessOverlay');
+
         let mediaFiles = [];
         let currentIndex = -1;
         let currentView = 'all';
 
-        // TOP PLAY / PAUSE BUTTON
-        function togglePlayPause() {
+        // TOP PLAY / PAUSE BUTTON & SYNC
+        function togglePlayPause(showBadge = false) {
             if (!video.src) {
                 if (mediaFiles.length > 0) {
                     playTrack(0);
@@ -400,24 +485,106 @@
                 return;
             }
             if (video.paused) {
-                video.play();
+                video.play().catch(() => {});
+                if (showBadge) triggerCenterBadge('fa-play');
             } else {
                 video.pause();
+                if (showBadge) triggerCenterBadge('fa-pause');
             }
+        }
+
+        function triggerCenterBadge(iconClass) {
+            centerPlayIcon.className = 'fas ' + iconClass;
+            centerPlayBadge.classList.add('show');
+            setTimeout(() => centerPlayBadge.classList.remove('show'), 500);
         }
 
         function syncPlayButtonUI() {
             if (video.paused) {
                 topPlayIcon.className = 'fas fa-play';
-                topPlayText.innerText = 'Play';
+                topPlayLabel.innerText = 'Play';
             } else {
                 topPlayIcon.className = 'fas fa-pause';
-                topPlayText.innerText = 'Pause';
+                topPlayLabel.innerText = 'Pause';
             }
         }
 
         video.addEventListener('play', syncPlayButtonUI);
         video.addEventListener('pause', syncPlayButtonUI);
+
+        // ON-SCREEN TAP PLAY/PAUSE + LEFT BRIGHTNESS / RIGHT SOUND SWIPE
+        let touchStartY = 0;
+        let touchStartX = 0;
+        let isSwiping = false;
+        let swipeSide = null;
+        let currentBrightness = 1.0; // 0.2 to 1.0
+
+        function showHudToast(msg) {
+            hudToast.innerText = msg;
+            hudToast.style.display = 'block';
+            clearTimeout(hudToast._t);
+            hudToast._t = setTimeout(() => { hudToast.style.display = 'none'; }, 900);
+        }
+
+        function handleGestureStart(e, side) {
+            const pt = e.touches ? e.touches[0] : e;
+            touchStartY = pt.clientY;
+            touchStartX = pt.clientX;
+            swipeSide = side;
+            isSwiping = false;
+        }
+
+        function handleGestureMove(e) {
+            if (!swipeSide) return;
+            const pt = e.touches ? e.touches[0] : e;
+            const dy = touchStartY - pt.clientY; // positive = swipe up
+            const dx = Math.abs(pt.clientX - touchStartX);
+
+            if (Math.abs(dy) > 10 && Math.abs(dy) > dx) {
+                isSwiping = true;
+                const delta = dy / 140;
+
+                if (swipeSide === 'left') {
+                    // Brightness control (0.25 to 1.0)
+                    currentBrightness = Math.min(1.0, Math.max(0.25, currentBrightness + delta * 0.25));
+                    brightnessOverlay.style.opacity = (1.0 - currentBrightness) * 0.75;
+                    showHudToast('ब्राइटनेस: ' + Math.round(currentBrightness * 100) + '%');
+                    touchStartY = pt.clientY;
+                } else if (swipeSide === 'right') {
+                    // Sound / Volume control (0.0 to 1.0)
+                    video.muted = false;
+                    let nextVol = Math.min(1.0, Math.max(0.0, video.volume + delta * 0.35));
+                    video.volume = nextVol;
+                    showHudToast('साउंड: ' + Math.round(nextVol * 100) + '%');
+                    touchStartY = pt.clientY;
+                }
+            }
+        }
+
+        function handleGestureEnd() {
+            if (!isSwiping && swipeSide) {
+                // Single tap toggles Play/Pause without interrupting playback
+                togglePlayPause(true);
+            }
+            swipeSide = null;
+            isSwiping = false;
+        }
+
+        const leftZone = document.getElementById('gestureLeft');
+        const rightZone = document.getElementById('gestureRight');
+
+        leftZone.addEventListener('touchstart', (e) => handleGestureStart(e, 'left'), { passive: true });
+        rightZone.addEventListener('touchstart', (e) => handleGestureStart(e, 'right'), { passive: true });
+        leftZone.addEventListener('touchmove', handleGestureMove, { passive: true });
+        rightZone.addEventListener('touchmove', handleGestureMove, { passive: true });
+        leftZone.addEventListener('touchend', handleGestureEnd);
+        rightZone.addEventListener('touchend', handleGestureEnd);
+
+        // Mouse support for desktop testing
+        leftZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'left'));
+        rightZone.addEventListener('mousedown', (e) => handleGestureStart(e, 'right'));
+        window.addEventListener('mousemove', handleGestureMove);
+        window.addEventListener('mouseup', handleGestureEnd);
 
         // 1. FILE & FOLDER PICKER
         function pickFiles() {
@@ -450,7 +617,7 @@
             const item = mediaFiles[index];
             
             video.src = item.url;
-            video.play();
+            video.play().catch(() => {});
             initAudioEQ();
 
             if (item.isAudio) {
@@ -647,23 +814,32 @@
             if (band === 'treble' && trebleFilter) { trebleFilter.gain.value = val; document.getElementById('trebleVal').innerText = val + ' dB'; }
         }
 
-        // 7. WORKING CC & LANGUAGE (Hindi / English / Hinglish)
-        let recognition, captionsActive = false, fullTranscript = [];
+        // 7. STABLE CC & LANGUAGE (No Mic On/Off Flicker Loop)
+        let recognition = null;
+        let captionsActive = false;
+        let fullTranscript = [];
         const langLabels = {
             'hi-IN': 'हिंदी',
             'en-US': 'English (US)',
             'en-IN': 'Hinglish / India'
         };
 
-        function setupSpeechRecognition() {
+        function startStableRecognition() {
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRec) return null;
-            const rec = new SpeechRec();
-            rec.lang = document.getElementById('capLangSelect').value;
-            rec.continuous = true;
-            rec.interimResults = true;
+            if (!SpeechRec) {
+                document.getElementById('ccStatusNote').innerText = 'स्थिति: On-Screen Caption Mode चालू (टेस्ट कैप्शन इस्तेमाल करें)';
+                return;
+            }
+            if (recognition) {
+                try { recognition.abort(); } catch (e) {}
+                recognition = null;
+            }
+            recognition = new SpeechRec();
+            recognition.lang = document.getElementById('capLangSelect').value;
+            recognition.continuous = true;
+            recognition.interimResults = true;
 
-            rec.onresult = (event) => {
+            recognition.onresult = (event) => {
                 let liveText = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const text = event.results[i][0].transcript;
@@ -677,16 +853,24 @@
                 }
             };
 
-            rec.onerror = () => {
-                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन सक्रिय (Live Screen Caption Mode)';
+            recognition.onerror = (err) => {
+                // Do NOT restart immediately in a loop to avoid mic flicker
+                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन बॉक्स सक्रिय (' + (err.error || 'Ready') + ')';
             };
 
-            rec.onend = () => {
-                if (captionsActive) {
-                    try { rec.start(); } catch (e) {}
-                }
-            };
-            return rec;
+            try {
+                recognition.start();
+                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन चालू है (' + langLabels[recognition.lang] + ')';
+            } catch (e) {
+                document.getElementById('ccStatusNote').innerText = 'स्थिति: कैप्शन बॉक्स सक्रिय';
+            }
+        }
+
+        function stopStableRecognition() {
+            if (recognition) {
+                try { recognition.stop(); } catch (e) {}
+                recognition = null;
+            }
         }
 
         function formatVideoTime(sec) {
@@ -727,20 +911,13 @@
                     langVal === 'hi-IN' ? 'लाइव हिंदी कैप्शन चालू है...' :
                     langVal === 'en-US' ? 'Live English captions active...' :
                     'Live Hinglish captions active...';
-                note.innerText = 'स्थिति: कैप्शन चालू है (' + langLabels[langVal] + ')';
-
-                recognition = setupSpeechRecognition();
-                if (recognition) {
-                    try { recognition.start(); } catch (e) {}
-                }
+                startStableRecognition();
             } else {
                 box.style.display = 'none';
                 btn.classList.remove('active');
                 toggleBtn.innerText = 'कैप्शन चालू करें (ON)';
                 note.innerText = 'स्थिति: कैप्शन बंद है';
-                if (recognition) {
-                    try { recognition.stop(); } catch (e) {}
-                }
+                stopStableRecognition();
             }
         }
 
@@ -748,13 +925,7 @@
             const langVal = document.getElementById('capLangSelect').value;
             document.getElementById('activeLangBadge').innerText = langLabels[langVal] || langVal;
             if (captionsActive) {
-                if (recognition) {
-                    try { recognition.stop(); } catch (e) {}
-                }
-                recognition = setupSpeechRecognition();
-                if (recognition) {
-                    try { recognition.start(); } catch (e) {}
-                }
+                startStableRecognition();
                 insertSampleCaption();
             }
         }
@@ -808,14 +979,14 @@
             clearTimeout(sleepTimeout);
             const label = document.getElementById('sleepLabel');
             if (mins === 0) {
-                label.innerText = 'Timer';
+                label.innerText = 'Sleep Timer';
                 closeModal('sleepModal');
                 return;
             }
             label.innerText = mins + 'm';
             sleepTimeout = setTimeout(() => {
                 video.pause();
-                label.innerText = 'Timer';
+                label.innerText = 'Sleep Timer';
                 alert('स्लीप टाइमर पूरा हुआ: प्लेबैक रोक दिया गया है।');
             }, mins * 60000);
             closeModal('sleepModal');
