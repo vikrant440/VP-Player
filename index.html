@@ -1,705 +1,395 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
-  <title>V Player - AMOLED Video & Stream App</title>
-  <style>
-    :root {
-      --bg-black: #000000;
-      --bg-card: #121212;
-      --bg-hover: #1f1f1f;
-      --accent: #ff0033;
-      --accent-soft: rgba(255, 0, 51, 0.15);
-      --text-main: #ffffff;
-      --text-sub: #aaaaaa;
-      --border: #262626;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vplayer Premium</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg-black);
-      color: var(--text-main);
-      padding-bottom: 75px;
-      overflow-x: hidden;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-icon {
-      background: var(--accent);
-      color: white;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 5px 12px;
-      width: 55%;
-      max-width: 320px;
-    }
-
-    .search-box input {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      width: 100%;
-      outline: none;
-      font-size: 0.9rem;
-    }
-
-    /* Video Player Container */
-    .player-wrapper {
-      position: sticky;
-      top: 54px;
-      z-index: 90;
-      background: #000;
-      width: 100%;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #050505;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    video, iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: none;
-    }
-
-    .placeholder {
-      text-align: center;
-      color: var(--text-sub);
-      padding: 20px;
-    }
-
-    .placeholder span {
-      font-size: 2.5rem;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    /* Screen Lock Overlay */
-    #lockOverlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.25);
-      display: none;
-      align-items: flex-start;
-      justify-content: flex-end;
-      padding: 15px;
-      z-index: 20;
-    }
-
-    .unlock-btn {
-      background: rgba(0, 0, 0, 0.8);
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Custom Controls Bar (for Local/Direct Videos) */
-    .custom-controls {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 14px;
-      background: #0a0a0a;
-      border-top: 1px solid var(--border);
-    }
-
-    .ctrl-btn {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .ctrl-btn:active {
-      background: var(--accent);
-    }
-
-    .now-playing-info {
-      padding: 12px 16px;
-      background: var(--bg-black);
-    }
-
-    .now-playing-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      line-height: 1.3;
-    }
-
-    .now-playing-meta {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-    }
-
-    /* Quick Action Bar (Add Link / Pick File) */
-    .action-panel {
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .link-input-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .link-input-group input {
-      flex: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 10px;
-      outline: none;
-      font-size: 0.9rem;
-    }
-
-    .link-input-group input:focus {
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .file-upload-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--bg-card);
-      border: 1px dashed #444;
-      color: var(--text-main);
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    /* Section & Video Cards */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px 8px;
-    }
-
-    .section-header h3 {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .clear-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .video-list {
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .video-card {
-      display: flex;
-      gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      align-items: center;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .video-card:hover {
-      background: var(--bg-hover);
-    }
-
-    .thumb {
-      width: 115px;
-      height: 66px;
-      border-radius: 8px;
-      background: #1a1a1a;
-      object-fit: cover;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: var(--accent);
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .card-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .icon-btn.fav-active {
-      color: #ffcc00;
-    }
-
-    /* Bottom Navigation */
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(0, 0, 0, 0.96);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
-      z-index: 100;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .nav-item span {
-      font-size: 1.2rem;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d17;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:linear-gradient(130deg,#172d42,#101522);
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#25d9c1}
+header small{color:#91a4b9}
+button{
+ border:0;cursor:pointer;color:white;
+ background:#1a2940;padding:12px;border-radius:12px;
+}
+button:active{transform:scale(.97)}
+.tabs{display:flex;gap:10px;padding:14px}
+.tabs button{flex:1}
+.active{background:#20cbb3;color:#061411;font-weight:bold}
+.actions{display:flex;gap:10px;padding:0 14px 14px}
+.actions button{flex:1;background:#18263a}
+.search{padding:0 14px 12px}
+.search input{
+ width:100%;padding:14px;border-radius:12px;
+ background:#121e30;color:white;border:1px solid #293b54;
+}
+.heading{padding:12px 16px;color:#93a5bd;font-size:13px}
+#library{padding:0 12px 250px}
+.item{
+ display:flex;align-items:center;gap:12px;
+ padding:12px;margin-bottom:9px;
+ border-radius:14px;background:#121d2e;
+ border:1px solid #25344b;
+}
+.art{
+ width:48px;height:48px;border-radius:12px;
+ background:#203e4b;display:grid;place-items:center;font-size:23px;
+}
+.info{flex:1;min-width:0}
+.info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info small{color:#8a9bb1}
+.playitem{background:#164a49;color:#55edda}
+.empty{text-align:center;color:#8493a8;padding:35px}
+.player{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#111b2b;border-top:1px solid #31415b;
+ padding:12px 14px 18px;box-shadow:0 -8px 30px #0008;
+}
+video{
+ width:100%;max-height:170px;object-fit:contain;
+ background:black;border-radius:12px;display:none;
+}
+.now{display:flex;align-items:center;gap:10px;margin:10px 0}
+.nowicon{
+ width:42px;height:42px;border-radius:12px;
+ background:#19404a;display:grid;place-items:center;font-size:22px;
+}
+.nowinfo{flex:1;min-width:0}
+.nowinfo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nowinfo small{color:#93a4ba}
+.controls{display:flex;justify-content:center;align-items:center;gap:25px}
+.controls button{font-size:20px;background:transparent}
+.controls .main{
+ width:48px;height:48px;border-radius:50%;
+ background:#20cbb3;color:#061411;font-size:22px;
+}
+.options{display:flex;justify-content:space-around;gap:5px;margin-top:10px}
+.options button{font-size:12px;padding:10px 8px}
+input[type=range]{width:100%;accent-color:#20cbb3}
+</style>
 </head>
+
 <body>
 
-  <!-- Top Header -->
-  <header>
-    <div class="logo">
-      <div class="logo-icon">V</div>
-      <span>V Player</span>
-    </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search saved videos..." oninput="renderList()" />
-    </div>
-  </header>
+<header>
+ <div>
+  <div class="logo">V<span>PLAYER</span></div>
+  <small>Premium Video & Music</small>
+ </div>
+ <button onclick="refreshLibrary()">⟳ Scan</button>
+</header>
 
-  <!-- Sticky Video Player -->
-  <div class="player-wrapper">
-    <div class="video-box" id="videoBox">
-      <div class="placeholder" id="playerPlaceholder">
-        <span>🎬</span>
-        <p>YouTube लिंक पेस्ट करें या गैलरी से वीडियो चुनें</p>
-      </div>
+<div class="tabs">
+ <button id="videosTab" class="active" onclick="setTab('video')">▶ Videos</button>
+ <button id="musicTab" onclick="setTab('audio')">♫ Music</button>
+</div>
 
-      <!-- Native HTML5 Video Player (For Local / MP4) -->
-      <video id="nativePlayer" controls playsinline></video>
+<div class="actions">
+ <button onclick="chooseFiles('video')">＋ Add Videos</button>
+ <button onclick="chooseFiles('audio')">＋ Add Music</button>
+</div>
 
-      <!-- YouTube Iframe Player -->
-      <iframe id="ytPlayer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<div class="search">
+ <input id="search" placeholder="Search videos and music..." oninput="render()">
+</div>
 
-      <!-- Screen Lock Layer -->
-      <div id="lockOverlay">
-        <button class="unlock-btn" onclick="toggleLock(false)">🔓 Unlock Screen</button>
-      </div>
-    </div>
+<input id="picker" type="file" hidden multiple
+ accept="video/*,audio/*" onchange="importFiles(event)">
 
-    <!-- Custom Controls for Local/Direct Video -->
-    <div class="custom-controls" id="customControls">
-      <button class="ctrl-btn" onclick="skipTime(-10)">⏪ -10s</button>
-      <button class="ctrl-btn" onclick="skipTime(10)">+10s ⏩</button>
-      <button class="ctrl-btn" id="speedBtn" onclick="cycleSpeed()">⚡ 1.0x</button>
-      <button class="ctrl-btn" onclick="togglePiP()">🖼️ PiP</button>
-      <button class="ctrl-btn" onclick="toggleLock(true)">🔒 Lock</button>
-    </div>
+<div class="heading" id="heading">YOUR VIDEOS</div>
+<div id="library"><div class="empty">Loading your library...</div></div>
 
-    <div class="now-playing-info">
-      <div class="now-playing-title" id="nowTitle">कोई वीडियो नहीं चल रहा है</div>
-      <div class="now-playing-meta" id="nowMeta">V Player • AMOLED Dark Mode</div>
-    </div>
+<div class="player">
+ <video id="video" controls playsinline></video>
+
+ <div class="now">
+  <div class="nowicon" id="icon">♫</div>
+  <div class="nowinfo">
+   <b id="title">Nothing Playing</b>
+   <small id="status">Choose a song or video</small>
   </div>
+ </div>
 
-  <!-- Add YouTube Link or Local Video -->
-  <div class="action-panel">
-    <div class="link-input-group">
-      <input type="text" id="linkInput" placeholder="Paste YouTube or .mp4 link here..." />
-      <button class="btn-primary" onclick="handleLinkSubmit()">Play & Save</button>
-    </div>
+ <input type="range" id="progress" min="0" max="100" value="0">
 
-    <label class="file-upload-btn">
-      <span>📁 गैलरी / फ़ोन से Saved Video चुनें (Offline Play)</span>
-      <input type="file" id="fileInput" accept="video/*" multiple hidden onchange="handleLocalFiles(event)" />
-    </label>
-  </div>
+ <div class="controls">
+  <button onclick="previous()">⏮</button>
+  <button class="main" onclick="togglePlay()" id="playBtn">▶</button>
+  <button onclick="next()">⏭</button>
+ </div>
 
-  <!-- Video List Section -->
-  <div class="section-header">
-    <h3 id="sectionTitle">Saved Links & Videos</h3>
-    <button class="clear-btn" onclick="clearCurrentTab()">Clear All</button>
-  </div>
+ <div class="options">
+  <button onclick="rotate()">↻ Rotate</button>
+  <button onclick="speed()">Speed <span id="speed">1x</span></button>
+  <button onclick="popup()">▣ Popup</button>
+  <button onclick="toggleRepeat()">↻ <span id="repeat">Off</span></button>
+ </div>
+</div>
 
-  <div class="video-list" id="videoList"></div>
+<audio id="audio"></audio>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('all', this)">
-      <span>🏠</span>Home
-    </button>
-    <button class="nav-item" onclick="switchTab('youtube', this)">
-      <span>▶️</span>YouTube
-    </button>
-    <button class="nav-item" onclick="switchTab('local', this)">
-      <span>📂</span>Offline
-    </button>
-    <button class="nav-item" onclick="switchTab('fav', this)">
-      <span>⭐</span>Favorites
-    </button>
-  </nav>
+<script>
+const video=document.getElementById("video");
+const audio=document.getElementById("audio");
+const picker=document.getElementById("picker");
 
-  <script>
-    let currentTab = 'all';
-    let sessionLocalFiles = [];
-    let savedVideos = JSON.parse(localStorage.getItem('vplayer_videos') || '[]');
-    const speeds = [1, 1.25, 1.5, 2, 2.5, 3];
-    let speedIndex = 0;
+let library=[];
+let tab="video";
+let current=-1;
+let angle=0;
+let speedValues=[0.5,0.75,1,1.25,1.5,2];
+let speedIndex=2;
+let repeat=false;
+let currentURL=null;
 
-    if (savedVideos.length === 0) {
-      savedVideos = [
-        {
-          id: 'dQw4w9WgXcQ',
-          title: 'Sample YouTube Video (Demo)',
-          url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-          type: 'youtube',
-          ytId: 'dQw4w9WgXcQ',
-          fav: false,
-          date: new Date().toLocaleDateString()
-        }
-      ];
-      saveToStorage();
-    }
+// Restore previously imported file handles where supported.
+// Android WebView should use the native bridge for persistent storage.
+async function restoreLibrary(){
+ try{
+  const saved=localStorage.getItem("vplayerLibrary");
+  if(saved){
+   const data=JSON.parse(saved);
+   library=data.map(x=>({...x,url:null,missing:true}));
+  }
+ }catch(e){}
+ render();
+ refreshLibrary();
+}
 
-    function saveToStorage() {
-      localStorage.setItem('vplayer_videos', JSON.stringify(savedVideos));
-    }
+function saveLibrary(){
+ // Saves library names and metadata, not the actual media files.
+ const data=library.map(x=>({
+  name:x.name,type:x.type,size:x.size
+ }));
+ localStorage.setItem("vplayerLibrary",JSON.stringify(data));
+}
 
-    function extractYouTubeID(url) {
-      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-      const match = url.match(regExp);
-      return match ? match[1] : null;
-    }
+function chooseFiles(type){
+ picker.dataset.type=type;
+ picker.accept=type==="video"?"video/*":"audio/*";
+ picker.click();
+}
 
-    function handleLinkSubmit() {
-      const input = document.getElementById('linkInput');
-      const url = input.value.trim();
-      if (!url) return alert('कृपया कोई सही वीडियो या YouTube लिंक पेस्ट करें।');
+function importFiles(e){
+ const selected=[...e.target.files];
+ selected.forEach(file=>{
+  if(!file.type.startsWith("video/") &&
+     !file.type.startsWith("audio/")) return;
 
-      const ytId = extractYouTubeID(url);
-      const customTitle = prompt('इस वीडियो का नाम (Title) लिखें:', ytId ? `YouTube Video (${ytId})` : 'Direct Stream Video') || 'Untitled Video';
+  const type=file.type.startsWith("video/")?"video":"audio";
+  if(library.some(x=>x.name===file.name && x.size===file.size))return;
 
-      const newItem = {
-        id: Date.now().toString(),
-        title: customTitle,
-        url: url,
-        type: ytId ? 'youtube' : 'direct',
-        ytId: ytId,
-        fav: false,
-        date: new Date().toLocaleDateString()
-      };
+  library.push({
+   name:file.name,
+   type,
+   size:file.size,
+   url:URL.createObjectURL(file),
+   file,
+   missing:false
+  });
+ });
+ saveLibrary();
+ setTab(picker.dataset.type||"video");
+ e.target.value="";
+}
 
-      savedVideos.unshift(newItem);
-      saveToStorage();
-      input.value = '';
-      playMedia(newItem);
-      renderList();
-    }
+function refreshLibrary(){
+ // Native Android Bridge: MediaStore scans all permitted phone media.
+ if(window.Android && Android.scanMedia){
+  try{
+   Android.scanMedia();
+   document.getElementById("status").textContent="Scanning phone media...";
+  }catch(e){}
+ }
+ render();
+}
 
-    function handleLocalFiles(event) {
-      const files = Array.from(event.target.files);
-      if (!files.length) return;
+function setTab(type){
+ tab=type;
+ document.getElementById("videosTab").classList.toggle("active",type==="video");
+ document.getElementById("musicTab").classList.toggle("active",type==="audio");
+ document.getElementById("heading").textContent=
+  type==="video"?"YOUR VIDEOS":"YOUR MUSIC";
+ render();
+}
 
-      files.forEach(file => {
-        const blobUrl = URL.createObjectURL(file);
-        const item = {
-          id: 'local_' + Date.now() + Math.random(),
-          title: file.name,
-          url: blobUrl,
-          type: 'local',
-          size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
-          fav: false
-        };
-        sessionLocalFiles.unshift(item);
-      });
+function render(){
+ const list=document.getElementById("library");
+ list.innerHTML="";
+ const q=document.getElementById("search").value.toLowerCase();
 
-      playMedia(sessionLocalFiles[0]);
-      renderList();
-    }
+ const filtered=library.map((x,i)=>({...x,index:i}))
+  .filter(x=>x.type===tab && x.name.toLowerCase().includes(q));
 
-    function playMedia(item) {
-      const placeholder = document.getElementById('playerPlaceholder');
-      const nativePlayer = document.getElementById('nativePlayer');
-      const ytPlayer = document.getElementById('ytPlayer');
-      const customControls = document.getElementById('customControls');
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">No media found. Add files or scan phone.</div>';
+  return;
+ }
 
-      placeholder.style.display = 'none';
-      document.getElementById('nowTitle').innerText = item.title;
+ filtered.forEach(x=>{
+  const row=document.createElement("div");
+  row.className="item";
 
-      if (item.type === 'youtube' && item.ytId) {
-        nativePlayer.pause();
-        nativePlayer.style.display = 'none';
-        customControls.style.display = 'none';
+  const art=document.createElement("div");
+  art.className="art";
+  art.textContent=x.type==="video"?"▶":"♫";
 
-        ytPlayer.style.display = 'block';
-        ytPlayer.src = `https://www.youtube.com/embed/${item.ytId}?autoplay=1&rel=0`;
-        document.getElementById('nowMeta').innerText = 'V Player • YouTube Stream';
-      } else {
-        ytPlayer.src = '';
-        ytPlayer.style.display = 'none';
+  const info=document.createElement("div");
+  info.className="info";
 
-        nativePlayer.style.display = 'block';
-        customControls.style.display = 'flex';
-        nativePlayer.src = item.url;
-        nativePlayer.play();
-        document.getElementById('nowMeta').innerText = item.type === 'local'
-          ? `V Player • Offline File (${item.size || ''})`
-          : 'V Player • Direct Stream';
-      }
+  const name=document.createElement("b");
+  name.textContent=x.name;
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  const detail=document.createElement("small");
+  detail.textContent=x.missing?"Select file again to play":
+    (x.size/1048576).toFixed(1)+" MB";
 
-    function skipTime(sec) {
-      const v = document.getElementById('nativePlayer');
-      v.currentTime += sec;
-    }
+  info.append(name,detail);
 
-    function cycleSpeed() {
-      const v = document.getElementById('nativePlayer');
-      speedIndex = (speedIndex + 1) % speeds.length;
-      v.playbackRate = speeds[speedIndex];
-      document.getElementById('speedBtn').innerText = `⚡ ${speeds[speedIndex]}x`;
-    }
+  const btn=document.createElement("button");
+  btn.className="playitem";
+  btn.textContent="Play";
+  btn.onclick=()=>playFile(x.index);
 
-    async function togglePiP() {
-      const v = document.getElementById('nativePlayer');
-      try {
-        if (document.pictureInPictureElement) {
-          await document.exitPictureInPicture();
-        } else if (document.pictureInPictureEnabled) {
-          await v.requestPictureInPicture();
-        }
-      } catch (e) {
-        alert('Picture-in-Picture इस डिवाइस पर उपलब्ध नहीं है।');
-      }
-    }
+  row.append(art,info,btn);
+  list.append(row);
+ });
+}
 
-    function toggleLock(lock) {
-      document.getElementById('lockOverlay').style.display = lock ? 'flex' : 'none';
-    }
+function playFile(i){
+ const item=library[i];
+ if(!item || !item.url){
+  alert("File access needs to be restored. Use Android MediaStore integration or select the file again.");
+  return;
+ }
+ current=i;
+ video.pause();
+ audio.pause();
 
-    function switchTab(tab, btn) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      btn.classList.add('active');
+ const player=item.type==="video"?video:audio;
+ player.src=item.url;
+ player.playbackRate=speedValues[speedIndex];
 
-      const titles = {
-        all: 'All Videos & Links',
-        youtube: 'Saved YouTube Links',
-        local: 'Offline Device Videos',
-        fav: 'Favorite Videos'
-      };
-      document.getElementById('sectionTitle').innerText = titles[tab];
-      renderList();
-    }
+ video.style.display=item.type==="video"?"block":"none";
+ document.getElementById("title").textContent=item.name;
+ document.getElementById("status").textContent=
+  item.type==="video"?"Playing Video":"Playing Music";
+ document.getElementById("icon").textContent=
+  item.type==="video"?"▶":"♫";
 
-    function toggleFav(id, event) {
-      event.stopPropagation();
-      const target = savedVideos.find(v => v.id === id) || sessionLocalFiles.find(v => v.id === id);
-      if (target) {
-        target.fav = !target.fav;
-        saveToStorage();
-        renderList();
-      }
-    }
+ angle=0;
+ video.style.transform="rotate(0deg)";
+ player.loop=repeat;
+ player.play().catch(()=>{});
+ updateButton();
+}
 
-    function deleteItem(id, event) {
-      event.stopPropagation();
-      savedVideos = savedVideos.filter(v => v.id !== id);
-      sessionLocalFiles = sessionLocalFiles.filter(v => v.id !== id);
-      saveToStorage();
-      renderList();
-    }
+function activePlayer(){
+ if(current<0)return null;
+ return library[current].type==="video"?video:audio;
+}
 
-    function clearCurrentTab() {
-      if (!confirm('क्या आप इस लिस्ट को साफ़ करना चाहते हैं?')) return;
-      if (currentTab === 'local') {
-        sessionLocalFiles = [];
-      } else {
-        savedVideos = [];
-        saveToStorage();
-      }
-      renderList();
-    }
+function togglePlay(){
+ const p=activePlayer();
+ if(!p)return;
+ if(p.paused)p.play().catch(()=>{});
+ else p.pause();
+ updateButton();
+}
 
-    function renderList() {
-      const listEl = document.getElementById('videoList');
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      listEl.innerHTML = '';
+function updateButton(){
+ const p=activePlayer();
+ document.getElementById("playBtn").textContent=
+  p&&!p.paused?"Ⅱ":"▶";
+}
 
-      let combined = [...sessionLocalFiles, ...savedVideos];
+function next(){
+ const i=library.findIndex((x,j)=>j>current && x.type===tab && x.url);
+ if(i>=0)playFile(i);
+}
+function previous(){
+ for(let i=current-1;i>=0;i--){
+  if(library[i].type===tab && library[i].url){playFile(i);return;}
+ }
+}
 
-      if (currentTab === 'youtube') combined = combined.filter(v => v.type === 'youtube');
-      if (currentTab === 'local') combined = combined.filter(v => v.type === 'local');
-      if (currentTab === 'fav') combined = combined.filter(v => v.fav);
+function rotate(){
+ angle=(angle+90)%360;
+ video.style.transform=`rotate(${angle}deg)`;
+}
 
-      if (query) {
-        combined = combined.filter(v => v.title.toLowerCase().includes(query));
-      }
+function speed(){
+ speedIndex=(speedIndex+1)%speedValues.length;
+ const s=speedValues[speedIndex];
+ video.playbackRate=s;
+ audio.playbackRate=s;
+ document.getElementById("speed").textContent=s+"x";
+}
 
-      if (combined.length === 0) {
-        listEl.innerHTML = `<p style="text-align:center; color:#666; padding:30px;">कोई वीडियो नहीं मिला। ऊपर से लिंक पेस्ट करें या फ़ाइल चुनें।</p>`;
-        return;
-      }
+async function popup(){
+ try{
+  if(!document.pictureInPictureEnabled || !video.src){
+   alert("Popup is not supported here.");
+   return;
+  }
+  if(document.pictureInPictureElement)
+   await document.exitPictureInPicture();
+  else await video.requestPictureInPicture();
+ }catch(e){alert("Popup unavailable");}
+}
 
-      combined.forEach(item => {
-        const thumbHtml = item.type === 'youtube' && item.ytId
-          ? `<img src="https://img.youtube.com/vi/${item.ytId}/mqdefault.jpg" alt="thumb" />`
-          : `<span>🎬</span>`;
+function toggleRepeat(){
+ repeat=!repeat;
+ video.loop=repeat;
+ audio.loop=repeat;
+ document.getElementById("repeat").textContent=repeat?"On":"Off";
+}
 
-        const card = document.createElement('div');
-        card.className = 'video-card';
-        card.onclick = () => playMedia(item);
+[video,audio].forEach(p=>{
+ p.addEventListener("timeupdate",()=>{
+  if(p.duration){
+   document.getElementById("progress").value=p.currentTime/p.duration*100;
+  }
+ });
+ p.addEventListener("play",updateButton);
+ p.addEventListener("pause",updateButton);
+});
 
-        card.innerHTML = `
-          <div class="thumb">${thumbHtml}</div>
-          <div class="card-info">
-            <div class="card-title">${item.title}</div>
-            <span class="card-badge">${item.type === 'youtube' ? 'YouTube' : item.type === 'local' ? 'Offline File' : 'Direct Link'}</span>
-          </div>
-          <div class="card-actions">
-            <button class="icon-btn ${item.fav ? 'fav-active' : ''}" onclick="toggleFav('${item.id}', event)">★</button>
-            <button class="icon-btn" onclick="deleteItem('${item.id}', event)">🗑️</button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
+document.getElementById("progress").addEventListener("input",e=>{
+ const p=activePlayer();
+ if(p&&p.duration)p.currentTime=e.target.value/100*p.duration;
+});
 
-    renderList();
-  </script>
+// Android native bridge callback.
+// Kotlin can pass MediaStore results into this method.
+window.onMediaScanned=function(items){
+ items.forEach(item=>{
+  if(!library.some(x=>x.uri===item.uri)){
+   library.push({
+    name:item.name,
+    type:item.type,
+    size:item.size||0,
+    uri:item.uri,
+    url:item.uri,
+    missing:false
+   });
+  }
+ });
+ saveLibrary();
+ render();
+};
+
+restoreLibrary();
+</script>
 </body>
 </html>
