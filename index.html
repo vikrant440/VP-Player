@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,21 +59,25 @@ button:active{transform:scale(.97)}
  z-index:100;
 }
 
-/* Video Box (~1 inch / 110px default height + Touch Gestures) */
+/* Fullscreen Video Stage */
 .video-wrap{
  position:relative;
  width:100%;
- height:110px; /* ~1 inch compact player */
+ height:220px;
  background:#000;
  border-radius:12px;
  overflow:hidden;
  display:none;
- touch-action:none; /* Enables smooth vertical swipe without scrolling */
+ touch-action:none;
  user-select:none;
- transition:height 0.25s ease;
 }
-.video-wrap.expanded{
- height:240px;
+.video-wrap.is-fullscreen{
+ position:fixed;
+ inset:0;
+ width:100vw;
+ height:100vh;
+ border-radius:0;
+ z-index:9999;
 }
 video{
  width:100%;
@@ -83,78 +87,66 @@ video{
  display:block;
 }
 
-/* On-Screen Gesture Indicator (Volume & Brightness) */
+/* On-Screen Indicator (Seek / Play / Pause) */
 .osd{
  position:absolute;
  top:50%;left:50%;
  transform:translate(-50%,-50%);
- background:rgba(8,13,23,0.85);
+ background:rgba(8,13,23,0.88);
  border:1px solid #25d9c1;
  color:#fff;
- padding:8px 16px;
+ padding:10px 18px;
  border-radius:20px;
- font-size:14px;
+ font-size:15px;
  font-weight:bold;
  pointer-events:none;
  opacity:0;
  transition:opacity 0.2s;
- z-index:15;
+ z-index:30;
 }
 .osd.show{opacity:1}
 
-/* Video Floating Overlay Controls (Show/Hide on Tap) */
-.v-overlay{
+/* Top ~1 Inch (105px) Icon Bar */
+.top-icon-bar{
  position:absolute;
- inset:0;
- background:linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.75) 100%);
+ top:0;left:0;right:0;
+ height:105px; /* लगभग 1 इंच ऊपरी क्षेत्र */
+ background:linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 75%, transparent 100%);
  display:flex;
  flex-direction:column;
- justify-content:space-between;
- padding:8px;
+ justify-content:flex-start;
+ gap:8px;
+ padding:10px 12px;
  opacity:1;
  transition:opacity 0.25s ease;
- z-index:10;
+ z-index:20;
 }
-.v-overlay.hidden{
+.top-icon-bar.hidden{
  opacity:0;
  pointer-events:none;
 }
-.v-top, .v-bottom{
+.icon-row{
  display:flex;
- justify-content:space-between;
  align-items:center;
+ justify-content:space-between;
  gap:6px;
+ flex-wrap:wrap;
 }
-.v-overlay button{
- background:rgba(17,27,43,0.75);
- border:1px solid rgba(255,255,255,0.15);
- padding:5px 9px;
- font-size:11px;
- border-radius:8px;
+.top-icon-bar button{
+ background:rgba(18,29,46,0.82);
+ border:1px solid rgba(37,217,193,0.35);
+ padding:6px 10px;
+ font-size:12px;
+ border-radius:9px;
  backdrop-filter:blur(4px);
 }
-.v-center{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:18px;
-}
-.v-center button{
- font-size:16px;
- width:36px;
- height:36px;
- border-radius:50%;
- display:grid;
- place-items:center;
- padding:0;
-}
-.v-center .v-main{
+.top-icon-bar .active-btn{
  background:#20cbb3;
  color:#061411;
  font-weight:bold;
 }
 
-/* Audio / Bottom Controls */
+/* Bottom Controls */
 .now{display:flex;align-items:center;gap:10px;margin:10px 0}
 .nowicon{
  width:42px;height:42px;border-radius:12px;
@@ -172,8 +164,6 @@ video{
 .options{display:flex;justify-content:space-around;gap:5px;margin-top:10px}
 .options button{font-size:12px;padding:10px 8px}
 input[type=range]{width:100%;accent-color:#20cbb3}
-
-/* Hide class for toggling all features */
 .panel-hidden{display:none !important;}
 </style>
 </head>
@@ -183,67 +173,62 @@ input[type=range]{width:100%;accent-color:#20cbb3}
 <header>
  <div>
   <div class="logo">V<span>PLAYER</span></div>
-  <small>Premium Video & Music</small>
+  <small>प्रीमियम वीडियो और संगीत</small>
  </div>
- <button onclick="refreshLibrary()">⟳ Scan</button>
+ <button onclick="refreshLibrary()">⟳ स्कैन</button>
 </header>
 
 <div class="tabs">
- <button id="videosTab" class="active" onclick="setTab('video')">▶ Videos</button>
- <button id="musicTab" onclick="setTab('audio')">♫ Music</button>
+ <button id="videosTab" class="active" onclick="setTab('video')">▶ वीडियो</button>
+ <button id="musicTab" onclick="setTab('audio')">♫ संगीत</button>
 </div>
 
 <div class="actions">
- <button onclick="chooseFiles('video')">＋ Add Videos</button>
- <button onclick="chooseFiles('audio')">＋ Add Music</button>
+ <button onclick="chooseFiles('video')">＋ वीडियो जोड़ें</button>
+ <button onclick="chooseFiles('audio')">＋ संगीत जोड़ें</button>
 </div>
 
 <div class="search">
- <input id="search" placeholder="Search videos and music..." oninput="render()">
+ <input id="search" placeholder="वीडियो और संगीत खोजें..." oninput="render()">
 </div>
 
 <input id="picker" type="file" hidden multiple
  accept="video/*,audio/*" onchange="importFiles(event)">
 
-<div class="heading" id="heading">YOUR VIDEOS</div>
-<div id="library"><div class="empty">Loading your library...</div></div>
+<div class="heading" id="heading">आपके वीडियो</div>
+<div id="library"><div class="empty">लाइब्रेरी लोड हो रही है...</div></div>
 
 <div class="player">
- <!-- 1-Inch Video Box with Touch Gestures & Show/Hide Controls -->
+ <!-- फुल-स्क्रीन वीडियो प्लेयर + ऊपर 1 इंच आइकन बार -->
  <div class="video-wrap" id="videoWrap">
   <video id="video" playsinline></video>
-  <div class="osd" id="osd">☀ 100%</div>
+  <div class="osd" id="osd">▶ चल रहा है</div>
 
-  <div class="v-overlay" id="vOverlay">
-   <div class="v-top">
-    <button onclick="event.stopPropagation(); toggleSize()" id="sizeBtn">⤢ Expand</button>
-    <button onclick="event.stopPropagation(); toggleAllFeatures()" id="hideFeaturesBtn">👁 Hide UI</button>
+  <div class="top-icon-bar" id="topIconBar">
+   <div class="icon-row">
+    <button onclick="event.stopPropagation(); togglePlay()" id="vPlayBtn">Ⅱ रोकें</button>
+    <button onclick="event.stopPropagation(); seekBy(-10)">⏪ -10s</button>
+    <button onclick="event.stopPropagation(); seekBy(10)">+10s ⏩</button>
+    <button onclick="event.stopPropagation(); toggleFullscreen()" id="fsBtn">⛶ सामान्य</button>
    </div>
-
-   <div class="v-center">
-    <button onclick="event.stopPropagation(); previous()">⏮</button>
-    <button class="v-main" onclick="event.stopPropagation(); togglePlay()" id="vPlayBtn">▶</button>
-    <button onclick="event.stopPropagation(); next()">⏭</button>
-   </div>
-
-   <div class="v-bottom">
-    <button onclick="event.stopPropagation(); rotate()">↻ Rotate</button>
-    <button onclick="event.stopPropagation(); speed()"><span id="vSpeed">1x</span></button>
-    <button onclick="event.stopPropagation(); popup()">▣ Popup</button>
-    <button onclick="event.stopPropagation(); toggleRepeat()">↻ <span id="vRepeat">Off</span></button>
+   <div class="icon-row">
+    <button onclick="event.stopPropagation(); rotate()">↻ घुमाएं</button>
+    <button onclick="event.stopPropagation(); speed()">गति: <span id="vSpeed">1x</span></button>
+    <button onclick="event.stopPropagation(); toggleRepeat()">↻ <span id="vRepeat">बंद</span></button>
+    <button onclick="event.stopPropagation(); toggleAllFeatures()" id="hideAllBtn">👁 छुपाएं</button>
    </div>
   </div>
  </div>
 
- <!-- Full Bottom Feature Panel (Can be shown/hidden) -->
+ <!-- नीचे का कंट्रोल पैनल -->
  <div id="bottomFeatures">
   <div class="now">
    <div class="nowicon" id="icon">♫</div>
    <div class="nowinfo">
-    <b id="title">Nothing Playing</b>
-    <small id="status">Choose a song or video</small>
+    <b id="title">कुछ नहीं चल रहा है</b>
+    <small id="status">टैप: प्ले/पॉज़ | ऊपर-नीचे स्वाइप: ±10 सेकंड</small>
    </div>
-   <button onclick="toggleAllFeatures()" style="padding:8px 10px;font-size:12px;">👁 Hide</button>
+   <button onclick="toggleAllFeatures()" style="padding:8px 10px;font-size:12px;">👁 छुपाएं</button>
   </div>
 
   <input type="range" id="progress" min="0" max="100" value="0">
@@ -255,10 +240,10 @@ input[type=range]{width:100%;accent-color:#20cbb3}
   </div>
 
   <div class="options">
-   <button onclick="rotate()">↻ Rotate</button>
-   <button onclick="speed()">Speed <span id="speed">1x</span></button>
-   <button onclick="popup()">▣ Popup</button>
-   <button onclick="toggleRepeat()">↻ <span id="repeat">Off</span></button>
+   <button onclick="rotate()">↻ घुमाएं</button>
+   <button onclick="speed()">गति <span id="speed">1x</span></button>
+   <button onclick="toggleFullscreen()">⛶ फुल स्क्रीन</button>
+   <button onclick="toggleRepeat()">↻ <span id="repeat">बंद</span></button>
   </div>
  </div>
 </div>
@@ -270,7 +255,7 @@ const video=document.getElementById("video");
 const audio=document.getElementById("audio");
 const picker=document.getElementById("picker");
 const videoWrap=document.getElementById("videoWrap");
-const vOverlay=document.getElementById("vOverlay");
+const topIconBar=document.getElementById("topIconBar");
 const osd=document.getElementById("osd");
 
 let library=[];
@@ -281,9 +266,7 @@ let speedValues=[0.5,0.75,1,1.25,1.5,2];
 let speedIndex=2;
 let repeat=false;
 
-// Gesture & Overlay State
-let brightness=1.0; // 0.2 to 1.5
-let overlayVisible=true;
+let iconsVisible=true;
 let featuresVisible=true;
 let hideTimer=null;
 let osdTimer=null;
@@ -340,7 +323,7 @@ function refreshLibrary(){
  if(window.Android && Android.scanMedia){
   try{
    Android.scanMedia();
-   document.getElementById("status").textContent="Scanning phone media...";
+   document.getElementById("status").textContent="फ़ोन मीडिया स्कैन हो रहा है...";
   }catch(e){}
  }
  render();
@@ -351,7 +334,7 @@ function setTab(type){
  document.getElementById("videosTab").classList.toggle("active",type==="video");
  document.getElementById("musicTab").classList.toggle("active",type==="audio");
  document.getElementById("heading").textContent=
-  type==="video"?"YOUR VIDEOS":"YOUR MUSIC";
+  type==="video"?"आपके वीडियो":"आपका संगीत";
  render();
 }
 
@@ -364,7 +347,7 @@ function render(){
   .filter(x=>x.type===tab && x.name.toLowerCase().includes(q));
 
  if(!filtered.length){
-  list.innerHTML='<div class="empty">No media found. Add files or scan phone.</div>';
+  list.innerHTML='<div class="empty">कोई मीडिया नहीं मिला। फ़ाइल जोड़ें या स्कैन करें।</div>';
   return;
  }
 
@@ -383,14 +366,14 @@ function render(){
   name.textContent=x.name;
 
   const detail=document.createElement("small");
-  detail.textContent=x.missing?"Select file again to play":
+  detail.textContent=x.missing?"दोबारा फ़ाइल चुनें":
     (x.size/1048576).toFixed(1)+" MB";
 
   info.append(name,detail);
 
   const btn=document.createElement("button");
   btn.className="playitem";
-  btn.textContent="Play";
+  btn.textContent="चलाएं";
   btn.onclick=()=>playFile(x.index);
 
   row.append(art,info,btn);
@@ -401,7 +384,7 @@ function render(){
 function playFile(i){
  const item=library[i];
  if(!item || !item.url){
-  alert("File access needs to be restored. Select the file again.");
+  alert("कृपया फ़ाइल दोबारा चुनें।");
   return;
  }
  current=i;
@@ -412,10 +395,17 @@ function playFile(i){
  player.src=item.url;
  player.playbackRate=speedValues[speedIndex];
 
- videoWrap.style.display=item.type==="video"?"block":"none";
+ if(item.type==="video"){
+  videoWrap.style.display="block";
+  enterFullscreen();
+ }else{
+  videoWrap.style.display="none";
+  exitFullscreen();
+ }
+
  document.getElementById("title").textContent=item.name;
  document.getElementById("status").textContent=
-  item.type==="video"?"Playing Video (Swipe Left: Brightness | Right: Volume)":"Playing Music";
+  item.type==="video"?"वीडियो चल रहा है (टैप: प्ले/पॉज़ | ऊपर/नीचे स्वाइप: ±10s)":"संगीत चल रहा है";
  document.getElementById("icon").textContent=
   item.type==="video"?"▶":"♫";
 
@@ -424,7 +414,32 @@ function playFile(i){
  player.loop=repeat;
  player.play().catch(()=>{});
  updateButton();
- showOverlayAutoHide();
+ showIconsAutoHide();
+}
+
+function enterFullscreen(){
+ videoWrap.classList.add("is-fullscreen");
+ if(videoWrap.requestFullscreen){
+  videoWrap.requestFullscreen().catch(()=>{});
+ }
+ document.getElementById("fsBtn").textContent="⛶ सामान्य";
+}
+
+function exitFullscreen(){
+ videoWrap.classList.remove("is-fullscreen");
+ if(document.fullscreenElement && document.exitFullscreen){
+  document.exitFullscreen().catch(()=>{});
+ }
+ document.getElementById("fsBtn").textContent="⛶ फुल स्क्रीन";
+}
+
+function toggleFullscreen(){
+ if(videoWrap.classList.contains("is-fullscreen")){
+  exitFullscreen();
+ }else{
+  enterFullscreen();
+ }
+ showIconsAutoHide();
 }
 
 function activePlayer(){
@@ -435,17 +450,30 @@ function activePlayer(){
 function togglePlay(){
  const p=activePlayer();
  if(!p)return;
- if(p.paused)p.play().catch(()=>{});
- else p.pause();
+ if(p.paused){
+  p.play().catch(()=>{});
+  showOSD("▶ चल रहा है (Play)");
+ }else{
+  p.pause();
+  showOSD("Ⅱ रुका हुआ है (Pause)");
+ }
  updateButton();
- showOverlayAutoHide();
+ showIconsAutoHide();
+}
+
+function seekBy(sec){
+ const p=activePlayer();
+ if(!p || !isFinite(p.duration))return;
+ p.currentTime=Math.min(p.duration, Math.max(0, p.currentTime + sec));
+ showOSD(sec>0 ? `⏩ +${sec} सेकंड` : `⏪ ${sec} सेकंड`);
+ showIconsAutoHide();
 }
 
 function updateButton(){
  const p=activePlayer();
- const icon=p&&!p.paused?"Ⅱ":"▶";
- document.getElementById("playBtn").textContent=icon;
- document.getElementById("vPlayBtn").textContent=icon;
+ const playing=p && !p.paused;
+ document.getElementById("playBtn").textContent=playing?"Ⅱ":"▶";
+ document.getElementById("vPlayBtn").textContent=playing?"Ⅱ रोकें":"▶ चलाएं";
 }
 
 function next(){
@@ -461,7 +489,8 @@ function previous(){
 function rotate(){
  angle=(angle+90)%360;
  video.style.transform=`rotate(${angle}deg)`;
- showOverlayAutoHide();
+ showOSD(`↻ ${angle}°`);
+ showIconsAutoHide();
 }
 
 function speed(){
@@ -471,127 +500,98 @@ function speed(){
  audio.playbackRate=s;
  document.getElementById("speed").textContent=s+"x";
  document.getElementById("vSpeed").textContent=s+"x";
- showOverlayAutoHide();
-}
-
-async function popup(){
- try{
-  if(!document.pictureInPictureEnabled || !video.src){
-   alert("Popup is not supported here.");
-   return;
-  }
-  if(document.pictureInPictureElement)
-   await document.exitPictureInPicture();
-  else await video.requestPictureInPicture();
- }catch(e){alert("Popup unavailable");}
+ showOSD(`⚡ गति ${s}x`);
+ showIconsAutoHide();
 }
 
 function toggleRepeat(){
  repeat=!repeat;
  video.loop=repeat;
  audio.loop=repeat;
- const txt=repeat?"On":"Off";
+ const txt=repeat?"चालू":"बंद";
  document.getElementById("repeat").textContent=txt;
  document.getElementById("vRepeat").textContent=txt;
- showOverlayAutoHide();
+ showOSD(`↻ रिपीट ${txt}`);
+ showIconsAutoHide();
 }
 
-/* Toggle 1-Inch Compact vs Expanded Video */
-function toggleSize(){
- const expanded=videoWrap.classList.toggle("expanded");
- document.getElementById("sizeBtn").textContent=expanded?"⤡ 1-Inch":"⤢ Expand";
- showOverlayAutoHide();
-}
-
-/* Show / Hide All Controls & Bottom Feature Bar */
+/* सभी फीचर्स दिखाने या छुपाने के लिए */
 function toggleAllFeatures(){
  featuresVisible=!featuresVisible;
  document.getElementById("bottomFeatures").classList.toggle("panel-hidden",!featuresVisible);
- document.getElementById("hideFeaturesBtn").textContent=featuresVisible?"👁 Hide UI":"👁 Show UI";
  if(!featuresVisible){
-  vOverlay.classList.add("hidden");
-  overlayVisible=false;
+  topIconBar.classList.add("hidden");
+  iconsVisible=false;
+  showOSD("👁 सभी कंट्रोल्स छुपे हैं (स्क्रीन टैप करें)");
  }else{
-  showOverlayAutoHide();
+  showIconsAutoHide();
+  showOSD("👁 सभी कंट्रोल्स दिख रहे हैं");
  }
 }
 
-function showOverlayAutoHide(){
- overlayVisible=true;
- vOverlay.classList.remove("hidden");
+function showIconsAutoHide(){
+ if(!featuresVisible)return;
+ iconsVisible=true;
+ topIconBar.classList.remove("hidden");
  clearTimeout(hideTimer);
  hideTimer=setTimeout(()=>{
   if(!video.paused){
-   vOverlay.classList.add("hidden");
-   overlayVisible=false;
+   topIconBar.classList.add("hidden");
+   iconsVisible=false;
   }
- },3000);
+ },3500);
 }
 
 function showOSD(text){
  osd.textContent=text;
  osd.classList.add("show");
  clearTimeout(osdTimer);
- osdTimer=setTimeout(()=>osd.classList.remove("show"),900);
+ osdTimer=setTimeout(()=>osd.classList.remove("show"),850);
 }
 
-/* Touch Gestures: Left Side = Brightness, Right Side = Volume, Tap = Show/Hide Controls */
-let startY=0;
-let startX=0;
-let isDragging=false;
-let startVal=0;
-let gestureSide="";
+/* स्क्रीन टच जेस्चर:
+   1. ऊपर-नीचे स्वाइप = 10 सेकंड आगे / पीछे
+   2. सिंगल टैप = Play / Pause (और आइकन शो/हाइड) */
+let touchStartY=0;
+let didSwipe10s=false;
 
 videoWrap.addEventListener("touchstart",e=>{
  if(e.touches.length!==1)return;
- startY=e.touches[0].clientY;
- startX=e.touches[0].clientX;
- isDragging=false;
-
- const rect=videoWrap.getBoundingClientRect();
- gestureSide=(startX - rect.left) < rect.width/2 ? "brightness" : "volume";
- startVal=gestureSide==="brightness" ? brightness : video.volume;
+ touchStartY=e.touches[0].clientY;
+ didSwipe10s=false;
 },{passive:true});
 
 videoWrap.addEventListener("touchmove",e=>{
- if(e.touches.length!==1)return;
- const dy=startY - e.touches[0].clientY;
- if(Math.abs(dy)>10){
-  isDragging=true;
-  const delta=dy / 120; // Sensitivity
-  if(gestureSide==="brightness"){
-   brightness=Math.min(1.5, Math.max(0.2, startVal + delta));
-   video.style.filter=`brightness(${brightness})`;
-   showOSD(`☀ Brightness ${Math.round((brightness/1.5)*100)}%`);
-  }else{
-   const newVol=Math.min(1, Math.max(0, startVal + delta));
-   video.volume=newVol;
-   audio.volume=newVol;
-   showOSD(`🔊 Volume ${Math.round(newVol*100)}%`);
-  }
+ if(e.touches.length!==1 || didSwipe10s)return;
+ const dy=touchStartY - e.touches[0].clientY;
+ if(dy > 35){
+  // ऊपर स्वाइप = 10 सेकंड आगे
+  didSwipe10s=true;
+  seekBy(10);
+ }else if(dy < -35){
+  // नीचे स्वाइप = 10 सेकंड पीछे
+  didSwipe10s=true;
+  seekBy(-10);
  }
 },{passive:true});
 
 videoWrap.addEventListener("touchend",e=>{
- if(!isDragging && e.target.tagName!=="BUTTON"){
-  if(overlayVisible){
-   vOverlay.classList.add("hidden");
-   overlayVisible=false;
-  }else{
-   showOverlayAutoHide();
+ if(e.target.tagName==="BUTTON")return;
+ if(!didSwipe10s){
+  if(!featuresVisible){
+   featuresVisible=true;
+   document.getElementById("bottomFeatures").classList.remove("panel-hidden");
+   showIconsAutoHide();
+   return;
   }
+  togglePlay();
  }
 });
 
-/* Desktop Mouse Click Fallback to Toggle Overlay */
+/* माउस क्लिक सपोर्ट */
 videoWrap.addEventListener("click",e=>{
  if(e.target.tagName==="BUTTON")return;
- if(overlayVisible){
-  vOverlay.classList.add("hidden");
-  overlayVisible=false;
- }else{
-  showOverlayAutoHide();
- }
+ togglePlay();
 });
 
 [video,audio].forEach(p=>{
@@ -603,8 +603,10 @@ videoWrap.addEventListener("click",e=>{
  p.addEventListener("play",updateButton);
  p.addEventListener("pause",()=>{
   updateButton();
-  vOverlay.classList.remove("hidden");
-  overlayVisible=true;
+  if(featuresVisible){
+   topIconBar.classList.remove("hidden");
+   iconsVisible=true;
+  }
  });
 });
 
