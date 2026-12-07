@@ -34,7 +34,7 @@ button:active{transform:scale(.97)}
  background:#121e30;color:white;border:1px solid #293b54;
 }
 .heading{padding:12px 16px;color:#93a5bd;font-size:13px}
-#library{padding:0 12px 250px}
+#library{padding:0 12px 260px}
 .item{
  display:flex;align-items:center;gap:12px;
  padding:12px;margin-bottom:9px;
@@ -50,15 +50,111 @@ button:active{transform:scale(.97)}
 .info small{color:#8a9bb1}
 .playitem{background:#164a49;color:#55edda}
 .empty{text-align:center;color:#8493a8;padding:35px}
+
+/* Bottom Player */
 .player{
  position:fixed;bottom:0;left:0;right:0;
  background:#111b2b;border-top:1px solid #31415b;
  padding:12px 14px 18px;box-shadow:0 -8px 30px #0008;
+ z-index:100;
+}
+
+/* Video Box (~1 inch / 110px default height + Touch Gestures) */
+.video-wrap{
+ position:relative;
+ width:100%;
+ height:110px; /* ~1 inch compact player */
+ background:#000;
+ border-radius:12px;
+ overflow:hidden;
+ display:none;
+ touch-action:none; /* Enables smooth vertical swipe without scrolling */
+ user-select:none;
+ transition:height 0.25s ease;
+}
+.video-wrap.expanded{
+ height:240px;
 }
 video{
- width:100%;max-height:170px;object-fit:contain;
- background:black;border-radius:12px;display:none;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:black;
+ display:block;
 }
+
+/* On-Screen Gesture Indicator (Volume & Brightness) */
+.osd{
+ position:absolute;
+ top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ background:rgba(8,13,23,0.85);
+ border:1px solid #25d9c1;
+ color:#fff;
+ padding:8px 16px;
+ border-radius:20px;
+ font-size:14px;
+ font-weight:bold;
+ pointer-events:none;
+ opacity:0;
+ transition:opacity 0.2s;
+ z-index:15;
+}
+.osd.show{opacity:1}
+
+/* Video Floating Overlay Controls (Show/Hide on Tap) */
+.v-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.75) 100%);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:8px;
+ opacity:1;
+ transition:opacity 0.25s ease;
+ z-index:10;
+}
+.v-overlay.hidden{
+ opacity:0;
+ pointer-events:none;
+}
+.v-top, .v-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:6px;
+}
+.v-overlay button{
+ background:rgba(17,27,43,0.75);
+ border:1px solid rgba(255,255,255,0.15);
+ padding:5px 9px;
+ font-size:11px;
+ border-radius:8px;
+ backdrop-filter:blur(4px);
+}
+.v-center{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:18px;
+}
+.v-center button{
+ font-size:16px;
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ padding:0;
+}
+.v-center .v-main{
+ background:#20cbb3;
+ color:#061411;
+ font-weight:bold;
+}
+
+/* Audio / Bottom Controls */
 .now{display:flex;align-items:center;gap:10px;margin:10px 0}
 .nowicon{
  width:42px;height:42px;border-radius:12px;
@@ -76,6 +172,9 @@ video{
 .options{display:flex;justify-content:space-around;gap:5px;margin-top:10px}
 .options button{font-size:12px;padding:10px 8px}
 input[type=range]{width:100%;accent-color:#20cbb3}
+
+/* Hide class for toggling all features */
+.panel-hidden{display:none !important;}
 </style>
 </head>
 
@@ -110,29 +209,57 @@ input[type=range]{width:100%;accent-color:#20cbb3}
 <div id="library"><div class="empty">Loading your library...</div></div>
 
 <div class="player">
- <video id="video" controls playsinline></video>
+ <!-- 1-Inch Video Box with Touch Gestures & Show/Hide Controls -->
+ <div class="video-wrap" id="videoWrap">
+  <video id="video" playsinline></video>
+  <div class="osd" id="osd">☀ 100%</div>
 
- <div class="now">
-  <div class="nowicon" id="icon">♫</div>
-  <div class="nowinfo">
-   <b id="title">Nothing Playing</b>
-   <small id="status">Choose a song or video</small>
+  <div class="v-overlay" id="vOverlay">
+   <div class="v-top">
+    <button onclick="event.stopPropagation(); toggleSize()" id="sizeBtn">⤢ Expand</button>
+    <button onclick="event.stopPropagation(); toggleAllFeatures()" id="hideFeaturesBtn">👁 Hide UI</button>
+   </div>
+
+   <div class="v-center">
+    <button onclick="event.stopPropagation(); previous()">⏮</button>
+    <button class="v-main" onclick="event.stopPropagation(); togglePlay()" id="vPlayBtn">▶</button>
+    <button onclick="event.stopPropagation(); next()">⏭</button>
+   </div>
+
+   <div class="v-bottom">
+    <button onclick="event.stopPropagation(); rotate()">↻ Rotate</button>
+    <button onclick="event.stopPropagation(); speed()"><span id="vSpeed">1x</span></button>
+    <button onclick="event.stopPropagation(); popup()">▣ Popup</button>
+    <button onclick="event.stopPropagation(); toggleRepeat()">↻ <span id="vRepeat">Off</span></button>
+   </div>
   </div>
  </div>
 
- <input type="range" id="progress" min="0" max="100" value="0">
+ <!-- Full Bottom Feature Panel (Can be shown/hidden) -->
+ <div id="bottomFeatures">
+  <div class="now">
+   <div class="nowicon" id="icon">♫</div>
+   <div class="nowinfo">
+    <b id="title">Nothing Playing</b>
+    <small id="status">Choose a song or video</small>
+   </div>
+   <button onclick="toggleAllFeatures()" style="padding:8px 10px;font-size:12px;">👁 Hide</button>
+  </div>
 
- <div class="controls">
-  <button onclick="previous()">⏮</button>
-  <button class="main" onclick="togglePlay()" id="playBtn">▶</button>
-  <button onclick="next()">⏭</button>
- </div>
+  <input type="range" id="progress" min="0" max="100" value="0">
 
- <div class="options">
-  <button onclick="rotate()">↻ Rotate</button>
-  <button onclick="speed()">Speed <span id="speed">1x</span></button>
-  <button onclick="popup()">▣ Popup</button>
-  <button onclick="toggleRepeat()">↻ <span id="repeat">Off</span></button>
+  <div class="controls">
+   <button onclick="previous()">⏮</button>
+   <button class="main" onclick="togglePlay()" id="playBtn">▶</button>
+   <button onclick="next()">⏭</button>
+  </div>
+
+  <div class="options">
+   <button onclick="rotate()">↻ Rotate</button>
+   <button onclick="speed()">Speed <span id="speed">1x</span></button>
+   <button onclick="popup()">▣ Popup</button>
+   <button onclick="toggleRepeat()">↻ <span id="repeat">Off</span></button>
+  </div>
  </div>
 </div>
 
@@ -142,6 +269,9 @@ input[type=range]{width:100%;accent-color:#20cbb3}
 const video=document.getElementById("video");
 const audio=document.getElementById("audio");
 const picker=document.getElementById("picker");
+const videoWrap=document.getElementById("videoWrap");
+const vOverlay=document.getElementById("vOverlay");
+const osd=document.getElementById("osd");
 
 let library=[];
 let tab="video";
@@ -150,10 +280,14 @@ let angle=0;
 let speedValues=[0.5,0.75,1,1.25,1.5,2];
 let speedIndex=2;
 let repeat=false;
-let currentURL=null;
 
-// Restore previously imported file handles where supported.
-// Android WebView should use the native bridge for persistent storage.
+// Gesture & Overlay State
+let brightness=1.0; // 0.2 to 1.5
+let overlayVisible=true;
+let featuresVisible=true;
+let hideTimer=null;
+let osdTimer=null;
+
 async function restoreLibrary(){
  try{
   const saved=localStorage.getItem("vplayerLibrary");
@@ -167,7 +301,6 @@ async function restoreLibrary(){
 }
 
 function saveLibrary(){
- // Saves library names and metadata, not the actual media files.
  const data=library.map(x=>({
   name:x.name,type:x.type,size:x.size
  }));
@@ -204,7 +337,6 @@ function importFiles(e){
 }
 
 function refreshLibrary(){
- // Native Android Bridge: MediaStore scans all permitted phone media.
  if(window.Android && Android.scanMedia){
   try{
    Android.scanMedia();
@@ -269,7 +401,7 @@ function render(){
 function playFile(i){
  const item=library[i];
  if(!item || !item.url){
-  alert("File access needs to be restored. Use Android MediaStore integration or select the file again.");
+  alert("File access needs to be restored. Select the file again.");
   return;
  }
  current=i;
@@ -280,10 +412,10 @@ function playFile(i){
  player.src=item.url;
  player.playbackRate=speedValues[speedIndex];
 
- video.style.display=item.type==="video"?"block":"none";
+ videoWrap.style.display=item.type==="video"?"block":"none";
  document.getElementById("title").textContent=item.name;
  document.getElementById("status").textContent=
-  item.type==="video"?"Playing Video":"Playing Music";
+  item.type==="video"?"Playing Video (Swipe Left: Brightness | Right: Volume)":"Playing Music";
  document.getElementById("icon").textContent=
   item.type==="video"?"▶":"♫";
 
@@ -292,6 +424,7 @@ function playFile(i){
  player.loop=repeat;
  player.play().catch(()=>{});
  updateButton();
+ showOverlayAutoHide();
 }
 
 function activePlayer(){
@@ -305,12 +438,14 @@ function togglePlay(){
  if(p.paused)p.play().catch(()=>{});
  else p.pause();
  updateButton();
+ showOverlayAutoHide();
 }
 
 function updateButton(){
  const p=activePlayer();
- document.getElementById("playBtn").textContent=
-  p&&!p.paused?"Ⅱ":"▶";
+ const icon=p&&!p.paused?"Ⅱ":"▶";
+ document.getElementById("playBtn").textContent=icon;
+ document.getElementById("vPlayBtn").textContent=icon;
 }
 
 function next(){
@@ -326,6 +461,7 @@ function previous(){
 function rotate(){
  angle=(angle+90)%360;
  video.style.transform=`rotate(${angle}deg)`;
+ showOverlayAutoHide();
 }
 
 function speed(){
@@ -334,6 +470,8 @@ function speed(){
  video.playbackRate=s;
  audio.playbackRate=s;
  document.getElementById("speed").textContent=s+"x";
+ document.getElementById("vSpeed").textContent=s+"x";
+ showOverlayAutoHide();
 }
 
 async function popup(){
@@ -352,8 +490,109 @@ function toggleRepeat(){
  repeat=!repeat;
  video.loop=repeat;
  audio.loop=repeat;
- document.getElementById("repeat").textContent=repeat?"On":"Off";
+ const txt=repeat?"On":"Off";
+ document.getElementById("repeat").textContent=txt;
+ document.getElementById("vRepeat").textContent=txt;
+ showOverlayAutoHide();
 }
+
+/* Toggle 1-Inch Compact vs Expanded Video */
+function toggleSize(){
+ const expanded=videoWrap.classList.toggle("expanded");
+ document.getElementById("sizeBtn").textContent=expanded?"⤡ 1-Inch":"⤢ Expand";
+ showOverlayAutoHide();
+}
+
+/* Show / Hide All Controls & Bottom Feature Bar */
+function toggleAllFeatures(){
+ featuresVisible=!featuresVisible;
+ document.getElementById("bottomFeatures").classList.toggle("panel-hidden",!featuresVisible);
+ document.getElementById("hideFeaturesBtn").textContent=featuresVisible?"👁 Hide UI":"👁 Show UI";
+ if(!featuresVisible){
+  vOverlay.classList.add("hidden");
+  overlayVisible=false;
+ }else{
+  showOverlayAutoHide();
+ }
+}
+
+function showOverlayAutoHide(){
+ overlayVisible=true;
+ vOverlay.classList.remove("hidden");
+ clearTimeout(hideTimer);
+ hideTimer=setTimeout(()=>{
+  if(!video.paused){
+   vOverlay.classList.add("hidden");
+   overlayVisible=false;
+  }
+ },3000);
+}
+
+function showOSD(text){
+ osd.textContent=text;
+ osd.classList.add("show");
+ clearTimeout(osdTimer);
+ osdTimer=setTimeout(()=>osd.classList.remove("show"),900);
+}
+
+/* Touch Gestures: Left Side = Brightness, Right Side = Volume, Tap = Show/Hide Controls */
+let startY=0;
+let startX=0;
+let isDragging=false;
+let startVal=0;
+let gestureSide="";
+
+videoWrap.addEventListener("touchstart",e=>{
+ if(e.touches.length!==1)return;
+ startY=e.touches[0].clientY;
+ startX=e.touches[0].clientX;
+ isDragging=false;
+
+ const rect=videoWrap.getBoundingClientRect();
+ gestureSide=(startX - rect.left) < rect.width/2 ? "brightness" : "volume";
+ startVal=gestureSide==="brightness" ? brightness : video.volume;
+},{passive:true});
+
+videoWrap.addEventListener("touchmove",e=>{
+ if(e.touches.length!==1)return;
+ const dy=startY - e.touches[0].clientY;
+ if(Math.abs(dy)>10){
+  isDragging=true;
+  const delta=dy / 120; // Sensitivity
+  if(gestureSide==="brightness"){
+   brightness=Math.min(1.5, Math.max(0.2, startVal + delta));
+   video.style.filter=`brightness(${brightness})`;
+   showOSD(`☀ Brightness ${Math.round((brightness/1.5)*100)}%`);
+  }else{
+   const newVol=Math.min(1, Math.max(0, startVal + delta));
+   video.volume=newVol;
+   audio.volume=newVol;
+   showOSD(`🔊 Volume ${Math.round(newVol*100)}%`);
+  }
+ }
+},{passive:true});
+
+videoWrap.addEventListener("touchend",e=>{
+ if(!isDragging && e.target.tagName!=="BUTTON"){
+  if(overlayVisible){
+   vOverlay.classList.add("hidden");
+   overlayVisible=false;
+  }else{
+   showOverlayAutoHide();
+  }
+ }
+});
+
+/* Desktop Mouse Click Fallback to Toggle Overlay */
+videoWrap.addEventListener("click",e=>{
+ if(e.target.tagName==="BUTTON")return;
+ if(overlayVisible){
+  vOverlay.classList.add("hidden");
+  overlayVisible=false;
+ }else{
+  showOverlayAutoHide();
+ }
+});
 
 [video,audio].forEach(p=>{
  p.addEventListener("timeupdate",()=>{
@@ -362,7 +601,11 @@ function toggleRepeat(){
   }
  });
  p.addEventListener("play",updateButton);
- p.addEventListener("pause",updateButton);
+ p.addEventListener("pause",()=>{
+  updateButton();
+  vOverlay.classList.remove("hidden");
+  overlayVisible=true;
+ });
 });
 
 document.getElementById("progress").addEventListener("input",e=>{
@@ -370,8 +613,6 @@ document.getElementById("progress").addEventListener("input",e=>{
  if(p&&p.duration)p.currentTime=e.target.value/100*p.duration;
 });
 
-// Android native bridge callback.
-// Kotlin can pass MediaStore results into this method.
 window.onMediaScanned=function(items){
  items.forEach(item=>{
   if(!library.some(x=>x.uri===item.uri)){
