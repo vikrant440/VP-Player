@@ -1,998 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VSPlay - All Format Video Player</title>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f3f4f6;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --green: #16a34a;
-      --green-light: #dcfce7;
-      --red: #ef4444;
-      --folder-gray: #d1d5db;
-    }
-
-    body.dark {
-      --bg: #111827;
-      --surface: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --border: #374151;
-      --green: #22c55e;
-      --green-light: #14532d;
-      --folder-gray: #4b5563;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: #e5e7eb;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 450px;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 25px rgba(0,0,0,0.12);
-      padding-bottom: 70px;
-    }
-
-    /* Top Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 16px 10px;
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 20;
-    }
-
-    .header h1 {
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      border-radius: 50%;
-    }
-
-    .icon-btn:active { background: var(--surface); }
-
-    /* Search Bar */
-    .search-bar {
-      display: none;
-      padding: 0 16px 10px;
-      background: var(--bg);
-    }
-
-    .search-bar.active { display: block; }
-
-    .search-bar input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-      font-size: 14px;
-    }
-
-    /* Quick Chips Carousel */
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 16px 14px;
-      scrollbar-width: none;
-    }
-    .chips-row::-webkit-scrollbar { display: none; }
-
-    .chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--surface);
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      border: none;
-      color: var(--text);
-      transition: transform 0.1s;
-    }
-
-    .chip:active { transform: scale(0.96); }
-    .chip.green-chip {
-      background: var(--green-light);
-      color: var(--green);
-      padding: 8px 10px;
-    }
-
-    /* Recent Videos Horizontal Carousel */
-    .recent-carousel {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 0 16px 16px;
-      scrollbar-width: none;
-    }
-    .recent-carousel::-webkit-scrollbar { display: none; }
-
-    .video-thumb-card {
-      min-width: 165px;
-      height: 98px;
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      background: #111;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .video-thumb-card img, .video-thumb-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .duration-badge {
-      position: absolute;
-      bottom: 8px;
-      right: 6px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .progress-track {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: rgba(255,255,255,0.3);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--green);
-    }
-
-    /* Section Header */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-
-    /* Folder / Item List */
-    .list-container {
-      padding: 4px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .folder-item {
-      display: flex;
-      align-items: center;
-      padding: 10px 4px;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .folder-item:active { background: var(--surface); }
-
-    .folder-icon {
-      width: 44px;
-      height: 36px;
-      margin-right: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .folder-info {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .folder-name {
-      font-size: 16px;
-      font-weight: 500;
-    }
-
-    .folder-count {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .folder-green-text {
-      font-size: 13px;
-      color: var(--green);
-      font-weight: 500;
-    }
-
-    .badge-new {
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* Video Row (when inside a folder or All Videos) */
-    .video-list-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 4px;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .video-list-item:active { background: var(--surface); }
-
-    .video-list-thumb {
-      width: 110px;
-      height: 64px;
-      border-radius: 6px;
-      background: #1f2937;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .video-list-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .video-list-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .video-list-title {
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
-    }
-
-    .video-list-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 450px;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 10px;
-      z-index: 20;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .nav-item.active { color: var(--green); }
-
-    /* Fullscreen Video Player Modal */
-    .player-modal {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      z-index: 100;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .player-modal.open { display: flex; }
-
-    .player-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 14px 16px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #fff;
-      z-index: 10;
-    }
-
-    .player-title {
-      flex: 1;
-      font-size: 15px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-video {
-      width: 100%;
-      max-height: 75vh;
-      background: #000;
-    }
-
-    .player-controls {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 16px;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .player-btn-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .p-btn {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Dialog / Popup Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 90;
-      padding: 20px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-box {
-      background: var(--bg);
-      color: var(--text);
-      width: 100%;
-      max-width: 360px;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-
-    .modal-box h3 { margin-bottom: 10px; font-size: 18px; }
-    .modal-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-
-    .modal-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      background: var(--green);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 85px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f2937;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 20px;
-      font-size: 13px;
-      z-index: 120;
-      display: none;
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 52px;
-      right: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-      display: none;
-      flex-direction: column;
-      min-width: 170px;
-      z-index: 50;
-      overflow: hidden;
-    }
-
-    .dropdown-menu.open { display: flex; }
-    .dropdown-menu button {
-      background: none;
-      border: none;
-      color: var(--text);
-      padding: 12px 16px;
-      text-align: left;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .dropdown-menu button:hover { background: var(--surface); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>NeonPlay — Media Player</title>
+<style>
+:root{--bg:#090914;--panel:#141426;--panel2:#1b1b32;--text:#f5f3ff;--muted:#aaa8c4;--pink:#ff3d9a;--violet:#8b5cf6;--cyan:#22d3ee;--lime:#a3e635}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#31205a 0,transparent 35%),radial-gradient(circle at 100% 20%,#142d55 0,transparent 30%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));-webkit-background-clip:text;color:transparent}
+.tag{color:var(--muted);font-size:12px;margin-top:2px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+button,.file-label,select{border:1px solid #ffffff20;background:#24213d;color:var(--text);padding:11px 15px;border-radius:13px;font-weight:700;cursor:pointer}
+button.primary,.file-label{background:linear-gradient(110deg,#ec4899,#7c3aed 60%,#0891b2);border:0;color:white}
+button:hover,.file-label:hover{filter:brightness(1.15)}button:focus-visible,.file-label:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:0 18px 35px}.hero{border:1px solid #ffffff18;border-radius:25px;padding:22px;background:linear-gradient(135deg,#251b45dd,#111b35dd);box-shadow:0 20px 70px #0006}
+.hero h1{margin:0 0 5px;font-size:clamp(23px,4vw,34px)}.hero p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:17px;margin-top:17px}
+.panel{background:#131326eF;border:1px solid #ffffff17;border-radius:22px;padding:17px;min-width:0}
+.screen{background:#05050b;border-radius:17px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+video,audio{width:100%;max-height:65vh;background:#05050b}.screen video{height:100%;object-fit:contain}
+.placeholder{text-align:center;padding:25px;color:var(--muted)}.placeholder .symbol{font-size:42px;margin-bottom:8px}
+.now{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0 10px}.now strong{overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls button{padding:9px 12px}.controls select{padding:9px}
+.audio-wrap{margin-top:12px}.audio-wrap audio{height:44px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 13px}.section-title h2{font-size:17px;margin:0}
+.search{width:100%;background:#090918;border:1px solid #ffffff20;border-radius:12px;padding:11px 13px;color:white;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:13px;background:#1b1b31;border:1px solid transparent}
+.item.active{border-color:var(--cyan);background:#1b2940}.item .fileicon{font-size:20px}.item .meta{min-width:0;flex:1}.item .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item small{color:var(--muted)}
+.item button{padding:7px 9px;background:#30213e}.empty{color:var(--muted);text-align:center;padding:22px 8px}
+.drop{border:1px dashed #8b5cf688;border-radius:15px;padding:15px;text-align:center;color:var(--muted);margin-top:12px}
+.drop.drag{background:#34205b80;border-color:var(--cyan)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+footer{text-align:center;color:#8886a5;font-size:12px;padding:20px}
+input[type=file]{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:18px}.panel{padding:13px}header{padding-top:16px}}
+</style>
 </head>
 <body>
-
-<div class="app">
-  <!-- Hidden File Input for Local Videos/Music -->
-  <input type="file" id="fileInput" multiple accept="video/*,audio/*" style="display:none" />
-
-  <!-- Top Bar -->
-  <header class="header">
-    <h1 id="pageTitle">Video</h1>
-    <div class="header-actions">
-      <button class="icon-btn" title="Cast to TV" onclick="showToast('Searching for Chromecast / Smart TV...')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
-      </button>
-      <button class="icon-btn" title="Search" onclick="toggleSearch()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="icon-btn" title="More Options" onclick="toggleMenu()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-      </button>
-    </div>
-
-    <!-- 3-Dots Dropdown Menu -->
-    <div class="dropdown-menu" id="moreMenu">
-      <button onclick="document.getElementById('fileInput').click(); toggleMenu()">+ Import Local Media</button>
-      <button onclick="openStreamModal(); toggleMenu()">Play Network URL</button>
-      <button onclick="toggleTheme(); toggleMenu()">Toggle Dark Mode</button>
-      <button onclick="showToast('Library refreshed!'); toggleMenu()">Refresh Library</button>
-    </div>
-  </header>
-
-  <!-- Search Box -->
-  <div class="search-bar" id="searchBar">
-    <input type="text" id="searchInput" placeholder="Search folders or videos..." oninput="renderMain()" />
-  </div>
-
-  <!-- Quick Action Chips -->
-  <div class="chips-row" id="chipsRow">
-    <button class="chip green-chip" title="History" onclick="openFolderView('History')">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    </button>
-    <button class="chip" onclick="openStreamModal()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Downloader
-    </button>
-    <button class="chip" onclick="openFolderView('All Videos')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-      All Videos
-    </button>
-    <button class="chip" onclick="document.getElementById('fileInput').click()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      Files app
-    </button>
-    <button class="chip" onclick="openFolderView('Trash')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-      Trash
-    </button>
-    <button class="chip" onclick="openPrivacyModal()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      Privacy
-    </button>
-    <button class="chip" onclick="showToast('Storage Cleaned! 12.8 GB Free Space Available')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 0l-4 14h8l-4-14z"/></svg>
-      12.8 GB
-    </button>
-    <button class="chip" onclick="openStreamModal()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      Network
-    </button>
-  </div>
-
-  <!-- Main Dynamic Content -->
-  <main id="mainContent"></main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="navVideo" onclick="switchTab('video')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm1 2v3h3l1-3H5zm5 0l-1 3h3l1-3h-3zm5 0l-1 3h3l1-3h-3z"/></svg>
-      <span>Video</span>
-    </button>
-    <button class="nav-item" id="navMusic" onclick="switchTab('music')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <span>Music</span>
-    </button>
-    <button class="nav-item" id="navPlaylist" onclick="switchTab('playlist')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="15" y2="18"/><polygon points="18 15 22 18 18 21 18 15"/></svg>
-      <span>Playlist</span>
-    </button>
-  </nav>
-</div>
-
-<!-- Fullscreen Video Player -->
-<div class="player-modal" id="playerModal">
-  <div class="player-top" id="playerTop">
-    <button class="icon-btn" style="color:#fff" onclick="closePlayer()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="player-title" id="playerTitle">Video Title</div>
-    <button class="p-btn" onclick="toggleLock()">🔒 Lock</button>
-  </div>
-
-  <video id="videoEl" class="player-video" controls playsinline></video>
-
-  <div class="player-controls" id="playerControls">
-    <div class="player-btn-row">
-      <button class="p-btn" onclick="changeSpeed()" id="speedBtn">1.0x Speed</button>
-      <button class="p-btn" onclick="togglePiP()">PiP Mode</button>
-      <button class="p-btn" onclick="toggleFullscreen()">Fullscreen</button>
-    </div>
-  </div>
-</div>
-
-<!-- Network / Downloader Stream Modal -->
-<div class="modal-overlay" id="streamModal">
-  <div class="modal-box">
-    <h3>Network Stream / Downloader</h3>
-    <p>Paste any direct MP4 / WebM video URL to play immediately in VSPlay.</p>
-    <input type="url" id="streamUrlInput" class="modal-input" placeholder="https://example.com/video.mp4" />
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('streamModal')">Cancel</button>
-      <button class="btn-primary" onclick="playStreamUrl()">Play Now</button>
-    </div>
-  </div>
-</div>
-
-<!-- Privacy PIN Modal -->
-<div class="modal-overlay" id="privacyModal">
-  <div class="modal-box">
-    <h3>Privacy Folder</h3>
-    <p>Enter 4-digit PIN to unlock private videos (Default PIN: <strong>1234</strong>).</p>
-    <input type="password" id="pinInput" maxlength="4" class="modal-input" placeholder="Enter PIN (1234)" />
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('privacyModal')">Cancel</button>
-      <button class="btn-primary" onclick="verifyPin()">Unlock</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<header>
+ <div><div class="brand">✦ <span>NEONPLAY</span></div><div class="tag">Your colourful media space</div></div>
+ <div class="top-actions">
+  <label class="file-label" for="files">＋ Add media</label>
+  <input id="files" type="file" accept="video/*,audio/*,.mp4,.mkv,.webm,.mov,.avi,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple>
+  <button id="clearHistory">Clear history</button>
+ </div>
+</header>
+<main>
+ <section class="hero"><h1>Play your media. Your way.</h1><p>Dark neon design · Video & audio library · Playlist · Watch history</p></section>
+ <div class="layout">
+  <section class="panel">
+   <div class="screen" id="screen">
+    <div class="placeholder" id="placeholder"><div class="symbol">▶</div><b>Your next favourite is one tap away</b><div class="muted">Add a video or audio file to begin</div></div>
+    <video id="video" controls playsinline hidden></video>
+   </div>
+   <div class="audio-wrap" id="audioWrap" hidden><audio id="audio" controls></audio></div>
+   <div class="now"><div><div class="muted">NOW PLAYING</div><strong id="currentName">Nothing selected</strong></div><span class="muted" id="kind">—</span></div>
+   <div class="controls">
+    <button id="prev">⏮ Previous</button><button id="playPause" class="primary">▶ Play</button><button id="next">Next ⏭</button>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1× speed</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button id="fullscreen">⛶ Fullscreen</button>
+   </div>
+   <div class="drop" id="drop">Drop audio or video files here, or tap “Add media”.</div>
+   <p class="note">Format support depends on your browser and device codecs. Common formats such as MP4 (H.264/AAC), WebM, MP3, WAV and OGG are widely supported. Some MKV, AVI, FLAC and other files may not play in a browser; use a native Android player for broader codec support.</p>
+  </section>
+  <aside class="panel">
+   <div class="section-title"><h2>▣ Your library</h2><span class="muted" id="count">0 files</span></div>
+   <input class="search" id="search" placeholder="Search your media…" aria-label="Search media">
+   <div class="list" id="library"><div class="empty">Your library is empty.<br>Add some media to get started.</div></div>
+   <div class="section-title" style="margin-top:22px"><h2>◷ Recently played</h2><button id="clearHistory2">Clear</button></div>
+   <div class="list" id="history"><div class="empty">No playback history yet.</div></div>
+  </aside>
+ </div>
+</main>
+<footer>NEONPLAY · Files stay on your device in this browser session. History is stored locally and can be cleared anytime.</footer>
 <script>
-  // Sample Media Library (Preloaded + Supports Local File Imports)
-  const sampleVideoUrl = "https://www.w3schools.com/html/mov_bbb.mp4";
-
-  let videos = [
-    { id: 1, title: "Big Buck Bunny - Full HD", folder: "Camera", duration: "01:32:52", progress: 65, isNew: true, url: sampleVideoUrl, thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80", type: "video", trash: false },
-    { id: 2, title: "Street Vlog Documentary", folder: "Download", duration: "02:27:30", progress: 40, isNew: false, url: sampleVideoUrl, thumb: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80", type: "video", trash: false },
-    { id: 3, title: "Instagram Reel Edit 2026", folder: "Instagram", duration: "00:01:15", progress: 90, isNew: false, url: sampleVideoUrl, thumb: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80", type: "video", trash: false },
-    { id: 4, title: "Quick Share Travel Clip", folder: "Quick Share", duration: "00:14:20", progress: 15, isNew: false, url: sampleVideoUrl, thumb: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=400&q=80", type: "video", trash: false },
-    { id: 5, title: "VSPlay Demo Clip", folder: "X Video Player", duration: "00:05:10", progress: 0, isNew: false, url: sampleVideoUrl, thumb: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=400&q=80", type: "video", trash: false },
-    { id: 6, title: "Lo-Fi Chill Beats.mp3", folder: "Music", duration: "03:45", progress: 0, isNew: false, url: sampleVideoUrl, thumb: "", type: "audio", trash: false }
-  ];
-
-  let folders = [
-    { name: "Camera", count: 2, isNew: true },
-    { name: "Download", count: 4, isNew: false },
-    { name: "Instagram", count: 30, isNew: false },
-    { name: "Quick Share", count: 1, isNew: false },
-    { name: "X Video Player", count: 1, isNew: false, isDownloadIcon: true }
-  ];
-
-  let currentTab = "video";
-  let activeFolder = null;
-  let sortAsc = true;
-  let isLocked = false;
-  const speeds = [0.5, 1.0, 1.25, 1.5, 2.0];
-  let speedIdx = 1;
-
-  // Handle Local File Upload
-  document.getElementById("fileInput").addEventListener("change", (e) => {
-    const files = Array.from(e.target.files);
-    if (!files.length) return;
-    files.forEach((file) => {
-      const url = URL.createObjectURL(file);
-      const isAudio = file.type.startsWith("audio/");
-      videos.unshift({
-        id: Date.now() + Math.random(),
-        title: file.name,
-        folder: isAudio ? "Music" : "Download",
-        duration: "Local",
-        progress: 0,
-        isNew: true,
-        url: url,
-        thumb: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80",
-        type: isAudio ? "audio" : "video",
-        trash: false
-      });
-    });
-    showToast(`${files.length} file(s) added to VSPlay!`);
-    renderMain();
+(()=>{
+ const $=id=>document.getElementById(id);
+ const filesInput=$('files'),video=$('video'),audio=$('audio');
+ let library=[],current=-1,history=[];
+ const isAudio=f=>f.type.startsWith('audio/')||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name);
+ const fmt=n=>n<1024?'':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+ function addFiles(list){[...list].forEach(file=>{if(!library.some(x=>x.file===file))library.push({file,url:URL.createObjectURL(file),audio:isAudio(file)});});render();if(current<0&&library.length)play(0);}
+ function render(){
+  const q=$('search').value.toLowerCase();
+  $('count').textContent=library.length+' files';
+  $('library').innerHTML='';
+  const matches=library.map((x,i)=>({...x,i})).filter(x=>x.file.name.toLowerCase().includes(q));
+  if(!matches.length)$('library').innerHTML='<div class="empty">No matching media found.</div>';
+  matches.forEach(x=>{const el=document.createElement('div');el.className='item'+(x.i===current?' active':'');
+   el.innerHTML=`<span class="fileicon">${x.audio?'♫':'▸'}</span><div class="meta"><div class="name"></div><small>${x.audio?'Audio':'Video'} · ${fmt(x.file.size)}</small></div><button title="Play">Play</button>`;
+   el.querySelector('.name').textContent=x.file.name;el.querySelector('button').onclick=()=>play(x.i);el.onclick=e=>{if(e.target.tagName!=='BUTTON')play(x.i)};$('library').append(el);
   });
-
-  function switchTab(tab) {
-    currentTab = tab;
-    activeFolder = null;
-    document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-    document.getElementById("nav" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
-    document.getElementById("pageTitle").textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
-    document.getElementById("chipsRow").style.display = tab === "video" ? "flex" : "none";
-    renderMain();
-  }
-
-  function openFolderView(folderName) {
-    activeFolder = folderName;
-    document.getElementById("pageTitle").textContent = folderName;
-    renderMain();
-  }
-
-  function toggleSort() {
-    sortAsc = !sortAsc;
-    folders.sort((a, b) => sortAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
-    showToast(sortAsc ? "Sorted A → Z" : "Sorted Z → A");
-    renderMain();
-  }
-
-  function renderMain() {
-    const container = document.getElementById("mainContent");
-    const query = document.getElementById("searchInput").value.toLowerCase();
-
-    // 1. Inside a specific folder / All Videos / Trash / History
-    if (activeFolder) {
-      let filtered = videos.filter(v => {
-        if (activeFolder === "Trash") return v.trash;
-        if (activeFolder === "All Videos" || activeFolder === "History" || activeFolder === "Recent Added") return !v.trash && v.type === "video";
-        return !v.trash && v.folder === activeFolder;
-      }).filter(v => v.title.toLowerCase().includes(query));
-
-      let html = `
-        <div class="section-header">
-          <span style="cursor:pointer;color:var(--green)" onclick="activeFolder=null; document.getElementById('pageTitle').textContent='Video'; renderMain();">← Back to Folders</span>
-          <span>${filtered.length} ITEMS</span>
-        </div>
-        <div class="list-container">
-      `;
-
-      if (!filtered.length) {
-        html += `<p style="text-align:center;padding:40px;color:var(--muted)">No videos found here. Tap "Files app" to import local videos.</p>`;
-      } else {
-        filtered.forEach(v => {
-          html += `
-            <div class="video-list-item" onclick="openPlayer(${v.id})">
-              <div class="video-list-thumb">
-                <img src="${v.thumb}" alt="" />
-                <div class="duration-badge">▶ ${v.duration}</div>
-              </div>
-              <div class="video-list-meta">
-                <div class="video-list-title">${v.title}</div>
-                <div class="video-list-sub">${v.folder} • HD</div>
-              </div>
-              <button class="icon-btn" onclick="event.stopPropagation(); moveToTrash(${v.id})" title="Delete">🗑️</button>
-            </div>
-          `;
-        });
-      }
-      html += `</div>`;
-      container.innerHTML = html;
-      return;
-    }
-
-    // 2. Music Tab
-    if (currentTab === "music") {
-      const songs = videos.filter(v => v.type === "audio" && !v.trash && v.title.toLowerCase().includes(query));
-      container.innerHTML = `
-        <div class="section-header"><span>ALL AUDIO (${songs.length})</span><span style="color:var(--green);cursor:pointer" onclick="document.getElementById('fileInput').click()">+ Add Audio</span></div>
-        <div class="list-container">
-          ${songs.map(s => `
-            <div class="folder-item" onclick="openPlayer(${s.id})">
-              <div class="folder-icon" style="background:var(--green-light);color:var(--green);border-radius:10px;">🎵</div>
-              <div class="folder-info"><span class="folder-name">${s.title}</span><span class="folder-count">${s.duration}</span></div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-      return;
-    }
-
-    // 3. Playlist Tab
-    if (currentTab === "playlist") {
-      container.innerHTML = `
-        <div class="section-header"><span>PLAYLISTS</span></div>
-        <div class="list-container">
-          <div class="folder-item" onclick="openFolderView('History')">
-            <div class="folder-icon" style="background:var(--green-light);color:var(--green);border-radius:10px;">⏱️</div>
-            <div class="folder-info"><span class="folder-name">Watch History</span><span class="folder-count">${videos.filter(v=>v.type==='video').length} videos</span></div>
-          </div>
-          <div class="folder-item" onclick="openFolderView('All Videos')">
-            <div class="folder-icon" style="background:var(--surface);border-radius:10px;">❤️</div>
-            <div class="folder-info"><span class="folder-name">Favorites</span><span class="folder-count">2 videos</span></div>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // 4. Default Video Home View (Matches Screenshots)
-    const recentVideos = videos.filter(v => v.type === "video" && !v.trash);
-    const filteredFolders = folders.filter(f => f.name.toLowerCase().includes(query));
-
-    let html = `
-      <div class="recent-carousel">
-        ${recentVideos.slice(0, 4).map(v => `
-          <div class="video-thumb-card" onclick="openPlayer(${v.id})">
-            <img src="${v.thumb}" alt="${v.title}" />
-            <div class="duration-badge">▶ ${v.duration}</div>
-            <div class="progress-track"><div class="progress-fill" style="width:${v.progress}%"></div></div>
-          </div>
-        `).join("")}
-      </div>
-
-      <div class="section-header">
-        <span>${filteredFolders.length + 1} FOLDERS</span>
-        <button class="icon-btn" onclick="toggleSort()" title="Sort Folders">⇅</button>
-      </div>
-
-      <div class="list-container">
-        <div class="folder-item" onclick="openFolderView('Recent Added')">
-          <div class="folder-icon">
-            <svg width="38" height="32" viewBox="0 0 24 24" fill="var(--folder-gray)"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-          </div>
-          <div class="folder-info">
-            <span class="folder-name">Recent Added</span>
-            <span class="folder-green-text">36 videos added</span>
-          </div>
-        </div>
-
-        ${filteredFolders.map(f => `
-          <div class="folder-item" onclick="openFolderView('${f.name}')">
-            <div class="folder-icon">
-              <svg width="38" height="32" viewBox="0 0 24 24" fill="var(--folder-gray)"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-            </div>
-            <div class="folder-info">
-              <span class="folder-name">${f.name}</span>
-              <span class="folder-count">${f.count}</span>
-              ${f.isNew ? '<span class="badge-new">NEW</span>' : ''}
-            </div>
-            <span style="color:var(--muted);padding:0 6px;">⋮</span>
-          </div>
-        `).join("")}
-
-        <div class="folder-item" onclick="document.getElementById('fileInput').click()">
-          <div class="folder-icon">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="var(--folder-gray)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
-          </div>
-          <div class="folder-info">
-            <span class="folder-name">Directories</span>
-          </div>
-        </div>
-      </div>
-    `;
-    container.innerHTML = html;
-  }
-
-  // Video Player Functions
-  const videoEl = document.getElementById("videoEl");
-
-  function openPlayer(id) {
-    const v = videos.find(x => x.id === id);
-    if (!v) return;
-    document.getElementById("playerTitle").textContent = v.title;
-    videoEl.src = v.url;
-    videoEl.playbackRate = speeds[speedIdx];
-    document.getElementById("playerModal").classList.add("open");
-    videoEl.play().catch(() => {});
-  }
-
-  function closePlayer() {
-    videoEl.pause();
-    videoEl.src = "";
-    document.getElementById("playerModal").classList.remove("open");
-  }
-
-  function changeSpeed() {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    videoEl.playbackRate = speeds[speedIdx];
-    document.getElementById("speedBtn").textContent = speeds[speedIdx].toFixed(1) + "x Speed";
-  }
-
-  function togglePiP() {
-    if (document.pictureInPictureElement) {
-      document.exitPictureInPicture();
-    } else if (videoEl.requestPictureInPicture) {
-      videoEl.requestPictureInPicture().catch(() => showToast("PiP not supported"));
-    }
-  }
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.getElementById("playerModal").requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen();
-    }
-  }
-
-  function toggleLock() {
-    isLocked = !isLocked;
-    videoEl.controls = !isLocked;
-    document.getElementById("playerControls").style.display = isLocked ? "none" : "flex";
-    showToast(isLocked ? "Screen Locked" : "Screen Unlocked");
-  }
-
-  function moveToTrash(id) {
-    const v = videos.find(x => x.id === id);
-    if (v) {
-      v.trash = !v.trash;
-      showToast(v.trash ? "Moved to Trash" : "Restored from Trash");
-      renderMain();
-    }
-  }
-
-  // Modals & UI Helpers
-  function toggleSearch() {
-    const bar = document.getElementById("searchBar");
-    bar.classList.toggle("active");
-    if (bar.classList.contains("active")) document.getElementById("searchInput").focus();
-  }
-
-  function toggleMenu() {
-    document.getElementById("moreMenu").classList.toggle("open");
-  }
-
-  function toggleTheme() {
-    document.body.classList.toggle("dark");
-  }
-
-  function openStreamModal() {
-    document.getElementById("streamModal").classList.add("open");
-  }
-
-  function playStreamUrl() {
-    const url = document.getElementById("streamUrlInput").value.trim();
-    if (!url) return showToast("Please enter a valid video URL");
-    closeModal("streamModal");
-    document.getElementById("playerTitle").textContent = "Network Stream";
-    videoEl.src = url;
-    document.getElementById("playerModal").classList.add("open");
-    videoEl.play().catch(() => {});
-  }
-
-  function openPrivacyModal() {
-    document.getElementById("pinInput").value = "";
-    document.getElementById("privacyModal").classList.add("open");
-  }
-
-  function verifyPin() {
-    const pin = document.getElementById("pinInput").value;
-    if (pin === "1234") {
-      closeModal("privacyModal");
-      openFolderView("Privacy");
-      showToast("Privacy Folder Unlocked");
-    } else {
-      showToast("Wrong PIN! Try 1234");
-    }
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.style.display = "block";
-    clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => { t.style.display = "none"; }, 2400);
-  }
-
-  // Initial Render
-  renderMain();
+  renderHistory();
+ }
+ function renderHistory(){
+  $('history').innerHTML='';
+  if(!history.length){$('history').innerHTML='<div class="empty">No playback history yet.</div>';return;}
+  history.slice(0,8).forEach(h=>{const el=document.createElement('div');el.className='item';el.innerHTML=`<span class="fileicon">◷</span><div class="meta"><div class="name"></div><small>Recently played</small></div>`;
+   el.querySelector('.name').textContent=h; $('history').append(el);});
+ }
+ function play(i){
+  if(i<0||i>=library.length)return;current=i;const x=library[i];
+  video.pause();audio.pause();video.hidden=x.audio;$('audioWrap').hidden=!x.audio;$('placeholder').hidden=true;
+  const player=x.audio?audio:video;player.src=x.url;player.load();player.play().catch(()=>{});
+  $('currentName').textContent=x.file.name;$('kind').textContent=x.audio?'AUDIO':'VIDEO';
+  history=[x.file.name,...history.filter(n=>n!==x.file.name)].slice(0,8);
+  $('playPause').textContent='Ⅱ Pause';render();
+ }
+ function activePlayer(){return current>=0&&library[current].audio?audio:video}
+ $('playPause').onclick=()=>{if(current<0){if(library.length)play(0);return}const p=activePlayer();if(p.paused){p.play();$('playPause').textContent='Ⅱ Pause'}else{p.pause();$('playPause').textContent='▶ Play'}};
+ $('prev').onclick=()=>play((current-1+library.length)%library.length);
+ $('next').onclick=()=>play((current+1)%library.length);
+ $('speed').onchange=()=>{video.playbackRate=audio.playbackRate=Number($('speed').value)};
+ $('fullscreen').onclick=()=>{const target=current>=0&&library[current].audio?$('audioWrap'):$('screen');if(target.requestFullscreen)target.requestFullscreen()};
+ $('search').oninput=render;
+ filesInput.onchange=e=>{addFiles(e.target.files);filesInput.value=''};
+ function clearHistory(){history=[];renderHistory()}
+ $('clearHistory').onclick=clearHistory;$('clearHistory2').onclick=clearHistory;
+ [video,audio].forEach(p=>p.addEventListener('ended',()=>{if(current<library.length-1)play(current+1);else $('playPause').textContent='▶ Play'}));
+ const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+ drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+})();
 </script>
 </body>
-       </html>
-                                                                                                          
+</html>
