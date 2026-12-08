@@ -4,320 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VS Player</title>
+<title>VS Player Downloader</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:white;
-  background:linear-gradient(135deg,#11152e,#30205b,#111827);
+* {
+  box-sizing: border-box;
 }
-header{
-  padding:20px;
-  text-align:center;
-  font-size:28px;
-  font-weight:bold;
-  background:#ffffff12;
-  backdrop-filter:blur(12px);
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090b16;
+  color: white;
 }
-nav{
-  display:flex;
-  overflow-x:auto;
-  gap:8px;
-  padding:12px;
-  background:#ffffff10;
+header {
+  padding: 20px;
+  background: linear-gradient(120deg,#17152e,#28205a);
+  text-align: center;
+  border-bottom: 1px solid #ffffff20;
 }
-nav button,.btn{
-  border:0;
-  padding:12px 16px;
-  border-radius:12px;
-  background:#8755ff;
-  color:white;
-  cursor:pointer;
-  white-space:nowrap;
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#00e5ff,#b45cff,#ff4da6);
+  background-clip: text;
+  color: transparent;
 }
-.page{display:none;padding:15px}
-.page.active{display:block}
-.card{
-  background:#ffffff13;
-  border:1px solid #ffffff20;
-  border-radius:18px;
-  padding:15px;
-  margin-bottom:18px;
+header p {
+  color: #aaa;
+  margin-bottom: 0;
 }
-h2{color:#c7b6ff}
-input[type=file]{width:100%;margin:12px 0}
-video,audio{width:100%;margin-top:10px}
-video{
-  max-height:65vh;
-  background:black;
-  border-radius:15px;
+.container {
+  padding: 16px;
+  max-width: 650px;
+  margin: auto;
 }
-.video-item{
-  background:#ffffff12;
-  padding:12px;
-  border-radius:15px;
-  margin:15px 0;
+.card {
+  background: #15182a;
+  border: 1px solid #292d48;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 18px;
 }
-.short-video{
-  width:100%;
-  max-width:330px;
-  aspect-ratio:9/16;
-  object-fit:contain;
-  display:block;
-  margin:auto;
+h2 {
+  font-size: 19px;
+  color: #c7a5ff;
 }
-.long-video{
-  aspect-ratio:16/9;
-  object-fit:contain;
+input {
+  width: 100%;
+  padding: 14px;
+  background: #090d1c;
+  color: white;
+  border: 1px solid #45416b;
+  border-radius: 12px;
+  margin: 8px 0;
+  outline: none;
 }
-label{display:block;margin-top:12px}
-input[type=range]{width:100%}
-.controls{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:12px;
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#704cff,#c13cff);
+  margin-top: 10px;
+  cursor: pointer;
 }
-.controls button{
-  padding:12px;
-  background:#704cff;
-  color:white;
-  border:0;
-  border-radius:10px;
+button:active {
+  transform: scale(.98);
 }
-.music-item{
-  padding:12px;
-  background:#ffffff12;
-  border-radius:12px;
-  margin:10px 0;
+.secondary {
+  background: #252b43;
 }
-footer{text-align:center;padding:20px;color:#aaa}
+.progress {
+  height: 9px;
+  background: #30334a;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#00d9ff,#b14dff);
+}
+#status {
+  color: #b6a9ff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+video {
+  width: 100%;
+  background: black;
+  border-radius: 13px;
+  margin-top: 10px;
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.menu div {
+  background: #20233a;
+  padding: 16px;
+  text-align: center;
+  border-radius: 13px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
 </style>
 </head>
 
 <body>
 
-<header>🎬 VS Player</header>
+<header>
+  <div class="logo">⚡ VS PLAYER</div>
+  <p>Video Downloader & Player</p>
+</header>
 
-<nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('shorts')">Short Videos</button>
-  <button onclick="showPage('longs')">Long Videos</button>
-  <button onclick="showPage('music')">Music</button>
-  <button onclick="showPage('converter')">MP3 Converter</button>
-</nav>
+<div class="container">
 
-<!-- HOME -->
-<section id="home" class="page active">
-  <div class="card">
-    <h2>Welcome to VS Player</h2>
-    <p>Video aur music ka colourful player.</p>
-    <p>Short videos, long videos aur music ek hi jagah play karein.</p>
+  <div class="menu">
+    <div>⬇️<br>Video Downloader</div>
+    <div>🎬<br>Video Player</div>
+    <div>🌈<br>Dark Theme</div>
+    <div>📱<br>Mobile Friendly</div>
   </div>
 
   <div class="card">
-    <h2>📂 Select Any Video</h2>
-    <input type="file" accept="video/*" onchange="playSelected(this)">
-    <video id="mainVideo" controls playsinline></video>
-    <div class="controls">
-      <button onclick="togglePlay('mainVideo')">▶ / ⏸ Play-Pause</button>
-      <button onclick="fullScreen('mainVideo')">⛶ Full Screen</button>
+    <h2>🔗 Download Video by Link</h2>
+
+    <input
+      type="url"
+      id="videoURL"
+      placeholder="Paste direct video URL here"
+    >
+
+    <input
+      type="text"
+      id="fileName"
+      placeholder="File name (example: myvideo.mp4)"
+    >
+
+    <button onclick="downloadVideo()">
+      ⬇️ Download Video
+    </button>
+
+    <div class="progress">
+      <div class="bar" id="progressBar"></div>
     </div>
-    <label>🔆 Brightness: <span id="brightValue">100%</span></label>
-    <input type="range" min="30" max="150" value="100"
-      oninput="setBrightness(this.value,'mainVideo')">
-    <label>🔊 Volume: <span id="volumeValue">100%</span></label>
-    <input type="range" min="0" max="100" value="100"
-      oninput="setVolume(this.value,'mainVideo')">
-  </div>
-</section>
 
-<!-- SHORT VIDEOS -->
-<section id="shorts" class="page">
+    <p id="status">Paste a direct video download link.</p>
+  </div>
+
   <div class="card">
-    <h2>🔥 Short Videos</h2>
-    <input type="file" accept="video/*" multiple
-      onchange="addVideos(this,'shortList','short-video')">
-    <div id="shortList"></div>
-  </div>
-</section>
+    <h2>🎬 Play Video</h2>
 
-<!-- LONG VIDEOS -->
-<section id="longs" class="page">
+    <input
+      type="file"
+      id="localVideo"
+      accept="video/*"
+    >
+
+    <video id="player" controls playsinline></video>
+  </div>
+
   <div class="card">
-    <h2>🎥 Long Videos</h2>
-    <input type="file" accept="video/*" multiple
-      onchange="addVideos(this,'longList','long-video')">
-    <div id="longList"></div>
+    <h2>✨ About VS Player</h2>
+    <p>
+      Simple video downloader and player with a colourful
+      dark interface.
+    </p>
+    <p>Version 1.0</p>
   </div>
-</section>
 
-<!-- MUSIC -->
-<section id="music" class="page">
-  <div class="card">
-    <h2>🎵 Music Player</h2>
-    <input type="file" accept="audio/*" multiple
-      onchange="addMusic(this)">
-    <div id="musicList"></div>
-  </div>
-</section>
+</div>
 
-<!-- CONVERTER -->
-<section id="converter" class="page">
-  <div class="card">
-    <h2>🎧 Video to MP3</h2>
-    <p>Video select karke MP3 audio banayein.</p>
-    <input type="file" id="convertFile" accept="video/*">
-    <button class="btn" onclick="convertToMP3()">Convert to MP3</button>
-    <p id="convertStatus"></p>
-    <a id="downloadLink" style="color:#c7b6ff"></a>
-  </div>
-</section>
-
-<footer>VS Player • Your Video & Music Player</footer>
+<footer>
+  Made with ❤️ | VS Player
+</footer>
 
 <script>
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
+async function downloadVideo() {
 
-function playSelected(input){
-  const file=input.files[0];
-  if(!file)return;
-  const video=document.getElementById('mainVideo');
-  video.src=URL.createObjectURL(file);
-  video.play();
-}
+  const url = document.getElementById("videoURL").value.trim();
+  const name = document.getElementById("fileName").value.trim();
+  const status = document.getElementById("status");
+  const bar = document.getElementById("progressBar");
 
-function togglePlay(id){
-  const v=document.getElementById(id);
-  if(!v)return;
-  if(v.paused)v.play();
-  else v.pause();
-}
-
-function fullScreen(id){
-  const v=document.getElementById(id);
-  if(v.requestFullscreen)v.requestFullscreen();
-  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
-}
-
-function setBrightness(value,id){
-  const v=document.getElementById(id);
-  if(v)v.style.filter=`brightness(${value}%)`;
-  const out=document.getElementById('brightValue');
-  if(out)out.textContent=value+'%';
-}
-
-function setVolume(value,id){
-  const v=document.getElementById(id);
-  if(v)v.volume=value/100;
-  const out=document.getElementById('volumeValue');
-  if(out)out.textContent=value+'%';
-}
-
-function addVideos(input,listId,className){
-  const list=document.getElementById(listId);
-  [...input.files].forEach(file=>{
-    const url=URL.createObjectURL(file);
-    const item=document.createElement('div');
-    item.className='video-item';
-
-    const title=document.createElement('p');
-    title.textContent=file.name;
-
-    const v=document.createElement('video');
-    v.src=url;
-    v.controls=true;
-    v.playsInline=true;
-    v.preload='metadata';
-    v.className=className;
-
-    const fs=document.createElement('button');
-    fs.className='btn';
-    fs.textContent='⛶ Full Screen';
-    fs.onclick=()=>fullScreen(v.id);
-
-    v.id='video_'+Math.random().toString(36).slice(2);
-    item.append(title,v,fs);
-    list.appendChild(item);
-  });
-}
-
-function addMusic(input){
-  const list=document.getElementById('musicList');
-  [...input.files].forEach(file=>{
-    const item=document.createElement('div');
-    item.className='music-item';
-
-    const title=document.createElement('p');
-    title.textContent=file.name;
-
-    const audio=document.createElement('audio');
-    audio.src=URL.createObjectURL(file);
-    audio.controls=true;
-
-    item.append(title,audio);
-    list.appendChild(item);
-  });
-}
-
-// MP3 converter using FFmpeg WebAssembly
-let ffmpegInstance;
-
-async function convertToMP3(){
-  const file=document.getElementById('convertFile').files[0];
-  const status=document.getElementById('convertStatus');
-  const link=document.getElementById('downloadLink');
-
-  if(!file){
-    status.textContent='Please select a video first.';
+  if (!url) {
+    status.textContent = "Please paste a video URL.";
     return;
   }
 
-  status.textContent='Loading converter...';
-  link.textContent='';
+  try {
+    const parsed = new URL(url);
 
-  try{
-    const {FFmpeg}=await import(
-      'https://esm.sh/@ffmpeg/ffmpeg@0.12.10'
-    );
-    const {toBlobURL}=await import(
-      'https://esm.sh/@ffmpeg/util@0.12.1'
-    );
-
-    if(!ffmpegInstance){
-      ffmpegInstance=new FFmpeg();
-      const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
-      await ffmpegInstance.load({
-        coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
-        wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
-      });
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Invalid URL");
     }
 
-    status.textContent='Converting... Please wait.';
-    await ffmpegInstance.writeFile('input.mp4',new Uint8Array(await file.arrayBuffer()));
-    await ffmpegInstance.exec([
-      '-i','input.mp4','-vn','-codec:a','libmp3lame','-q:a','2','output.mp3'
-    ]);
+    status.textContent = "Connecting to video link...";
+    bar.style.width = "5%";
 
-    const data=await ffmpegInstance.readFile('output.mp3');
-    const blob=new Blob([data.buffer],{type:'audio/mpeg'});
-    const url=URL.createObjectURL(blob);
+    const response = await fetch(url);
 
-    link.href=url;
-    link.download=file.name.replace(/\.[^/.]+$/,'')+'.mp3';
-    link.textContent='⬇ Download MP3';
-    status.textContent='Conversion complete!';
-  }catch(error){
+    if (!response.ok) {
+      throw new Error("Download link unavailable");
+    }
+
+    if (!response.body) {
+      throw new Error("Browser cannot read this download");
+    }
+
+    const total = Number(response.headers.get("content-length"));
+    const reader = response.body.getReader();
+    const chunks = [];
+    let received = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      chunks.push(value);
+      received += value.length;
+
+      if (total > 0) {
+        const percent = Math.round(received / total * 100);
+        bar.style.width = percent + "%";
+        status.textContent = "Downloading: " + percent + "%";
+      } else {
+        status.textContent =
+          "Downloading: " + (received / 1024 / 1024).toFixed(1) + " MB";
+      }
+    }
+
+    const blob = new Blob(chunks, {
+      type: response.headers.get("content-type") || "video/mp4"
+    });
+
+    const blobURL = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    let filename = name || "VS-Player-Video.mp4";
+
+    link.href = blobURL;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    status.textContent = "Download ready!";
+    bar.style.width = "100%";
+
+    setTimeout(() => URL.revokeObjectURL(blobURL), 60000);
+
+  } catch (error) {
+    status.textContent =
+      "Direct download failed. Link may block browser access (CORS) or may not be a direct video file.";
+    bar.style.width = "0%";
+
     console.error(error);
-    status.textContent='Conversion failed. Try a supported browser or smaller video.';
   }
 }
+
+document.getElementById("localVideo").addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    const player = document.getElementById("player");
+    player.src = URL.createObjectURL(file);
+    player.play();
+  }
+});
 </script>
 
 </body>
