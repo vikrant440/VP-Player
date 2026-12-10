@@ -1,74 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KGS Learning Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIKRANT STUDY ADMIN</title>
 <style>
-:root{--bg:#0b1020;--panel:#141c32;--panel2:#1c2945;--text:#edf2ff;--muted:#9aa8c7;--accent:#7c5cff;--cyan:#28c7d9;--line:#2a3858}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#20224b 0,#0b1020 45%);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:5}
-h1,h2,h3,p{margin-top:0}h1{font-size:22px;margin:0}.muted{color:var(--muted)}button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:white;cursor:pointer;font-weight:650}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#a83b59}
-main{max-width:1150px;margin:26px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab.active{background:var(--cyan);color:#06121c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#11182b);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 32px #0003}
-label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0d1528;color:var(--text)}textarea{min-height:100px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item a{color:#6ce4ee;overflow-wrap:anywhere}
-.hidden{display:none}.pill{font-size:12px;color:#b8adff;background:#30275b;padding:4px 8px;border-radius:30px}.hero{padding:26px;border-radius:18px;background:linear-gradient(110deg,#392d79,#164c68);margin-bottom:20px}
-footer{text-align:center;color:var(--muted);padding:35px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+  padding:20px;
+}
+.container{
+  max-width:650px;
+  margin:30px auto;
+  background:#1e293b;
+  padding:22px;
+  border-radius:15px;
+}
+h2{text-align:center;color:#38bdf8}
+input,button{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:0;
+  border-radius:8px;
+  font-size:15px;
+}
+input{background:#334155;color:white}
+button{
+  background:#0284c7;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.delete{background:#dc2626}
+.video{
+  background:#334155;
+  padding:13px;
+  margin-top:12px;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+a{color:#38bdf8}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header><h1>✦ KGS Learning Hub</h1><div class="actions"><button class="secondary" onclick="showView('student')">View Website</button><button onclick="showView('admin')">Admin Panel</button></div></header>
-<main>
-<section id="student">
- <div class="hero"><span class="pill">LEARN • GROW • SUCCEED</span><h2 style="margin:12px 0 5px">Welcome to KGS Learning Hub</h2><p>Explore free and paid batches, study folders and video lessons.</p></div>
- <div id="studentBatches" class="grid"></div>
-</section>
-<section id="admin" class="hidden">
- <h2>Admin Dashboard</h2><p class="muted">Manage batches, folders and lesson links. Changes save in this browser.</p>
- <div class="tabs"><button class="tab active" onclick="adminTab('batches',this)">Batches</button><button class="tab secondary" onclick="adminTab('folders',this)">Folders</button><button class="tab secondary" onclick="adminTab('videos',this)">Video URLs</button></div>
- <div id="batchesPanel" class="grid">
-  <div class="card"><h3>Add a batch</h3><label>Batch name</label><input id="batchName" placeholder="e.g. Class 10 Maths"><label>Type</label><select id="batchType"><option>Free</option><option>Paid</option></select><div class="actions"><button onclick="addBatch()">Add Batch</button></div></div>
-  <div class="card"><h3>Your batches</h3><div id="batchList"></div></div>
- </div>
- <div id="foldersPanel" class="grid hidden">
-  <div class="card"><h3>Create multiple folders</h3><label>Choose batch</label><select id="folderBatch"></select><label>Folder names (one per line)</label><textarea id="folderNames" placeholder="Chapter 1&#10;Chapter 2&#10;Revision Notes"></textarea><div class="actions"><button onclick="addMultipleFolders()">Create All Folders</button></div><p class="muted">You can create several folders in one go.</p></div>
-  <div class="card"><h3>Manage folders</h3><div id="folderList"></div></div>
- </div>
- <div id="videosPanel" class="grid hidden">
-  <div class="card"><h3>Add video URL</h3><label>Choose batch</label><select id="videoBatch"></select><label>Choose folder</label><select id="videoFolder"></select><label>Video title</label><input id="videoTitle" placeholder="Lesson 1"><label>Video URL</label><input id="videoUrl" type="url" placeholder="https://..."><div class="actions"><button onclick="addVideo()">Add Video</button></div></div>
-  <div class="card"><h3>Manage videos</h3><div id="videoList"></div></div>
- </div>
-</section>
-</main>
-<footer>© KGS Learning Hub • Demo website</footer>
+
+<div class="container" id="login">
+<h2>VIKRANT STUDY ADMIN</h2>
+<input type="password" id="password"
+placeholder="Admin Password">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div class="container hidden" id="dashboard">
+<h2>ADMIN DASHBOARD</h2>
+
+<h3>Add New Lecture</h3>
+
+<input id="title" placeholder="Lecture Name">
+<input id="video" placeholder="Direct Video URL (MP4)">
+<input id="telegram" placeholder="Telegram Post Link">
+
+<button onclick="addVideo()">+ ADD VIDEO</button>
+
+<h3>All Lectures</h3>
+<div id="videoList"></div>
+
+</div>
+
 <script>
-const KEY='kgsLearningHubDataV1';
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{batches:[]};
-let activeAdminTab='batches';
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function showView(which){document.getElementById('student').classList.toggle('hidden',which!=='student');document.getElementById('admin').classList.toggle('hidden',which!=='admin');render()}
-function adminTab(tab,btn){activeAdminTab=tab;['batches','folders','videos'].forEach(x=>document.getElementById(x+'Panel').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render()}
-function addBatch(){let name=document.getElementById('batchName').value.trim();if(!name)return alert('Enter batch name');data.batches.push({id:crypto.randomUUID(),name,type:document.getElementById('batchType').value,folders:[]});document.getElementById('batchName').value='';save()}
-function addMultipleFolders(){let b=getBatch(document.getElementById('folderBatch').value);if(!b)return alert('Create a batch first');let names=document.getElementById('folderNames').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!names.length)return alert('Enter at least one folder name');names.forEach(name=>b.folders.push({id:crypto.randomUUID(),name,videos:[]}));document.getElementById('folderNames').value='';save()}
-function addVideo(){let b=getBatch(document.getElementById('videoBatch').value);let f=b?.folders.find(x=>x.id===document.getElementById('videoFolder').value);let title=document.getElementById('videoTitle').value.trim(),url=document.getElementById('videoUrl').value.trim();if(!f||!title||!url)return alert('Select batch and folder, then enter title and URL');try{new URL(url)}catch(e){return alert('Please enter a valid URL')}f.videos.push({id:crypto.randomUUID(),title,url});document.getElementById('videoTitle').value='';document.getElementById('videoUrl').value='';save()}
-function getBatch(id){return data.batches.find(x=>x.id===id)}
-function renameBatch(id){let b=getBatch(id),v=prompt('New batch name',b.name);if(v?.trim()){b.name=v.trim();save()}}
-function deleteBatch(id){if(confirm('Delete this batch and its folders?')){data.batches=data.batches.filter(x=>x.id!==id);save()}}
-function renameFolder(bid,fid){let f=getBatch(bid)?.folders.find(x=>x.id===fid),v=prompt('New folder name',f.name);if(v?.trim()){f.name=v.trim();save()}}
-function deleteFolder(bid,fid){if(confirm('Delete this folder and its videos?')){let b=getBatch(bid);b.folders=b.folders.filter(x=>x.id!==fid);save()}}
-function editVideo(bid,fid,vid){let v=getBatch(bid).folders.find(x=>x.id===fid).videos.find(x=>x.id===vid),t=prompt('Video title',v.title);if(t===null)return;let u=prompt('Video URL',v.url);if(u===null)return;try{new URL(u)}catch(e){return alert('Invalid URL')}v.title=t.trim();v.url=u.trim();save()}
-function deleteVideo(bid,fid,vid){let f=getBatch(bid).folders.find(x=>x.id===fid);f.videos=f.videos.filter(x=>x.id!==vid);save()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){let sb=document.getElementById('studentBatches');sb.innerHTML=data.batches.length?'':'<p class="muted">No batches added yet.</p>';data.batches.forEach(b=>{let el=document.createElement('div');el.className='card';el.innerHTML=`<span class="pill">${esc(b.type)}</span><h3>${esc(b.name)}</h3>`+(b.folders.length?b.folders.map(f=>`<div class="item"><b>📁 ${esc(f.name)}</b>${f.videos.map(v=>`<div class="item">▶ <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a></div>`).join('')}</div>`).join(''):'<p class="muted">No folders yet.</p>');sb.appendChild(el)});
- let bl=document.getElementById('batchList');bl.innerHTML=data.batches.map(b=>`<div class="item"><b>${esc(b.name)}</b> <span class="pill">${esc(b.type)}</span><div class="actions"><button class="secondary" onclick="renameBatch('${b.id}')">Edit</button><button class="danger" onclick="deleteBatch('${b.id}')">Delete</button></div></div>`).join('')||'<p class="muted">No batches yet.</p>';
- ['folderBatch','videoBatch'].forEach(id=>{let s=document.getElementById(id),old=s.value;s.innerHTML=data.batches.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('');if(data.batches.some(b=>b.id===old))s.value=old});
- let fb=getBatch(document.getElementById('folderBatch').value);let vb=getBatch(document.getElementById('videoBatch').value);
- document.getElementById('folderList').innerHTML=data.batches.flatMap(b=>b.folders.map(f=>`<div class="item"><b>${esc(b.name)} / 📁 ${esc(f.name)}</b><div class="actions"><button class="secondary" onclick="renameFolder('${b.id}','${f.id}')">Edit</button><button class="danger" onclick="deleteFolder('${b.id}','${f.id}')">Delete</button></div></div>`)).join('')||'<p class="muted">No folders yet.</p>';
- let vs=document.getElementById('videoFolder'),old=vs.value;vs.innerHTML=(vb?.folders||[]).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');if((vb?.folders||[]).some(f=>f.id===old))vs.value=old;
- document.getElementById('videoList').innerHTML=data.batches.flatMap(b=>b.folders.flatMap(f=>f.videos.map(v=>`<div class="item"><b>${esc(v.title)}</b><p class="muted">${esc(b.name)} / ${esc(f.name)}</p><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.url)}</a><div class="actions"><button class="secondary" onclick="editVideo('${b.id}','${f.id}','${v.id}')">Edit</button><button class="danger" onclick="deleteVideo('${b.id}','${f.id}','${v.id}')">Delete</button></div></div>`))).join('')||'<p class="muted">No videos yet.</p>';
+// DEMO ONLY: replace with Firebase Authentication
+const ADMIN_PASSWORD = "ChangeThisPassword123";
+
+let videos = JSON.parse(
+ localStorage.getItem("vikrantVideos") || "[]"
+);
+
+function login(){
+ if(document.getElementById("password").value === ADMIN_PASSWORD){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  showVideos();
+ }else{
+  alert("Wrong Password!");
+ }
 }
-document.getElementById('videoBatch').addEventListener('change',render);render();
+
+function addVideo(){
+ const title=document.getElementById("title").value.trim();
+ const video=document.getElementById("video").value.trim();
+ const telegram=document.getElementById("telegram").value.trim();
+
+ if(!title || !video){
+  alert("Lecture Name and Video URL required!");
+  return;
+ }
+
+ try{
+  const u=new URL(video);
+  if(u.protocol!=="https:") throw new Error();
+ }catch(e){
+  alert("Enter a valid HTTPS video URL");
+  return;
+ }
+
+ if(telegram){
+  try{
+   const t=new URL(telegram);
+   if(t.protocol!=="https:" ||
+      !["t.me","telegram.me","www.t.me"].includes(t.hostname)){
+    throw new Error();
+   }
+  }catch(e){
+   alert("Enter a valid Telegram link");
+   return;
+  }
+ }
+
+ videos.push({title,video,telegram});
+ localStorage.setItem("vikrantVideos",JSON.stringify(videos));
+
+ document.getElementById("title").value="";
+ document.getElementById("video").value="";
+ document.getElementById("telegram").value="";
+
+ showVideos();
+ alert("Lecture Added!");
+}
+
+function showVideos(){
+ const list=document.getElementById("videoList");
+ list.innerHTML="";
+
+ videos.forEach((v,i)=>{
+  const item=document.createElement("div");
+  item.className="video";
+
+  const heading=document.createElement("b");
+  heading.textContent=v.title;
+  item.appendChild(heading);
+
+  const videoLink=document.createElement("p");
+  const a=document.createElement("a");
+  a.href=v.video;
+  a.target="_blank";
+  a.rel="noopener";
+  a.textContent="Open Video";
+  videoLink.appendChild(a);
+  item.appendChild(videoLink);
+
+  if(v.telegram){
+   const p=document.createElement("p");
+   const t=document.createElement("a");
+   t.href=v.telegram;
+   t.target="_blank";
+   t.rel="noopener";
+   t.textContent="Open Telegram";
+   p.appendChild(t);
+   item.appendChild(p);
+  }
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="DELETE";
+  del.onclick=()=>deleteVideo(i);
+  item.appendChild(del);
+
+  list.appendChild(item);
+ });
+}
+
+function deleteVideo(i){
+ if(confirm("Delete this lecture?")){
+  videos.splice(i,1);
+  localStorage.setItem("vikrantVideos",JSON.stringify(videos));
+  showVideos();
+ }
+}
 </script>
-</body></html>
+</body>
+</html>
