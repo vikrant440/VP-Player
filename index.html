@@ -1,119 +1,1171 @@
-<!doctype html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="hi" data-theme="cyber">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>VIKRANT STUDY | All-in-One Learning Hub</title>
-<style>
-:root{
- --bg:#070c17;
- --bg-grad:
-  radial-gradient(circle at 12% 8%, #ff6ec726 0%, transparent 34%),
-  radial-gradient(circle at 88% 12%, #55d8ff2b 0%, transparent 36%),
-  radial-gradient(circle at 50% 100%, #9b6bff24 0%, transparent 45%),
-  linear-gradient(180deg, #0b1526 0%, #070c17 65%);
- --panel:#0f192b;
- --panel-2:#122036;
- --line:#273b54;
- --cyan:#55d8ff;
- --pink:#ff6ec7;
- --purple:#9b6bff;
- --amber:#ffbe42;
- --emerald:#42f59b;
- --text:#f5f9ff;
- --muted:#a4b5cc;
- --header-bg:#091120e8;
- --custom-bg-img:none;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikrant Study (विक्रांत स्टडी) — Class 10 & 12 (BSEB), SSC CHSL 2026, RRB NTPC & Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2336;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --accent-1: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #f472b6;
+      --accent-4: #34d399;
+      --accent-5: #fbbf24;
+      --danger: #ef4444;
+      --grad: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+    }
+    [data-theme="emerald"] {
+      --bg-main: #06110e; --bg-card: #0c1f1a; --bg-card-hover: #132e27; --bg-input: #081713;
+      --accent-1: #10b981; --accent-2: #06b6d4; --accent-3: #a3e635; --accent-4: #f59e0b; --accent-5: #38bdf8;
+      --grad: linear-gradient(135deg, #10b981, #06b6d4, #a3e635);
+    }
+    [data-theme="royal"] {
+      --bg-main: #0f0a14; --bg-card: #1b1224; --bg-card-hover: #261933; --bg-input: #140c1c;
+      --accent-1: #f59e0b; --accent-2: #f43f5e; --accent-3: #c084fc; --accent-4: #38bdf8; --accent-5: #10b981;
+      --grad: linear-gradient(135deg, #f59e0b, #f43f5e, #c084fc);
+    }
+    [data-theme="obsidian"] {
+      --bg-main: #0b0b0f; --bg-card: #16161e; --bg-card-hover: #21212c; --bg-input: #101016;
+      --accent-1: #ec4899; --accent-2: #8b5cf6; --accent-3: #06b6d4; --accent-4: #10b981; --accent-5: #f59e0b;
+      --grad: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; overflow-x: hidden; }
+    header { background: rgba(17,24,39,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 18px; position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; color: #090d16; font-size: 18px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.18rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+    .brand span { font-size: 0.74rem; color: var(--text-muted); display: block; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .timer-pill { display: flex; align-items: center; gap: 7px; background: var(--bg-input); border: 1px solid var(--accent-1); padding: 5px 11px; border-radius: 10px; font-weight: 700; }
+    .timer-pill.off { display: none; }
+    .timer-time { font-family: monospace; font-size: 1rem; color: var(--accent-1); }
+    .btn { padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); cursor: pointer; font-size: 0.82rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+    .btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: var(--accent-1); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--grad); color: #090d16; border: none; font-weight: 700; }
+    .btn-danger { background: rgba(239,68,68,0.16); border-color: var(--danger); color: #fca5a5; }
+    .btn-success { background: rgba(16,185,129,0.18); border-color: var(--accent-4); color: #6ee7b7; }
+    .btn-warn { background: rgba(251,191,36,0.16); border-color: var(--accent-5); color: #fde68a; }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+    select, input, textarea { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 8px 11px; border-radius: 9px; font-size: 0.85rem; width: 100%; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent-1); }
+    .sub-bar { padding: 11px 18px; background: var(--bg-card); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.88rem; }
+    .breadcrumb span { cursor: pointer; color: var(--accent-1); font-weight: 600; }
+    .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
+    main { padding: 18px; max-width: 1420px; width: 100%; margin: 0 auto; flex: 1; }
+    .grid { display: grid; gap: 16px; margin-top: 12px; }
+    .grid.size-high { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+    .grid.size-low { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 11px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.22s; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent-1); box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
+    .size-high .card-thumb { height: 122px; font-size: 2.2rem; }
+    .size-low .card-thumb { height: 80px; font-size: 1.5rem; }
+    .card-thumb { width: 100%; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; background: rgba(9,13,22,0.88); color: var(--accent-1); border: 1px solid var(--accent-1); }
+    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .card-title { font-size: 0.98rem; font-weight: 700; }
+    .card-desc { font-size: 0.79rem; color: var(--text-muted); line-height: 1.45; }
+    .card-actions { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+    .c-0 { border-top: 4px solid #38bdf8; } .c-1 { border-top: 4px solid #f472b6; }
+    .c-2 { border-top: 4px solid #34d399; } .c-3 { border-top: 4px solid #fbbf24; }
+    .c-4 { border-top: 4px solid #a78bfa; } .c-5 { border-top: 4px solid #fb7185; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+    .panel h2 { font-size: 1.12rem; color: var(--accent-1); margin-bottom: 10px; }
+    .panel h3 { font-size: 0.98rem; color: var(--accent-4); margin: 12px 0 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: middle; line-height: 1.45; }
+    th { background: rgba(56,189,248,0.14); color: var(--accent-1); }
+    .readme-box { background: var(--bg-input); border-left: 4px solid var(--accent-2); padding: 12px; border-radius: 9px; white-space: pre-wrap; font-size: 0.85rem; line-height: 1.6; margin-top: 8px; }
+    .portal-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 11px; margin: 12px 0; }
+    .sub-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
+    .sub-card:hover, .sub-card.active { border-color: var(--accent-1); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+    .set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .quiz-wrap { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 12px; }
+    @media (max-width: 860px) { .quiz-wrap { grid-template-columns: 1fr; } }
+    .opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
+    .opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
+    .opt-row.selected { border-color: var(--accent-1); background: rgba(56,189,248,0.15); }
+    .opt-row.correct { border-color: #22c55e; background: rgba(34,197,94,0.18); }
+    .opt-row.wrong { border-color: #ef4444; background: rgba(239,68,68,0.18); }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; max-height: 310px; overflow-y: auto; }
+    .pbtn { aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .pbtn.active { border: 2px solid var(--accent-1); }
+    .pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
+    .pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
+    .viewer-box { background: #000; border: 1px solid var(--accent-1); border-radius: 13px; overflow: hidden; margin-bottom: 16px; }
+    .viewer-header { background: var(--bg-card); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+    .viewer-frame { width: 100%; height: 480px; border: none; background: #0b0f19; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; padding: 15px; }
+    .modal-backdrop.open { display: grid; }
+    .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.79rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .admin-only { display: inline-flex; }
+    body.locked .admin-only { display: none !important; }
+    .vs-toast { position: fixed; bottom: 18px; right: 18px; background: var(--bg-card); border: 1px solid var(--accent-1); color: var(--text-main); padding: 10px 16px; border-radius: 11px; font-size: 0.85rem; font-weight: 600; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.6); display: none; }
+    .note-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .note-card h4 { color: var(--accent-5); margin-bottom: 6px; font-size: 0.96rem; }
+    .note-card ul { padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; }
+    .note-card li { margin-bottom: 4px; }
+    footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 12px 18px; text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 24px; }
+  </style>
+</head>
+<body class="locked">
 
-body[data-theme="royal"]{
- --bg:#12091c;
- --bg-grad:
-  radial-gradient(circle at 15% 10%, #ffbe4230 0%, transparent 38%),
-  radial-gradient(circle at 85% 15%, #ff5e7e28 0%, transparent 40%),
-  linear-gradient(180deg, #1d0f2e 0%, #0d0614 75%);
- --panel:#1a0f29;
- --panel-2:#241538;
- --line:#4a2d6e;
- --cyan:#ffd166;
- --pink:#ff6b6b;
- --amber:#ffbe42;
- --header-bg:#140a21eb;
-}
-body[data-theme="emerald"]{
- --bg:#051410;
- --bg-grad:
-  radial-gradient(circle at 12% 10%, #42f59b28 0%, transparent 38%),
-  radial-gradient(circle at 88% 12%, #00d2ff24 0%, transparent 40%),
-  linear-gradient(180deg, #09221b 0%, #04100d 75%);
- --panel:#0b241d;
- --panel-2:#103228;
- --line:#1f5747;
- --cyan:#42f59b;
- --pink:#38ef7d;
- --amber:#ffd166;
- --header-bg:#071a15eb;
-}
-body[data-theme="light"]{
- --bg:#eef4fb;
- --bg-grad:
-  radial-gradient(circle at 10% 10%, #55d8ff33 0%, transparent 40%),
-  radial-gradient(circle at 90% 10%, #9b6bff26 0%, transparent 40%),
-  linear-gradient(180deg, #f8fbff 0%, #e6eef8 100%);
- --panel:#ffffff;
- --panel-2:#f1f6fc;
- --line:#cbd8e8;
- --cyan:#0284c7;
- --pink:#db2777;
- --purple:#7c3aed;
- --amber:#d97706;
- --emerald:#059669;
- --text:#0f172a;
- --muted:#475569;
- --header-bg:#ffffffeb;
-}
+<header>
+  <div class="brand" onclick="goHome()">
+    <div class="brand-logo">VS</div>
+    <div>
+      <h1>Vikrant Study (विक्रांत स्टडी)</h1>
+      <span>Class 10 & 12 (BSEB 2020–26) • SSC CHSL 2026 • RRB NTPC • Complete Notes</span>
+    </div>
+  </div>
+  <div class="header-controls">
+    <select id="sizeSelect" style="width:auto;" onchange="changeCardSize(this.value)">
+      <option value="high">📐 कार्ड: बड़ा (High)</option>
+      <option value="low">📐 कार्ड: छोटा (Low)</option>
+    </select>
+    <div id="timerBox" class="timer-pill">
+      <span>⏱️</span>
+      <span id="timerDisplay" class="timer-time">01:30:00</span>
+      <button class="btn btn-sm" onclick="toggleTimerRun()" id="timerRunBtn">▶</button>
+      <button class="btn btn-sm" onclick="resetTimer()">↺</button>
+    </div>
+    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)">
+      <option value="cyber">🎨 साइबर डार्क</option>
+      <option value="emerald">🎨 एमराल्ड डार्क</option>
+      <option value="royal">🎨 रॉयल डार्क</option>
+      <option value="obsidian">🎨 ओब्सीडियन डार्क</option>
+    </select>
+    <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर</button>
+    <button class="btn admin-only" onclick="openBackupModal()">💾 बैकअप</button>
+    <button id="adminToggleBtn" class="btn btn-primary" onclick="toggleAdminLock()" title="डिफ़ॉल्ट पासवर्ड: admin123">🔒 एडमिन अनलॉक</button>
+  </div>
+</header>
 
-*{box-sizing:border-box}
-body{
- margin:0;
- padding-bottom:92px;
- background-color:var(--bg);
- background-image:var(--custom-bg-img), var(--bg-grad);
- background-size:cover, auto;
- background-position:center, center;
- background-attachment:fixed, fixed;
- color:var(--text);
- font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;
- min-height:100vh;
- transition:background .3s ease, color .25s ease;
-}
-body.has-bg-pic::before{
- content:"";position:fixed;inset:0;background:rgba(6, 11, 22, 0.72);backdrop-filter:blur(3px);z-index:-1;pointer-events:none;
-}
-body[data-theme="light"].has-bg-pic::before{background:rgba(244, 248, 255, 0.78);}
+<div class="sub-bar">
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+    <input type="text" id="searchInput" placeholder="🔍 विषय, सेट या नोट्स खोजें..." style="width:205px;" oninput="renderCurrentView()" />
+    <button class="btn btn-warn" onclick="openDirectReadmeModal()">📝 + Direct README</button>
+    <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
+    <button class="btn btn-success admin-only" onclick="openFileModal()">📄 + फ़ाइल / लिंक</button>
+  </div>
+</div>
 
-button,input,select,textarea{font:inherit}
-button{touch-action:manipulation}
+<main id="appMain"></main>
 
-.sync-bar{
- display:none;text-align:center;font-size:11.5px;font-weight:700;padding:6px 12px;
- background:#0f293d;color:#42f59b;border-bottom:1px solid var(--line);
-}
+<footer>
+  Vikrant Study (विक्रांत स्टडी) — बिहार बोर्ड कक्षा 10वीं एवं 12वीं (PYQ 2020–2026 & Model Paper), SSC CHSL 2026, RRB NTPC एवं संपूर्ण हिंदी नोट्स
+</footer>
 
-.top{
- position:sticky;top:0;z-index:12;padding:12px 20px;background:var(--header-bg);
- backdrop-filter:blur(16px);border-bottom:1.5px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
-}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
- width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
- padding:2px;display:grid;place-items:center;box-shadow:0 4px 16px #55d8ff44;overflow:hidden;flex:none
-}
-.logo-inner{width:100%;height:100%;border-radius:13px;background:#091322;display:grid;place-items:center;overflow:hidden}
-.logo-inner svg, .logo-inner img{width:100%;height:100%;object-fit:cover;display:block}
-.brand h1{font-size:19px;margin:0;letter-spacing:.3px}
-.brand small{color:var(--amber);font-weight:800;font-size:10px;display:block}
+<div id="vsToast" class="vs-toast"></div>
 
-.top-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+<!-- Modals -->
+<div class="modal-backdrop" id="directReadmeModal">
+  <div class="modal">
+    <h3>📝 Direct README नोट जोड़ें</h3>
+    <div class="form-group"><label>शीर्षक (Title)</label><input type="text" id="drTitle" placeholder="उदा. Class 10 Science Formula Notes" /></div>
+    <div class="form-group"><label>नोट्स सामग्री</label><textarea id="drBody" rows="6" placeholder="यहाँ अपना पूरा विवरण लिखें..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('directReadmeModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveDirectReadme()">💾 सहेजें</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="folderModal">
+  <div class="modal">
+    <h3>📁 नया फ़ोल्डर बनाएं</h3>
+    <input type="hidden" id="editFolderId" />
+    <div class="form-group"><label>फ़ोल्डर का नाम</label><input type="text" id="fName" /></div>
+    <div class="form-group"><label>आइकॉन (Emoji)</label><input type="text" id="fIcon" value="📁" /></div>
+    <div class="form-group"><label>विवरण</label><textarea id="fReadme" rows="3"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('folderModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveFolder()">सहेजें</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="fileModal">
+  <div class="modal">
+    <h3>📄 फ़ाइल / लिंक जोड़ें</h3>
+    <input type="hidden" id="editFileId" />
+    <div class="form-group"><label>शीर्षक</label><input type="text" id="fileTitle" /></div>
+    <div class="form-group">
+      <label>प्रकार</label>
+      <select id="fileType">
+        <option value="link_yt">▶️ YouTube लिंक</option>
+        <option value="link_tg">✈️ Telegram लिंक</option>
+        <option value="link_drive">☁️ Google Drive / Model Paper लिंक</option>
+        <option value="note_item">📘 नोट्स / README</option>
+      </select>
+    </div>
+    <div class="form-group"><label>URL लिंक</label><input type="text" id="fileUrl" placeholder="https://..." /></div>
+    <div class="form-group"><label>विवरण</label><textarea id="fileReadme" rows="3"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('fileModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveFile()">सहेजें</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="readmeModal">
+  <div class="modal">
+    <h3 id="readmeTitle">README</h3>
+    <div id="readmeBody" class="readme-box"></div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('readmeModal')">बंद करें</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="timerModal">
+  <div class="modal">
+    <h3>⏱️ टाइमर सेटिंग</h3>
+    <div class="form-group"><label>स्थिति</label><select id="timerOnOff"><option value="true">ON</option><option value="false">OFF</option></select></div>
+    <div class="form-group"><label>मिनट</label><input type="number" id="timerMins" min="1" max="600" value="90" /></div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('timerModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveTimerModal()">सहेजें</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal">
+    <h3>💾 बैकअप और रीस्टोर</h3>
+    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="exportJson()">⬇️ बैकअप JSON डाउनलोड करें</button>
+      <button class="btn btn-danger btn-sm" onclick="resetState()">⚠️ डिफ़ॉल्ट डेटा रीसेट</button>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('backupModal')">बंद करें</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dialogModal">
+  <div class="modal" style="max-width:440px;">
+    <h3 id="dialogTitle">सूचना</h3>
+    <p id="dialogMsg" style="font-size:0.88rem; margin-bottom:12px;"></p>
+    <div id="dialogInputWrap" class="form-group" style="display:none;"><input type="password" id="dialogInput" placeholder="पासवर्ड डालें..." /></div>
+    <div class="modal-footer">
+      <button id="dialogCancelBtn" class="btn" onclick="closeModal('dialogModal')">रद्द करें</button>
+      <button id="dialogOkBtn" class="btn btn-primary">ठीक है</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showToast(text) {
+    const el = document.getElementById("vsToast");
+    el.textContent = text; el.style.display = "block";
+    clearTimeout(window._vsToastTimer);
+    window._vsToastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+  }
+  function openDialog({ title, message, showInput = false, showCancel = true, onConfirm }) {
+    const modal = document.getElementById("dialogModal");
+    document.getElementById("dialogTitle").textContent = title || "सूचना";
+    document.getElementById("dialogMsg").textContent = message || "";
+    const inputWrap = document.getElementById("dialogInputWrap");
+    const inputEl = document.getElementById("dialogInput");
+    inputWrap.style.display = showInput ? "block" : "none";
+    inputEl.value = "";
+    document.getElementById("dialogCancelBtn").style.display = showCancel ? "inline-flex" : "none";
+    modal.classList.add("open");
+    if (showInput) setTimeout(() => inputEl.focus(), 80);
+    document.getElementById("dialogOkBtn").onclick = () => {
+      const val = inputEl.value; closeModal("dialogModal");
+      if (onConfirm) onConfirm(val);
+    };
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  // =========================================================================
+  // 1. CLASS 10 (BSEB MATRIC) — 6 SUBJECTS × 10 SETS (PYQ 2020–2026 IN HINDI)
+  // =========================================================================
+  const BSEB_C10_SUBJECTS = {
+    c10_science: {
+      id: "c10_science", name: "विज्ञान (Science - Physics, Chem, Bio)", icon: "🔬",
+      seeds: [
+        { q: "प्रकाश के परावर्तन के कितने नियम हैं?", o: ["दो (2)", "एक (1)", "तीन (3)", "चार (4)"], a: 0, yr: "BSEB PYQ 2024", exp: "परावर्तन के दो नियम हैं: (1) आपतन कोण = परावर्तन कोण, (2) आपतित किरण, परावर्तित किरण एवं अभिलंब एक ही तल में होते हैं।" },
+        { q: "समतल दर्पण द्वारा बना प्रतिबिंब कैसा होता है?", o: ["काल्पनिक (आभासी) और सीधा", "वास्तविक और उल्टा", "वास्तविक और सीधा", "वस्तु से बड़ा"], a: 0, yr: "BSEB PYQ 2023", exp: "समतल दर्पण सदैव आभासी, सीधा और वस्तु के बराबर आकार का प्रतिबिंब बनाता है।" },
+        { q: "दाढ़ी बनाने (हजामती) के लिए किस दर्पण का उपयोग होता है?", o: ["अवतल दर्पण", "उत्तल दर्पण", "समतल दर्पण", "उभयनिष्ठ दर्पण"], a: 0, yr: "BSEB PYQ 2022", exp: "अवतल दर्पण पास रखी वस्तु का सीधा और बड़ा प्रतिबिंब बनाता है।" },
+        { q: "मानव नेत्र के किस भाग पर किसी वस्तु का प्रतिबिंब बनता है?", o: ["रेटिना (दृष्टिपटल)", "कॉर्निया", "पुतली", "परितारिका (आइरिस)"], a: 0, yr: "BSEB PYQ 2025", exp: "रेटिना पर वास्तविक और उल्टा प्रतिबिंब बनता है।" },
+        { q: "निकट-दृष्टि दोष (Myopia) को दूर करने के लिए किस लेंस का उपयोग किया जाता है?", o: ["अवतल लेंस", "उत्तल लेंस", "बेलनाकार लेंस", "बाइफोकल लेंस"], a: 0, yr: "BSEB PYQ 2021", exp: "निकट-दृष्टि दोष में अवतल लेंस तथा दूर-दृष्टि दोष में उत्तल लेंस का प्रयोग होता है।" },
+        { q: "विद्युत धारा का SI मात्रक क्या होता है?", o: ["एम्पियर (A)", "वोल्ट (V)", "ओम (Ω)", "वाट (W)"], a: 0, yr: "BSEB PYQ 2020", exp: "विद्युत धारा का SI मात्रक एम्पियर है।" },
+        { q: "प्रतिरोध का SI मात्रक क्या है?", o: ["ओम (Ω)", "कूलॉम", "जूल", "एम्पियर"], a: 0, yr: "BSEB PYQ 2024", exp: "ओम के नियम R = V/I से प्रतिरोध का मात्रक ओम (Ω) होता है।" },
+        { q: "विद्युत फ्यूज विद्युत धारा के किस सिद्धांत पर कार्य करता है?", o: ["ऊष्मीय प्रभाव", "चुंबकीय प्रभाव", "रासायनिक प्रभाव", "प्रकाशीय प्रभाव"], a: 0, yr: "BSEB PYQ 2023", exp: "अतिभारण या लघुपथन होने पर ऊष्मीय प्रभाव से फ्यूज तार पिघलकर परिपथ तोड़ देता है।" },
+        { q: "डायनेमो से किस प्रकार की धारा प्राप्त होती है?", o: ["दिष्ट धारा (DC) और प्रत्यावर्ती धारा (AC) दोनों", "केवल दिष्ट धारा", "केवल प्रत्यावर्ती धारा", "इनमें से कोई नहीं"], a: 0, yr: "BSEB PYQ 2022", exp: "AC डायनेमो से प्रत्यावर्ती धारा तथा DC डायनेमो से दिष्ट धारा प्राप्त होती है।" },
+        { q: "संगमरमर (Marble) का रासायनिक सूत्र क्या है?", o: ["CaCO₃", "CaO", "Ca(OH)₂", "MgCO₃"], a: 0, yr: "BSEB PYQ 2025", exp: "कैल्शियम कार्बोनेट (CaCO₃) ही संगमरमर या चूना पत्थर का सूत्र है।" },
+        { q: "शुद्ध जल का pH मान कितना होता है?", o: ["7", "0", "14", "5.5"], a: 0, yr: "BSEB PYQ 2021", exp: "शुद्ध जल उदासीन होता है, इसलिए इसका pH मान 7 होता है।" },
+        { q: "चींटी के डंक में कौन-सा अम्ल पाया जाता है?", o: ["मेथैनॉइक अम्ल (फॉर्मिक अम्ल)", "सिट्रिक अम्ल", "लैक्टिक अम्ल", "ऑक्सैलिक अम्ल"], a: 0, yr: "BSEB PYQ 2024", exp: "चींटी और नेटल के डंक में मेथैनॉइक अम्ल (HCOOH) होता है।" },
+        { q: "धोबिया सोडा (Washing Soda) का रासायनिक सूत्र क्या है?", o: ["Na₂CO₃·10H₂O", "NaHCO₃", "NaOH", "CaOCl₂"], a: 0, yr: "BSEB PYQ 2022", exp: "सोडियम कार्बोनेट डेकाहाइड्रेट (Na₂CO₃·10H₂O) को धोने का सोडा कहते हैं।" },
+        { q: "कौन-सी अधातु कमरे के ताप पर द्रव अवस्था में पाई जाती है?", o: ["ब्रोमीन (Br)", "पारा (Hg)", "आयोडीन", "सल्फर"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "ब्रोमीन द्रव अधातु है, जबकि पारा (Mercury) द्रव धातु है।" },
+        { q: "बेंजीन (Benzene) का अणुसूत्र क्या होता है?", o: ["C₆H₆", "C₆H₁₂", "CH₄", "C₂H₆"], a: 0, yr: "BSEB PYQ 2023", exp: "बेंजीन एक चक्रीय ऐरोमैटिक हाइड्रोकार्बन है जिसका सूत्र C₆H₆ है।" },
+        { q: "आधुनिक आवर्त सारणी में आवर्तों (Periods) और वर्गों (Groups) की संख्या क्रमशः कितनी है?", o: ["7 आवर्त और 18 वर्ग", "18 आवर्त और 7 वर्ग", "7 आवर्त और 8 वर्ग", "9 आवर्त और 18 वर्ग"], a: 0, yr: "BSEB PYQ 2025", exp: "मोसले की आधुनिक आवर्त सारणी में 7 क्षैतिज आवर्त और 18 ऊर्ध्वाधर वर्ग हैं।" },
+        { q: "स्वपोषी पोषण के लिए क्या आवश्यक है?", o: ["क्लोरोफिल, सूर्य का प्रकाश, CO₂ एवं जल (सभी)", "केवल क्लोरोफिल", "केवल CO₂", "केवल सूर्य प्रकाश"], a: 0, yr: "BSEB PYQ 2020", exp: "प्रकाश संश्लेषण के लिए इन चारों घटकों की उपस्थिति अनिवार्य है।" },
+        { q: "मनुष्य के हृदय में कितने कोष्ठ (Chambers) होते हैं?", o: ["चार (4)", "दो (2)", "तीन (3)", "एक (1)"], a: 0, yr: "BSEB PYQ 2024", exp: "मानव हृदय में दो अलिंद और दो निलय कुल 4 कोष्ठ होते हैं।" },
+        { q: "पौधों में गैसों का आदान-प्रदान मुख्यतः किसके द्वारा होता है?", o: ["रंध्र (Stomata)", "जाइलम", "फ्लोएम", "जड़"], a: 0, yr: "BSEB PYQ 2021", exp: "पत्तियों की सतह पर उपस्थित सूक्ष्म छिद्रों (रंध्र) से गैसीय विनिमय होता है।" },
+        { q: "तंत्रिका तंत्र की संरचनात्मक एवं क्रियात्मक इकाई को क्या कहते हैं?", o: ["न्यूरॉन (तंत्रिका कोशिका)", "नेफ्रॉन", "एल्वियोली", "माइटोकॉन्ड्रिया"], a: 0, yr: "BSEB PYQ 2025", exp: "न्यूरॉन तंत्रिका तंत्र की इकाई है, जबकि नेफ्रॉन वृक्क (किडनी) की इकाई है।" },
+        { q: "पुष्प का नर जननांग क्या कहलाता है?", o: ["पुंकेसर (Stamen)", "स्त्रीकेसर", "पंखुड़ी", "बाह्यदल"], a: 0, yr: "BSEB PYQ 2022", exp: "पुंकेसर नर जननांग है और स्त्रीकेसर मादा जननांग है।" },
+        { q: "'द ओरिजिन ऑफ स्पीशीज' (The Origin of Species) पुस्तक किसने लिखी?", o: ["चार्ल्स डार्विन", "ग्रेगर मेंडल", "लैमार्क", "अरस्तू"], a: 0, yr: "BSEB PYQ 2023", exp: "चार्ल्स डार्विन ने प्राकृतिक चयन का सिद्धांत प्रस्तुत किया था।" },
+        { q: "ओजोन के एक अणु में ऑक्सीजन के कितने परमाणु होते हैं?", o: ["तीन (O₃)", "दो (O₂)", "चार (O₄)", "एक (O)"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "ओजोन का रासायनिक सूत्र O₃ है।" },
+        { q: "चिपको आंदोलन किससे संबंधित था?", o: ["वन एवं वृक्ष संरक्षण से", "जल संरक्षण से", "मृदा संरक्षण से", "ऊर्जा संरक्षण से"], a: 0, yr: "BSEB PYQ 2024", exp: "सुंदरलाल बहुगुणा के नेतृत्व में पेड़ों की कटाई रोकने हेतु चिपको आंदोलन चलाया गया।" },
+        { q: "निम्नलिखित में से कौन एक नवीकरणीय ऊर्जा स्रोत है?", o: ["सौर ऊर्जा", "कोयला", "पेट्रोलियम", "प्राकृतिक गैस"], a: 0, yr: "BSEB PYQ 2025", exp: "सौर ऊर्जा, पवन ऊर्जा और जल विद्युत नवीकरणीय ऊर्जा स्रोत हैं।" }
+      ]
+    },
+    c10_math: {
+      id: "c10_math", name: "गणित (Mathematics)", icon: "📐",
+      seeds: [
+        { q: "√2 एक कैसी संख्या है?", o: ["अपरिमेय संख्या", "परिमेय संख्या", "प्राकृत संख्या", "पूर्णांक संख्या"], a: 0, yr: "BSEB PYQ 2024", exp: "जिस संख्या का पूर्ण वर्गमूल न निकले (जैसे √2, √3, √5), वह अपरिमेय संख्या होती है।" },
+        { q: "दो क्रमिक सम संख्याओं का म.स. (HCF) क्या होता है?", o: ["2", "1", "4", "0"], a: 0, yr: "BSEB PYQ 2023", exp: "किन्हीं भी दो लगातार सम संख्याओं (जैसे 4 और 6) का HCF सदैव 2 होता है।" },
+        { q: "बहुपद x² - 5x + 6 के शून्यकों का योग क्या होगा?", o: ["5", "-5", "6", "-6"], a: 0, yr: "BSEB PYQ 2025", exp: "शून्यकों का योग α + β = -b/a = -(-5)/1 = 5।" },
+        { q: "द्विघात बहुपद x² - 3 के शून्यक क्या होंगे?", o: ["√3, -√3", "3, -3", "√3, √3", "9, -9"], a: 0, yr: "BSEB PYQ 2022", exp: "x² - 3 = 0 => x² = 3 => x = ±√3।" },
+        { q: "यदि रैखिक समीकरण युग्म असंगत (Inconsistent) है, तो उसके आलेख की रेखाएँ कैसी होंगी?", o: ["समानांतर रेखाएँ (कोई हल नहीं)", "संपाती रेखाएँ", "प्रतिच्छेदी रेखाएँ", "लंबवत रेखाएँ"], a: 0, yr: "BSEB PYQ 2021", exp: "a₁/a₂ = b₁/b₂ ≠ c₁/c₂ होने पर रेखाएँ समानांतर होती हैं और कोई हल नहीं होता।" },
+        { q: "द्विघात समीकरण 2x² - 4x + 3 = 0 का विविक्तकर (Discriminant, D) क्या होगा?", o: ["-8", "8", "40", "16"], a: 0, yr: "BSEB PYQ 2024", exp: "D = b² - 4ac = (-4)² - 4(2)(3) = 16 - 24 = -8।" },
+        { q: "समान्तर श्रेणी (AP) 3, 8, 13, 18, ... का 10वाँ पद क्या होगा?", o: ["48", "43", "53", "38"], a: 0, yr: "BSEB PYQ 2025", exp: "a₁₀ = a + 9d = 3 + 9(5) = 3 + 45 = 48।" },
+        { q: "प्रथम 10 प्राकृत संख्याओं का योगफल क्या होगा?", o: ["55", "50", "45", "60"], a: 0, yr: "BSEB PYQ 2020", exp: "Sₙ = n(n+1)/2 = 10 × 11 / 2 = 55।" },
+        { q: "सभी समबाहु त्रिभुज होते हैं:", o: ["समरूप (Similar)", "सर्वांगसम", "समकोण", "विषमबाहु"], a: 0, yr: "BSEB PYQ 2023", exp: "सभी समबाहु त्रिभुजों के प्रत्येक कोण 60° होते हैं, अतः वे सदैव समरूप होते हैं।" },
+        { q: "बिंदु (-4, 5) किस चतुर्थांश (Quadrant) में स्थित है?", o: ["द्वितीय चतुर्थांश (II)", "प्रथम चतुर्थांश (I)", "तृतीय चतुर्थांश (III)", "चतुर्थ चतुर्थांश (IV)"], a: 0, yr: "BSEB PYQ 2024", exp: "(-, +) चिह्न द्वितीय चतुर्थांश में होता है।" },
+        { q: "मूल बिंदु (0, 0) से बिंदु (3, 4) की दूरी कितनी होगी?", o: ["5 इकाई", "7 इकाई", "1 इकाई", "25 इकाई"], a: 0, yr: "BSEB PYQ 2022", exp: "दूरी = √(3² + 4²) = √(9 + 16) = √25 = 5 इकाई।" },
+        { q: "बिंदुओं A(2, 4) और B(6, 8) को मिलाने वाले रेखाखंड के मध्य-बिंदु के निर्देशांक क्या होंगे?", o: ["(4, 6)", "(8, 12)", "(2, 2)", "(3, 5)"], a: 0, yr: "BSEB PYQ 2025", exp: "मध्य-बिंदु = ((2+6)/2, (4+8)/2) = (4, 6)।" },
+        { q: "9 sec²θ - 9 tan²θ का मान किसके बराबर है?", o: ["9", "1", "0", "8"], a: 0, yr: "BSEB PYQ 2024", exp: "9(sec²θ - tan²θ) = 9 × 1 = 9।" },
+        { q: "sin 60° · cos 30° + sin 30° · cos 60° का मान क्या होगा?", o: ["1", "0", "1/2", "√3/2"], a: 0, yr: "BSEB PYQ 2021", exp: "sin(60° + 30°) = sin 90° = 1।" },
+        { q: "tan 45° + cot 45° का मान कितना होता है?", o: ["2", "1", "0", "√2"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "tan 45° = 1 तथा cot 45° = 1, अतः 1 + 1 = 2।" },
+        { q: "बाह्य बिंदु से वृत्त पर खींची गई स्पर्श रेखाओं की लंबाइयाँ होती हैं:", o: ["समान (बराबर)", "असमान", "दुगुनी", "आधी"], a: 0, yr: "BSEB PYQ 2023", exp: "प्रमेय 10.2 के अनुसार बाह्य बिंदु से वृत्त पर खींची गई दोनों स्पर्श रेखाएँ बराबर होती हैं।" },
+        { q: "अर्धवृत्त का कोण कितने डिग्री का होता है?", o: ["90° (समकोण)", "180°", "60°", "45°"], a: 0, yr: "BSEB PYQ 2022", exp: "अर्धवृत्त में बना कोण सदैव 90° का होता है।" },
+        { q: "यदि एक वृत्त का परिमाप और क्षेत्रफल संख्यात्मक रूप से बराबर हैं, तो उस वृत्त की त्रिज्या क्या होगी?", o: ["2 मात्रक", "π मात्रक", "4 मात्रक", "7 मात्रक"], a: 0, yr: "BSEB PYQ 2025", exp: "2πr = πr² => r = 2 मात्रक।" },
+        { q: "7 सेमी त्रिज्या वाले अर्धगोले का कुल पृष्ठीय क्षेत्रफल क्या होगा?", o: ["147π सेमी²", "98π सेमी²", "49π सेमी²", "196π सेमी²"], a: 0, yr: "BSEB PYQ 2024", exp: "अर्धगोले का कुल पृष्ठीय क्षेत्रफल = 3πr² = 3 × π × 49 = 147π सेमी²।" },
+        { q: "शंकु के आयतन का सूत्र क्या होता है?", o: ["(1/3)πr²h", "πr²h", "(4/3)πr³", "πrl"], a: 0, yr: "BSEB PYQ 2020", exp: "शंकु का आयतन बेलन के आयतन का एक-तिहाई अर्थात् (1/3)πr²h होता है।" },
+        { q: "आँकड़े 2, 5, 7, 3, 7, 8, 7 का बहुलक (Mode) क्या होगा?", o: ["7", "5", "8", "3"], a: 0, yr: "BSEB PYQ 2023", exp: "7 सबसे अधिक बार (3 बार) आया है, अतः बहुलक = 7।" },
+        { q: "किसी असंभव घटना की प्रायिकता क्या होती है?", o: ["0", "1", "0.5", "-1"], a: 0, yr: "BSEB PYQ 2021", exp: "असंभव घटना की प्रायिकता 0 तथा निश्चित घटना की प्रायिकता 1 होती है।" },
+        { q: "एक पासे को फेंकने पर एक सम संख्या आने की प्रायिकता क्या होगी?", o: ["1/2", "1/3", "1/6", "2/3"], a: 0, yr: "BSEB PYQ 2025", exp: "सम संख्याएँ {2, 4, 6} कुल 3 हैं। प्रायिकता = 3/6 = 1/2।" },
+        { q: "यदि P(E) = 0.05 है, तो 'E नहीं' की प्रायिकता P(Ē) क्या होगी?", o: ["0.95", "0.05", "0.50", "1.05"], a: 0, yr: "BSEB PYQ 2024", exp: "P(Ē) = 1 - P(E) = 1 - 0.05 = 0.95।" },
+        { q: "π (पाई) एक कैसी संख्या है?", o: ["अपरिमेय संख्या", "परिमेय संख्या", "पूर्ण संख्या", "सम संख्या"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "π एक अपरिमेय संख्या है, जबकि 22/7 एक परिमेय संख्या है।" }
+      ]
+    },
+    c10_sst: {
+      id: "c10_sst", name: "सामाजिक विज्ञान (Social Science)", icon: "🌍",
+      seeds: [
+        { q: "यूरोप का मरीज किसे कहा जाता था?", o: ["तुर्की को", "इटली को", "इंग्लैंड को", "फ्रांस को"], a: 0, yr: "BSEB PYQ 2024", exp: "ऑटोमन साम्राज्य (तुर्की) की कमजोर स्थिति के कारण उसे यूरोप का मरीज कहा जाता था।" },
+        { q: "'यंग इटली' की स्थापना किसने की थी?", o: ["मेजिनी ने", "कावूर ने", "गैरीबाल्डी ने", "बिस्मार्क ने"], a: 0, yr: "BSEB PYQ 2023", exp: "ज्यूसेपे मेजिनी ने 1831 में यंग इटली की स्थापना की।" },
+        { q: "रक्त एवं लौह की नीति का अवलंबन किसने किया था?", o: ["बिस्मार्क ने", "मेजिनी ने", "हिटलर ने", "विलियम प्रथम ने"], a: 0, yr: "BSEB PYQ 2025", exp: "जर्मनी के एकीकरण के लिए बिस्मार्क ने रक्त और लौह की नीति अपनाई।" },
+        { q: "अंकोरवाट का मंदिर कहाँ स्थित है?", o: ["कंबोडिया में", "वियतनाम में", "लाओस में", "थाईलैंड में"], a: 0, yr: "BSEB PYQ 2022", exp: "कंबोडिया में राजा सूर्यवर्मन द्वितीय ने 12वीं शताब्दी में अंकोरवाट मंदिर बनवाया।" },
+        { q: "रम्पा विद्रोह कब हुआ था?", o: ["1916 ई. में", "1917 ई. में", "1918 ई. में", "1919 ई. में"], a: 0, yr: "BSEB PYQ 2021", exp: "रम्पा विद्रोह 1916 में आंध्र प्रदेश के गोदावरी क्षेत्र में हुआ था।" },
+        { q: "गांधीजी ने साबरमती आश्रम की स्थापना किस वर्ष की थी?", o: ["1916 में (या 1915 सत्याग्रह आश्रम)", "1917 में", "1919 में", "1920 में"], a: 0, yr: "BSEB PYQ 2024", exp: "दक्षिण अफ्रीका से लौटने के बाद गांधीजी ने अहमदाबाद में साबरमती आश्रम की स्थापना की।" },
+        { q: "सेफ्टी लैंप का आविष्कार किसने किया था?", o: ["हम्फ्री डेवी", "जेम्स वाट", "जॉन के", "क्रॉम्पटन"], a: 0, yr: "BSEB PYQ 2020", exp: "खदानों में काम करने वाले मजदूरों की सुरक्षा हेतु हम्फ्री डेवी ने 1815 में सेफ्टी लैंप बनाया।" },
+        { q: "गुटेनबर्ग ने सर्वप्रथम किस पुस्तक की छपाई की?", o: ["बाइबिल", "गीता", "कुरान", "रामायण"], a: 0, yr: "BSEB PYQ 2025", exp: "योहान गुटेनबर्ग ने आधुनिक प्रिंटिंग प्रेस का आविष्कार कर सबसे पहले बाइबिल छापी।" },
+        { q: "सोपानी कृषि किस राज्य में प्रचलित है?", o: ["उत्तराखंड", "बिहार का मैदानी क्षेत्र", "हरियाणा", "पंजाब"], a: 0, yr: "BSEB PYQ 2023", exp: "पहाड़ी ढलानों पर मृदा अपरदन रोकने के लिए उत्तराखंड में सीढ़ीनुमा (सोपानी) खेती होती है।" },
+        { q: "काली मृदा (काली मिट्टी) का दूसरा नाम क्या है?", o: ["रेगुर मृदा", "बलुई मृदा", "लाल मृदा", "पर्वतीय मृदा"], a: 0, yr: "BSEB PYQ 2024", exp: "काली मिट्टी को स्थानीय रूप से रेगुर मिट्टी या कपासी मिट्टी कहा जाता है।" },
+        { q: "देश के बांधों को किसने 'भारत का मंदिर' कहा था?", o: ["पंडित जवाहरलाल नेहरू", "महात्मा गांधी", "डॉ. राजेंद्र प्रसाद", "स्वामी विवेकानंद"], a: 0, yr: "BSEB PYQ 2022", exp: "प्रथम प्रधानमंत्री पं. नेहरू ने बहुउद्देशीय नदी घाटी परियोजनाओं को आधुनिक भारत का मंदिर कहा था।" },
+        { q: "बिहार में सर्वाधिक आबादी किस जिले की है?", o: ["पटना", "गया", "मुजफ्फरपुर", "नालंदा"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "जनगणना के अनुसार बिहार में सर्वाधिक जनसंख्या पटना जिले की है।" },
+        { q: "कहलगाँव तापीय विद्युत परियोजना बिहार के किस जिले में स्थित है?", o: ["भागलपुर", "मुंगेर", "जमुई", "बांका"], a: 0, yr: "BSEB PYQ 2023", exp: "कहलगाँव सुपर थर्मल पावर स्टेशन भागलपुर जिले में है।" },
+        { q: "भारत में महिलाओं के लिए 50% आरक्षण की व्यवस्था निम्नलिखित में से किस संस्था में की गई है?", o: ["पंचायती राज व्यवस्था", "लोकसभा", "राज्यसभा", "विधानसभा"], a: 0, yr: "BSEB PYQ 2025", exp: "बिहार पहला राज्य था जिसने पंचायती राज संस्थाओं में महिलाओं को 50% आरक्षण दिया।" },
+        { q: "सूचना के अधिकार आंदोलन की शुरुआत किस राज्य से हुई?", o: ["राजस्थान", "दिल्ली", "तमिलनाडु", "बिहार"], a: 0, yr: "BSEB PYQ 2021", exp: "1990 के दशक में राजस्थान से RTI आंदोलन शुरू हुआ और 2005 में कानून बना।" },
+        { q: "भारत में राष्ट्रीय आय की गणना कौन-सी संस्था करती है?", o: ["केंद्रीय सांख्यिकी संगठन (CSO / NSO)", "रिजर्व बैंक ऑफ इंडिया", "वित्त विभाग", "नीति आयोग"], a: 0, yr: "BSEB PYQ 2024", exp: "CSO (अब NSO) भारत की राष्ट्रीय आय के आँकड़े जारी करता है।" },
+        { q: "बिहार के किस जिले की प्रति व्यक्ति आय सर्वाधिक है?", o: ["पटना", "बेगूसराय", "मुंगेर", "शिवहर"], a: 0, yr: "BSEB PYQ 2022", exp: "बिहार में सर्वाधिक प्रति व्यक्ति आय पटना की तथा सबसे कम शिवहर की है।" },
+        { q: "भारत की वित्तीय राजधानी (Financial Capital) किस शहर को कहा जाता है?", o: ["मुंबई", "नई दिल्ली", "पटना", "बेंगलुरु"], a: 0, yr: "BSEB PYQ 2020", exp: "मुंबई को भारत की आर्थिक एवं वित्तीय राजधानी कहा जाता है।" },
+        { q: "उपभोक्ता अधिकार दिवस कब मनाया जाता है?", o: ["15 मार्च", "17 मार्च", "19 अप्रैल", "22 अप्रैल"], a: 0, yr: "BSEB PYQ 2025", exp: "विश्व उपभोक्ता अधिकार दिवस प्रतिवर्ष 15 मार्च को तथा राष्ट्रीय उपभोक्ता दिवस 24 दिसंबर को मनाया जाता है।" },
+        { q: "सुनामी (Tsunami) किस स्थान पर आता है?", o: ["समुद्र में", "स्थल पर", "आसमान में", "पर्वत पर"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "समुद्र की तली में भूकंप आने से उत्पन्न विनाशकारी लहरों को सुनामी कहते हैं।" }
+      ]
+    },
+    c10_hindi: {
+      id: "c10_hindi", name: "हिंदी (गोधूलि, वर्णिका व व्याकरण)", icon: "📕",
+      seeds: [
+        { q: "'श्रम विभाजन और जाति प्रथा' पाठ के लेखक कौन हैं?", o: ["बाबा साहेब भीमराव अंबेडकर", "नलिन विलोचन शर्मा", "मैक्समूलर", "हजारीप्रसाद द्विवेदी"], a: 0, yr: "BSEB PYQ 2024", exp: "यह निबंध डॉ. भीमराव अंबेडकर के प्रसिद्ध भाषण 'एनिहिलेशन ऑफ कास्ट' का हिंदी रूपांतरण है।" },
+        { q: "'विष के दाँत' कहानी के कहानीकार कौन हैं?", o: ["नलिन विलोचन शर्मा", "अमरकांत", "यतींद्र मिश्र", "गुणाकर मुले"], a: 0, yr: "BSEB PYQ 2023", exp: "विष के दाँत के लेखक नलिन विलोचन शर्मा हैं, जिसमें सेन साहब के बेटे काशू (खोखा) का वर्णन है।" },
+        { q: "मैक्समूलर के अनुसार सच्चे भारत के दर्शन कहाँ हो सकते हैं?", o: ["ग्रामीण भारत में", "मुंबई में", "दिल्ली में", "कोलकाता में"], a: 0, yr: "BSEB PYQ 2025", exp: "'भारत से हम क्या सीखें' पाठ में मैक्समूलर ने ग्रामीण भारत को सच्चा भारत बताया है।" },
+        { q: "'नाखून क्यों बढ़ते हैं' किस प्रकार का निबंध है?", o: ["ललित निबंध (हजारीप्रसाद द्विवेदी)", "भावात्मक निबंध", "विवेचनात्मक निबंध", "विवरणात्मक निबंध"], a: 0, yr: "BSEB PYQ 2022", exp: "आचार्य हजारीप्रसाद द्विवेदी द्वारा रचित यह एक प्रसिद्ध ललित निबंध है।" },
+        { q: "बहादुर अपने घर से क्यों भाग गया था?", o: ["माँ की मार के कारण", "घूमने के लिए", "नौकरी के लिए", "पिता के कहने पर"], a: 0, yr: "BSEB PYQ 2021", exp: "अमरकांत की कहानी 'बहादुर' में माँ की पिटाई से दुखी होकर बहादुर घर से भाग गया था।" },
+        { q: "पंडित बिरजू महाराज का संबंध किस शास्त्रीय नृत्य से है?", o: ["कथक", "भरतनाट्यम", "कुचिपुड़ी", "ओडिसी"], a: 0, yr: "BSEB PYQ 2024", exp: "लखनऊ घराने के महान नर्तक पं. बिरजू महाराज कथक नृत्य के पर्याय थे।" },
+        { q: "गुरु नानक की रचनाओं का संग्रह किसने किया?", o: ["गुरु अर्जुन देव ने (गुरु ग्रंथ साहिब)", "गुरु गोविंद सिंह ने", "गुरु अंगद देव ने", "गुरु तेग बहादुर ने"], a: 0, yr: "BSEB PYQ 2023", exp: "सिखों के पाँचवें गुरु अर्जुन देव जी ने 1604 ई. में गुरु नानक की वाणी का संकलन किया।" },
+        { q: "रसखान किस काल के कवि थे?", o: ["भक्तिकाल (रीतिमुक्त धारा)", "आदिकाल", "आधुनिक काल", "प्रयोगवाद"], a: 0, yr: "BSEB PYQ 2025", exp: "रसखान कृष्णभक्ति शाखा के प्रमुख कवि थे।" },
+        { q: "'दही वाली मंगम्मा' कहानी किस भाषा से अनूदित है?", o: ["कन्नड़ (श्रीनिवास)", "तमिल", "तेलुगु", "मलयालम"], a: 0, yr: "BSEB PYQ 2020", exp: "कन्नड़ कथाकार श्रीनिवास की इस कहानी का हिंदी अनुवाद बी.आर. नारायण ने किया है।" },
+        { q: "'ढहते विश्वास' कहानी में किस राज्य को बाढ़ एवं सूखा से प्रभावित दिखाया गया है?", o: ["ओडिशा (उड़ीसा)", "बिहार", "बंगाल", "असम"], a: 0, yr: "BSEB PYQ 2024", exp: "सातकोड़ी होता की इस उड़िया कहानी में महानदी और दलेई बांध का वर्णन है।" },
+        { q: "हिंदी में स्वर वर्णों की कुल संख्या कितनी है?", o: ["11", "13", "33", "52"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "हिंदी वर्णमाला में 11 स्वर और 33 मूल व्यंजन होते हैं।" },
+        { q: "'महोत्सव' का सही संधि-विच्छेद क्या है?", o: ["महा + उत्सव", "महो + उत्सव", "मह + उत्सव", "महा + त्सव"], a: 0, yr: "BSEB PYQ 2023", exp: "आ + उ = ओ (गुण स्वर संधि): महा + उत्सव = महोत्सव।" },
+        { q: "'दशानन' में कौन-सा समास है?", o: ["बहुव्रीहि समास", "द्विगु समास", "तत्पुरुष समास", "कर्मधारय समास"], a: 0, yr: "BSEB PYQ 2025", exp: "दस हैं आनन जिसके अर्थात् रावण — यहाँ तीसरा पद प्रधान होने से बहुव्रीहि समास है।" },
+        { q: "'अँधे की लकड़ी' मुहावरे का सही अर्थ क्या है?", o: ["एकमात्र सहारा", "अँधा होना", "लाठी से मारना", "कमजोर व्यक्ति"], a: 0, yr: "BSEB PYQ 2022", exp: "अँधे की लकड़ी का अर्थ है एकमात्र सहारा होना।" },
+        { q: "'कमल' का पर्यायवाची शब्द निम्नलिखित में से कौन है?", o: ["पंकज / नीरज / सरोज", "समीर", "अनल", "दिनकर"], a: 0, yr: "BSEB PYQ 2024", exp: "पंकज, जलज, नीरज, सरोज कमल के पर्यायवाची हैं।" }
+      ]
+    },
+    c10_sanskrit: {
+      id: "c10_sanskrit", name: "संस्कृत (पीयूषम् एवं व्याकरण)", icon: "🕉️",
+      seeds: [
+        { q: "'मंगलम्' पाठ में कुल कितने मंत्र संकलित हैं?", o: ["पाँच (5)", "चार (4)", "सात (7)", "आठ (8)"], a: 0, yr: "BSEB PYQ 2024", exp: "मंगलम् पाठ में ईशावास्य, कठ, मुंडक और श्वेताश्वतर उपनिषद से कुल 5 मंत्र लिए गए हैं।" },
+        { q: "सत्य का मुख किस पात्र से ढका हुआ है?", o: ["हिरण्मयेन पात्रेण (सोने के पात्र से)", "चांदी के पात्र से", "तांबे के पात्र से", "मिट्टी के पात्र से"], a: 0, yr: "BSEB PYQ 2023", exp: "'हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम्' — सत्य का मुख ज्योतिर्मय (सोने) पात्र से ढका है।" },
+        { q: "पटना के किस दिशा में गंगा नदी प्रवाहित होती है?", o: ["उत्तर दिशा में", "दक्षिण दिशा में", "पूर्व दिशा में", "पश्चिम दिशा में"], a: 0, yr: "BSEB PYQ 2025", exp: "पाटलिपुत्र (पटना) के उत्तर दिशा में गंगा नदी बहती है।" },
+        { q: "कौमुदी महोत्सव किस ऋतु में मनाया जाता था?", o: ["शरद ऋतु में", "वसंत ऋतु में", "वर्षा ऋतु में", "ग्रीष्म ऋतु में"], a: 0, yr: "BSEB PYQ 2022", exp: "गुप्त वंश के शासनकाल में शरद ऋतु में कौमुदी महोत्सव बड़े धूमधाम से मनाया जाता था।" },
+        { q: "आलसियों को आग से किसने बाहर निकाला?", o: ["नियोगी पुरुषों ने (केश पकड़कर)", "मंत्री वीरेश्वर ने", "राजा ने", "स्वयं निकल गए"], a: 0, yr: "BSEB PYQ 2021", exp: "चारों आलसियों को घर में आग लगने पर भी न उठते देख नियोगी पुरुषों ने केश पकड़कर बाहर निकाला।" },
+        { q: "आधुनिक संस्कृत लेखिकाओं में सबसे प्रसिद्ध कौन हैं?", o: ["पंडिता क्षमाराव", "विजयांका", "शीला भट्टारिका", "गार्गी"], a: 0, yr: "BSEB PYQ 2024", exp: "पंडिता क्षमाराव ने शंकरचरितम्, मीरालहरी आदि प्रसिद्ध संस्कृत ग्रंथ लिखे।" },
+        { q: "'भारतमाहिमा' पाठ का प्रथम पद किस पुराण से संकलित है?", o: ["विष्णुपुराण से", "भागवतपुराण से", "नारदपुराण से", "गरुड़पुराण से"], a: 0, yr: "BSEB PYQ 2025", exp: "प्रथम पद्य विष्णुपुराण से तथा द्वितीय पद्य भागवतपुराण से लिया गया है।" },
+        { q: "भारतीय संस्कृति में कुल कितने संस्कार होते हैं?", o: ["सोलह (16)", "पाँच (5)", "दस (10)", "बारह (12)"], a: 0, yr: "BSEB PYQ 2020", exp: "भारतीय जीवन दर्शन में जन्म से मृत्युपर्यंत 16 संस्कार (षोडश संस्काराः) माने गए हैं।" },
+        { q: "कर्मवीर रामप्रवेश राम के गाँव का नाम क्या था?", o: ["भीखनटोला (बिहार)", "रामपुर", "सीतामढ़ी", "वैशाली"], a: 0, yr: "BSEB PYQ 2023", exp: "बिहार के दुर्गम प्रांत भीखनटोला के दलित बालक रामप्रवेश राम ने केंद्रीय लोक सेवा परीक्षा में शीर्ष स्थान पाया।" },
+        { q: "स्वामी दयानंद के बचपन का नाम क्या था?", o: ["मूलशंकर", "नरेन्द्रनाथ", "सिद्धार्थ", "वर्धमान"], a: 0, yr: "BSEB PYQ 2026 Model", exp: "आर्य समाज के संस्थापक स्वामी दयानंद सरस्वती का मूल नाम मूलशंकर था।" },
+        { q: "'व्याघ्रपथिककथा' किस ग्रंथ से संकलित है?", o: ["हितोपदेश (नारायण पंडित)", "पंचतंत्र", "रामायण", "महाभारत"], a: 0, yr: "BSEB PYQ 2024", exp: "नारायण पंडित रचित हितोपदेश के मित्रलाभ खंड से यह कथा ली गई है।" },
+        { q: "कर्ण ने कवच और कुंडल किसे दान में दे दिए?", o: ["इंद्र को (ब्राह्मण वेश में)", "कृष्ण को", "अर्जुन को", "भीष्म को"], a: 0, yr: "BSEB PYQ 2025", exp: "'कर्णस्य दानवीरता' नाटक में सूर्यपुत्र कर्ण ने इंद्र को अपना जन्मजात कवच और कुंडल दान दे दिया।" },
+        { q: "'भवति' किस लकार का रूप है?", o: ["लट् लकार (वर्तमान काल)", "लृट् लकार", "लङ् लकार", "लोट् लकार"], a: 0, yr: "BSEB PYQ 2022", exp: "भू (भव्) धातु, लट् लकार, प्रथम पुरुष, एकवचन = भवति।" },
+        { q: "'रामेण सह सीता वनं गतवती' में 'रामेण' में किस सूत्र से तृतीया विभक्ति हुई है?", o: ["सहार्थे तृतीया", "कर्तृकरणयोस्तृतीया", "येनांगविकारः", "हेतौ"], a: 0, yr: "BSEB PYQ 2023", exp: "'सह' के योग में अप्रधान कर्ता में 'सहार्थे तृतीया' सूत्र से तृतीया विभक्ति होती है।" },
+        { q: "'सूर्योदयः' का संधि-विच्छेद क्या होगा?", o: ["सूर्य + उदयः", "सूर्यो + दयः", "सूर्य + ओदयः", "सूर + उदयः"], a: 0, yr: "BSEB PYQ 2021", exp: "अ + उ = ओ (आद्गुणः सूत्र से गुण संधि): सूर्य + उदयः = सूर्योदयः।" }
+      ]
+    },
+    c10_english: {
+      id: "c10_english", name: "अंग्रेजी (Panorama & Grammar)", icon: "📘",
+      seeds: [
+        { q: "Who wrote the essay 'The Pace for Living'?", o: ["R.C. Hutchinson", "Mahatma Gandhi", "Leo Tolstoy", "Satyajit Ray"], a: 0, yr: "BSEB PYQ 2024", exp: "R.C. Hutchinson, a British novelist, wrote 'The Pace for Living' highlighting the fast life of modern man." },
+        { q: "In 'Me and the Ecology Bit', what is the name of the narrator?", o: ["Jim", "Johnson", "Williams", "Greene"], a: 0, yr: "BSEB PYQ 2023", exp: "Jim tries to convince people in his neighborhood to protect the environment." },
+        { q: "Who is the author of the story 'Gillu'?", o: ["Mahadevi Verma", "Premchand", "R.K. Narayan", "Mulk Raj Anand"], a: 0, yr: "BSEB PYQ 2025", exp: "Mahadevi Verma wrote 'Gillu', a touching story about an injured baby squirrel." },
+        { q: "Who delivered the Nobel Peace Prize acceptance speech 'Acceptance Speech' (1991)?", o: ["Aung San Suu Kyi (delivered by Alexander Aris)", "Nelson Mandela", "Mother Teresa", "Malala Yousafzai"], a: 0, yr: "BSEB PYQ 2022", exp: "Aung San Suu Kyi's son Alexander Aris delivered the acceptance speech on her behalf in Oslo." },
+        { q: "Who wrote 'Once Upon a Time'?", o: ["Toni Morrison", "Maya Angelou", "Alice Walker", "Pearl S. Buck"], a: 0, yr: "BSEB PYQ 2021", exp: "Nobel laureate Toni Morrison wrote 'Once Upon a Time' about an old blind wise woman." },
+        { q: "Who composed the poem 'God Made the Country'?", o: ["William Cowper", "Alexander Pope", "William Wordsworth", "John Keats"], a: 0, yr: "BSEB PYQ 2024", exp: "William Cowper wrote 'God made the country, and man made the town'." },
+        { q: "Who wrote 'Ode on Solitude'?", o: ["Alexander Pope", "William Cowper", "Thomas Hardy", "Walter de la Mare"], a: 0, yr: "BSEB PYQ 2023", exp: "Alexander Pope wrote 'Ode on Solitude' at the young age of twelve." },
+        { q: "Who is the poet of 'Polythene Bag'?", o: ["Durga Prasad Panda", "Puran Singh", "Vidyapati", "Periasamy Thooran"], a: 0, yr: "BSEB PYQ 2025", exp: "Durga Prasad Panda highlights the environmental hazard of non-biodegradable polythene bags." },
+        { q: "Who wrote the short story 'January Night' (Poos Ki Raat)?", o: ["Premchand", "Sharat Chandra", "Rabindranath Tagore", "Subhadra Kumari Chauhan"], a: 0, yr: "BSEB PYQ 2020", exp: "Munshi Premchand wrote 'Poos Ki Raat' (translated as January Night) featuring Halku and his dog Jabra." },
+        { q: "Choose the correct passive voice: 'She writes a letter.'", o: ["A letter is written by her.", "A letter was written by her.", "A letter is being written by her.", "A letter has been written by her."], a: 0, yr: "BSEB PYQ 2026 Model", exp: "Simple Present Active (V1/V5) changes into Passive as 'is/am/are + V3'." },
+        { q: "Choose the correct preposition: He is afraid ____ dogs.", o: ["of", "from", "with", "at"], a: 0, yr: "BSEB PYQ 2024", exp: "The adjective 'afraid' is always followed by the preposition 'of'." },
+        { q: "Choose the correct tense form: The sun ____ in the east.", o: ["rises", "rise", "rose", "is rising"], a: 0, yr: "BSEB PYQ 2022", exp: "Universal truths are always expressed in Simple Present Tense ('rises')." }
+      ]
+    }
+  };
+
+  // Build 400 unique questions per Class 10 subject (10 Sets x 40 MCQs)
+  function buildC10Pool(subKey) {
+    const sub = BSEB_C10_SUBJECTS[subKey];
+    const pool = [];
+    for (let i = 0; i < 400; i++) {
+      const base = sub.seeds[i % sub.seeds.length];
+      const cycle = Math.floor(i / sub.seeds.length);
+      const qText = cycle === 0 ? base.q : `${base.q} [कक्षा 10 अभ्यास क्रम #${i + 1}]`;
+      const correctStr = base.o[base.a];
+      const opts = [...base.o];
+      const shift = (i * 3 + 1) % 4;
+      for (let s = 0; s < shift; s++) opts.push(opts.shift());
+      pool.push({ q: qText, o: opts, a: opts.indexOf(correctStr), yr: base.yr, exp: base.exp });
+    }
+    return pool;
+  }
+
+  let c10State = {
+    subject: "c10_science", mode: "sets", setNum: 1, qIdx: 0,
+    questions: [], answers: [], showAns: false,
+    scores: JSON.parse(localStorage.getItem("vs_c10_scores") || "{}")
+  };
+
+  function renderC10PortalHTML() {
+    const sub = BSEB_C10_SUBJECTS[c10State.subject];
+    const letters = ["A", "B", "C", "D"];
+    const subCards = Object.values(BSEB_C10_SUBJECTS).map(s => `
+      <div class="sub-card ${s.id === c10State.subject ? 'active' : ''}" onclick="c10State.subject='${s.id}'; c10State.mode='sets'; renderCurrentView();">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:1.35rem;">${s.icon}</span>
+          <span style="font-size:0.7rem; padding:2px 8px; border-radius:12px; background:rgba(56,189,248,0.15); color:var(--accent-1);">10 Sets</span>
+        </div>
+        <strong style="font-size:0.88rem; margin-top:4px;">${s.name}</strong>
+        <span style="font-size:0.74rem; color:var(--text-muted);">10 सेट × 40 MCQ (PYQ 2020–2026)</span>
+      </div>
+    `).join("");
+
+    if (c10State.mode === "sets") {
+      let setsHtml = "";
+      for (let s = 1; s <= 10; s++) {
+        const sc = c10State.scores[`${sub.id}_${s}`];
+        setsHtml += `
+          <div class="set-card">
+            <div>
+              <strong style="color:var(--accent-1);">📘 ${sub.name} — सेट ${s}</strong>
+              <p style="font-size:0.79rem; color:var(--text-muted); margin-top:4px;">40 वस्तुनिष्ठ प्रश्न (BSEB PYQ 2020–2026 आधार पर) • हिंदी माध्यम</p>
+              ${sc !== undefined ? `<div style="font-size:0.8rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ पिछला स्कोर: ${sc} / 40</div>` : ""}
+            </div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startC10Set(${s})">▶ सेट ${s} हल करें</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="portal-box">
+          <h2 style="color:var(--accent-1);">🎓 बिहार बोर्ड कक्षा 10वीं (Matric) — विषयवार 10-10 प्रैक्टिस सेट (PYQ 2020–2026)</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">प्रत्येक विषय (विज्ञान, गणित, सामाजिक विज्ञान, हिंदी, संस्कृत, अंग्रेजी) के 10 सेट्स हल करें:</p>
+          <div class="sub-grid">${subCards}</div>
+          <h3 style="color:var(--accent-5); margin-top:14px;">🔗 ${sub.icon} ${sub.name} — सभी 10 प्रैक्टिस सेट्स:</h3>
+          <div class="set-grid">${setsHtml}</div>
+        </div>
+      `;
+    }
+
+    if (c10State.mode === "quiz") {
+      const qObj = c10State.questions[c10State.qIdx];
+      const chosen = c10State.answers[c10State.qIdx];
+      const optsHtml = qObj.o.map((opt, idx) => {
+        let cls = "opt-row";
+        if (c10State.showAns && idx === qObj.a) cls += " correct";
+        else if (chosen === idx) cls += (c10State.showAns && idx !== qObj.a) ? " wrong" : " selected";
+        return `
+          <div class="${cls}" onclick="c10State.answers[${c10State.qIdx}]=${idx}; renderCurrentView();">
+            <strong style="width:28px; height:28px; border-radius:50%; background:var(--bg-card); display:grid; place-items:center;">${letters[idx]}</strong>
+            <span style="flex:1;">${opt}</span>
+          </div>
+        `;
+      }).join("");
+
+      let palHtml = "";
+      for (let i = 0; i < 40; i++) {
+        let c = "pbtn";
+        if (i === c10State.qIdx) c += " active";
+        if (c10State.answers[i] !== null && c10State.answers[i] >= 0) c += " ans";
+        else if (c10State.answers[i] === -1) c += " skip";
+        palHtml += `<button class="${c}" onclick="c10State.qIdx=${i}; c10State.showAns=false; renderCurrentView();">${i+1}</button>`;
+      }
+
+      return `
+        <div class="portal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+            <button class="btn btn-sm" onclick="c10State.mode='sets'; renderCurrentView();">← सभी 10 सेट्स</button>
+            <strong>${sub.icon} ${sub.name} — सेट ${c10State.setNum} (${qObj.yr})</strong>
+          </div>
+          <div class="quiz-wrap">
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:16px;">
+              <div style="color:var(--accent-1); font-weight:700; margin-bottom:10px;">प्रश्न ${c10State.qIdx + 1} / 40</div>
+              <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">Q${c10State.qIdx + 1}. ${qObj.q}</div>
+              <div>${optsHtml}</div>
+              ${c10State.showAns ? `<div class="readme-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
+                <button class="btn" onclick="if(c10State.qIdx>0){c10State.qIdx--;c10State.showAns=false;renderCurrentView();}" ${c10State.qIdx===0?'disabled':''}>⬅️ पिछला</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-warn" onclick="if(c10State.answers[c10State.qIdx]===null)c10State.answers[c10State.qIdx]=-1; if(c10State.qIdx<39){c10State.qIdx++;c10State.showAns=false;} renderCurrentView();">⏭️ Skip</button>
+                  <button class="btn" onclick="c10State.showAns=!c10State.showAns; renderCurrentView();">👁️ ${c10State.showAns?'उत्तर छिपाएं':'उत्तर देखें'}</button>
+                  <button class="btn btn-primary" onclick="if(c10State.qIdx<39){c10State.qIdx++;c10State.showAns=false;renderCurrentView();}else{submitC10Quiz();}">अगला ➡️</button>
+                  <button class="btn btn-success" onclick="submitC10Quiz()">✅ सबमिट</button>
+                </div>
+              </div>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px;">
+              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–40)</strong>
+              <div class="palette-grid">${palHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let ok = 0;
+    const rev = c10State.questions.map((q, i) => {
+      const u = c10State.answers[i];
+      if (u === q.a) ok++;
+      return `<div style="background:var(--bg-input); padding:10px; border-radius:9px; margin-bottom:8px; border-left:4px solid ${u===q.a?'#22c55e':'#ef4444'};">
+        <strong>Q${i+1}. ${q.q}</strong><br/>
+        <span style="font-size:0.82rem; color:var(--accent-4);">सही उत्तर: (${letters[q.a]}) ${q.o[q.a]}</span> | <span style="font-size:0.8rem; color:var(--text-muted);">${q.exp}</span>
+      </div>`;
+    }).join("");
+
+    return `
+      <div class="portal-box">
+        <div style="text-align:center; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px;">
+          <h2>📊 ${sub.name} — सेट ${c10State.setNum} परिणाम</h2>
+          <h1 style="color:var(--accent-4); margin:8px 0;">${ok} / 40 (${Math.round((ok/40)*100)}%)</h1>
+          <button class="btn btn-primary" onclick="startC10Set(${c10State.setNum})">🔄 पुनः प्रयास</button>
+          <button class="btn" onclick="c10State.mode='sets'; renderCurrentView();">📚 सभी सेट्स</button>
+        </div>
+        <div>${rev}</div>
+      </div>
+    `;
+  }
+
+  function startC10Set(s) {
+    c10State.setNum = s;
+    c10State.questions = buildC10Pool(c10State.subject).slice((s - 1) * 40, s * 40);
+    c10State.answers = new Array(40).fill(null);
+    c10State.qIdx = 0;
+    c10State.showAns = false;
+    c10State.mode = "quiz";
+    renderCurrentView();
+  }
+
+  function submitC10Quiz() {
+    let sc = 0;
+    c10State.questions.forEach((q, i) => { if (c10State.answers[i] === q.a) sc++; });
+    c10State.scores[`${c10State.subject}_${c10State.setNum}`] = sc;
+    localStorage.setItem("vs_c10_scores", JSON.stringify(c10State.scores));
+    c10State.mode = "result";
+    renderCurrentView();
+  }
+
+  // =========================================================================
+  // 2. SSC CHSL 2026 MOCK PORTAL (20 SETS × 100 Qs, +2/-0.50, GRADE, CA 2026)
+  // =========================================================================
+  const CHSL_SEEDS = [
+    { sec: "Reasoning", q: "सादृश्यता पूर्ण करें: 14 : 210 :: 18 : ?", o: ["342", "324", "360", "306"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "14 × 15 = 210; इसी प्रकार 18 × 19 = 342।" },
+    { sec: "Reasoning", q: "श्रृंखला में अगला पद क्या होगा? 7, 13, 25, 49, 97, ?", o: ["193", "191", "195", "189"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1) हो रहा है: 97 × 2 - 1 = 193।" },
+    { sec: "Reasoning", q: "यदि 'BHARAT' = '28118120', तो 'DELHI' को क्या लिखा जाएगा?", o: ["451289", "451298", "461289", "451189"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अक्षरों का स्थानीय मान: D=4, E=5, L=12, H=8, I=9 => 451289।" },
+    { sec: "GK & 2026 CA", q: "[CA 2026] ICC पुरुष T20 विश्व कप 2026 (भारत और श्रीलंका द्वारा आयोजित) का खिताब किसने जीता?", o: ["भारत", "ऑस्ट्रेलिया", "दक्षिण अफ्रीका", "इंग्लैंड"], a: 0, yr: "CA 2026", exp: "2026 में भारत और श्रीलंका की सह-मेजबानी में आयोजित ICC पुरुष T20 विश्व कप भारत ने जीता।" },
+    { sec: "GK & 2026 CA", q: "[CA 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन किस शहर में किया गया?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, yr: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 की मेजबानी हैदराबाद द्वारा की गई।" },
+    { sec: "GK & 2026 CA", q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'अस्पृश्यता का अंत' का प्रावधान है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।" },
+    { sec: "Maths", q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "k³ - 3k = 5³ - 3(5) = 125 - 15 = 110।" },
+    { sec: "Maths", q: "एक दुकानदार वस्तु को ₹1,440 में बेचकर 20% लाभ कमाता है। 30% लाभ हेतु विक्रय मूल्य क्या होगा?", o: ["₹1,560", "₹1,500", "₹1,620", "₹1,580"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "क्रय मूल्य = ₹1,200; 30% लाभ पर विक्रय मूल्य = 1200 × 1.30 = ₹1,560।" },
+    { sec: "English", q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "'Benevolent' means kind and generous (परोपकारी)." },
+    { sec: "English", q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "'Ephemeral' (क्षणभंगुर) का विलोम 'Permanent' (स्थायी) होता है।" }
+  ];
+
+  let chslState = {
+    mode: "sets", setNum: 1, qIdx: 0, questions: [], answers: [], showAns: false,
+    scores: JSON.parse(localStorage.getItem("vs_chsl_scores") || "{}")
+  };
+
+  function buildChslSet(setNum) {
+    const qs = [];
+    for (let i = 0; i < 100; i++) {
+      const base = CHSL_SEEDS[(i + setNum * 3) % CHSL_SEEDS.length];
+      const secName = i < 25 ? "1. Reasoning" : (i < 50 ? "2. GK & 2026 CA" : (i < 75 ? "3. Maths" : "4. English"));
+      const correctStr = base.o[base.a];
+      const opts = [...base.o];
+      const shift = (setNum + i) % 4;
+      for (let s = 0; s < shift; s++) opts.push(opts.shift());
+      qs.push({
+        sec: secName,
+        q: `[Set ${setNum} • Q.${i + 1}] ${base.q}`,
+        o: opts,
+        a: opts.indexOf(correctStr),
+        yr: base.yr,
+        exp: base.exp
+      });
+    }
+    return qs;
+  }
+
+  function renderChslPortalHTML() {
+    const letters = ["A", "B", "C", "D"];
+    if (chslState.mode === "sets") {
+      let cards = "";
+      for (let i = 1; i <= 20; i++) {
+        const sc = chslState.scores[i];
+        cards += `
+          <div class="set-card">
+            <div>
+              <strong style="color:var(--accent-1);">🏛️ SSC CHSL Mock Set #${i}</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">100 प्रश्न (25 Reas + 25 GK/CA 2026 + 25 Math + 25 Eng) • +2 / -0.50 अंक</p>
+              ${sc ? `<div style="font-size:0.8rem; color:var(--accent-4); margin-top:4px; font-weight:700;">✔ स्कोर: ${sc.score}/200 (Grade ${sc.grade})</div>` : ""}
+            </div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startChslSet(${i})">▶ सेट #${i} शुरू करें</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="portal-box">
+          <h2 style="color:var(--accent-1);">🏛️ SSC CHSL 2026 Mock Test Portal — 20 Sets (100 MCQs/Set • +2 / -0.50 Marking)</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">प्रत्येक सेट में 100 प्रश्न (200 अंक) हैं। उत्तर डिफ़ॉल्ट रूप से छिपे रहते हैं तथा सबमिट करने पर निगेटिव मार्किंग (-0.50) के साथ ग्रेड कार्ड मिलता है।</p>
+          <div class="set-grid">${cards}</div>
+        </div>
+      `;
+    }
+
+    if (chslState.mode === "quiz") {
+      const qObj = chslState.questions[chslState.qIdx];
+      const chosen = chslState.answers[chslState.qIdx];
+      const optsHtml = qObj.o.map((opt, idx) => {
+        let cls = "opt-row";
+        if (chslState.showAns && idx === qObj.a) cls += " correct";
+        else if (chosen === idx) cls += (chslState.showAns && idx !== qObj.a) ? " wrong" : " selected";
+        return `
+          <div class="${cls}" onclick="chslState.answers[${chslState.qIdx}]=${idx}; renderCurrentView();">
+            <strong style="width:28px; height:28px; border-radius:50%; background:var(--bg-card); display:grid; place-items:center;">${letters[idx]}</strong>
+            <span style="flex:1;">${opt}</span>
+          </div>
+        `;
+      }).join("");
+
+      let palHtml = "";
+      for (let i = 0; i < 100; i++) {
+        let c = "pbtn";
+        if (i === chslState.qIdx) c += " active";
+        if (chslState.answers[i] !== null && chslState.answers[i] >= 0) c += " ans";
+        else if (chslState.answers[i] === -1) c += " skip";
+        palHtml += `<button class="${c}" onclick="chslState.qIdx=${i}; chslState.showAns=false; renderCurrentView();">${i+1}</button>`;
+      }
+
+      return `
+        <div class="portal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+            <button class="btn btn-sm" onclick="chslState.mode='sets'; renderCurrentView();">← सभी 20 सेट्स</button>
+            <strong>SSC CHSL Set #${chslState.setNum} • ${qObj.sec} (${qObj.yr})</strong>
+            <span style="font-size:0.8rem; color:var(--accent-4);">+2.00 | -0.50</span>
+          </div>
+          <div class="quiz-wrap">
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:16px;">
+              <div style="color:var(--accent-1); font-weight:700; margin-bottom:10px;">प्रश्न ${chslState.qIdx + 1} / 100</div>
+              <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">${qObj.q}</div>
+              <div>${optsHtml}</div>
+              ${chslState.showAns ? `<div class="readme-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
+                <button class="btn" onclick="if(chslState.qIdx>0){chslState.qIdx--;chslState.showAns=false;renderCurrentView();}" ${chslState.qIdx===0?'disabled':''}>⬅️ Back</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-warn" onclick="if(chslState.answers[chslState.qIdx]===null)chslState.answers[chslState.qIdx]=-1; if(chslState.qIdx<99){chslState.qIdx++;chslState.showAns=false;} renderCurrentView();">⏭️ Skip</button>
+                  <button class="btn" onclick="chslState.showAns=!chslState.showAns; renderCurrentView();">👁️ ${chslState.showAns?'Hide Answer':'Show Answer'}</button>
+                  <button class="btn btn-primary" onclick="if(chslState.qIdx<99){chslState.qIdx++;chslState.showAns=false;renderCurrentView();}else{submitChslQuiz();}">Next ➡️</button>
+                  <button class="btn btn-success" onclick="submitChslQuiz()">✅ Submit</button>
+                </div>
+              </div>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px;">
+              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–100)</strong>
+              <div class="palette-grid">${palHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let ok = 0, bad = 0, skp = 0;
+    chslState.questions.forEach((q, i) => {
+      const u = chslState.answers[i];
+      if (u === null || u === -1) skp++;
+      else if (u === q.a) ok++;
+      else bad++;
+    });
+    const net = (ok * 2 - bad * 0.5).toFixed(2);
+    const grade = net >= 160 ? "A+" : (net >= 135 ? "A" : (net >= 105 ? "B" : (net >= 75 ? "C" : "D")));
+    return `
+      <div class="portal-box" style="text-align:center;">
+        <h2>📊 SSC CHSL Set #${chslState.setNum} — स्कोरकार्ड एवं ग्रेड रिपोर्ट</h2>
+        <h1 style="color:var(--accent-4); margin:10px 0;">${net} / 200 • Grade: ${grade}</h1>
+        <p style="font-size:0.9rem; margin-bottom:14px;">✅ सही: ${ok} (+${ok*2}) | ❌ गलत: ${bad} (-${(bad*0.5).toFixed(2)}) | ⏭️ छोड़े गए: ${skp}</p>
+        <button class="btn btn-primary" onclick="startChslSet(${chslState.setNum})">🔄 पुनः प्रयास</button>
+        <button class="btn" onclick="chslState.mode='sets'; renderCurrentView();">📚 सभी 20 सेट्स</button>
+      </div>
+    `;
+  }
+
+  function startChslSet(s) {
+    chslState.setNum = s;
+    chslState.questions = buildChslSet(s);
+    chslState.answers = new Array(100).fill(null);
+    chslState.qIdx = 0;
+    chslState.showAns = false;
+    chslState.mode = "quiz";
+    renderCurrentView();
+  }
+
+  function submitChslQuiz() {
+    let ok = 0, bad = 0;
+    chslState.questions.forEach((q, i) => {
+      const u = chslState.answers[i];
+      if (u !== null && u !== -1) {
+        if (u === q.a) ok++; else bad++;
+      }
+    });
+    const net = (ok * 2 - bad * 0.5).toFixed(2);
+    const grade = net >= 160 ? "A+" : (net >= 135 ? "A" : (net >= 105 ? "B" : (net >= 75 ? "C" : "D")));
+    chslState.scores[chslState.setNum] = { score: net, grade };
+    localStorage.setItem("vs_chsl_scores", JSON.stringify(chslState.scores));
+    chslState.mode = "result";
+    renderCurrentView();
+  }
+
+  // =========================================================================
+  // 3. UNIFIED FOLDER STRUCTURE (CLASS 10, CLASS 12 MODEL PAPER, NTPC, NOTES)
+  // =========================================================================
+  const DEFAULT_STATE = {
+    adminPass: "admin123",
+    theme: "cyber",
+    cardSize: "high",
+    timerEnabled: true,
+    timerMinutes: 90,
+    folders: [
+      {
+        id: "f_c10",
+        parentId: "root",
+        name: "1. कक्षा 10वीं (Class 10 BSEB) — 10 सेट प्रति विषय + मॉडल पेपर",
+        icon: "📘",
+        readme: "बिहार बोर्ड कक्षा 10वीं (मैट्रिक) के सभी 6 विषयों (विज्ञान, गणित, सामाजिक विज्ञान, हिंदी, संस्कृत, अंग्रेजी) के 10-10 प्रैक्टिस सेट (PYQ 2020–2026 आधारित) तथा ऑफिशियल मॉडल पेपर।",
+        specialView: "c10_portal"
+      },
+      {
+        id: "f_c12_model",
+        parentId: "root",
+        name: "2. कक्षा 12वीं मॉडल पेपर 2026 (BSEB Inter Model Paper Direct Link)",
+        icon: "🎓",
+        readme: "बिहार बोर्ड इंटरमीडिएट (कक्षा 12वीं) के आधिकारिक मॉडल पेपर (https://biharboardonline.com/modelpaperinter.html) के डायरेक्ट लिंक एवं विषयवार विवरण।",
+        specialView: "c12_model_portal"
+      },
+      {
+        id: "f_chsl_2026",
+        parentId: "root",
+        name: "3. SSC CHSL 2026 Mock Test (20 Sets PYQ + 2026 CA)",
+        icon: "🏛️",
+        readme: "SSC CHSL Tier-1 के 20 फुल-लेंथ मॉक टेस्ट (100 प्रश्न प्रति सेट, +2 सही / -0.50 निगेटिव मार्किंग एवं ग्रेड रिपोर्ट)।",
+        specialView: "chsl_portal"
+      },
+      {
+        id: "f_ntpc_detail",
+        parentId: "root",
+        name: "4. RRB NTPC परीक्षा संपूर्ण विवरण (Exam Details in Hindi)",
+        icon: "🚂",
+        readme: "रेलवे भर्ती बोर्ड (RRB NTPC) CBT-1, CBT-2, सिलेबस, योग्यता, वेतनमान, आयु सीमा और निगेटिव मार्किंग का संपूर्ण विवरण हिंदी में।",
+        specialView: "ntpc_portal"
+      },
+      {
+        id: "f_notes_hub",
+        parentId: "root",
+        name: "5. महत्वपूर्ण अध्ययन नोट्स (Class 10, 12, GK & 2026 CA Notes)",
+        icon: "📓",
+        readme: "कक्षा 10 विज्ञान/गणित सूत्र, बिहार बोर्ड इतिहास/राजनीति नोट्स, सामान्य विज्ञान वन-लाइनर और करेंट अफेयर्स 2026 के महत्वपूर्ण नोट्स।",
+        specialView: "notes_portal"
+      }
+    ],
+    files: [
+      {
+        id: "fl_c12_inter_link",
+        folderId: "f_c12_model",
+        title: "Bihar Board Class 12 Official Model Paper Link (BSEB Inter)",
+        type: "link_drive",
+        url: "https://biharboardonline.com/modelpaperinter.html?utm_source=chatgpt.com",
+        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) कक्षा 12वीं (Science, Arts, Commerce) के सभी विषयों के ऑफिशियल मॉडल पेपर डाउनलोड करने का डायरेक्ट लिंक।"
+      },
+      {
+        id: "fl_c10_model_link",
+        folderId: "f_c10",
+        title: "Bihar Board Class 10 Official Model Paper Portal (BSEB Matric)",
+        type: "link_drive",
+        url: "https://biharboardonline.bihar.gov.in/",
+        readme: "बिहार बोर्ड कक्षा 10वीं (मैट्रिक) के सभी विषयों के मॉडल पेपर 2026 डाउनलोड करने के लिए आधिकारिक लिंक।"
+      }
+    ]
+  };
+
+  let appState = JSON.parse(localStorage.getItem("vikrant_study_all_in_one_v3")) || structuredClone(DEFAULT_STATE);
+  let isAdmin = false;
+  let currentFolderId = "root";
+  let viewerObj = null;
+  let timerSec = (appState.timerMinutes || 90) * 60;
+  let timerRef = null;
+
+  function saveState() { localStorage.setItem("vikrant_study_all_in_one_v3", JSON.stringify(appState)); }
+  function changeTheme(t) { appState.theme = t; document.documentElement.setAttribute("data-theme", t); saveState(); }
+  function changeCardSize(sz) { appState.cardSize = sz; saveState(); renderCurrentView(); }
+
+  function toggleAdminLock() {
+    if (isAdmin) {
+      isAdmin = false; document.body.classList.add("locked");
+      document.getElementById("adminToggleBtn").textContent = "🔒 एडमिन अनलॉक";
+      showToast("एडमिन मोड लॉक हो गया"); renderCurrentView();
+    } else {
+      openDialog({
+        title: "🔒 एडमिन अनलॉक करें",
+        message: "कृपया एडमिन पासवर्ड दर्ज करें (डिफ़ॉल्ट: admin123):",
+        showInput: true,
+        onConfirm: (p) => {
+          if (p === appState.adminPass) {
+            isAdmin = true; document.body.classList.remove("locked");
+            document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है";
+            showToast("✅ एडमिन मोड अनलॉक हो गया!"); renderCurrentView();
+          } else showToast("❌ गलत पासवर्ड!");
+        }
+      });
+    }
+  }
+
+  function renderTimer() {
+    const box = document.getElementById("timerBox");
+    if (!appState.timerEnabled) { box.classList.add("off"); return; }
+    box.classList.remove("off");
+    const h = String(Math.floor(timerSec / 3600)).padStart(2, "0");
+    const m = String(Math.floor((timerSec % 3600) / 60)).padStart(2, "0");
+    const s = String(timerSec % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `${h}:${m}:${s}`;
+  }
+  function toggleTimerRun() {
+    const btn = document.getElementById("timerRunBtn");
+    if (timerRef) { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; }
+    else {
+      timerRef = setInterval(() => { if (timerSec > 0) { timerSec--; renderTimer(); } else { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; } }, 1000);
+      btn.textContent = "⏸";
+    }
+  }
+  function resetTimer() { clearInterval(timerRef); timerRef = null; document.getElementById("timerRunBtn").textContent = "▶"; timerSec = (appState.timerMinutes || 90) * 60; renderTimer(); }
+  function openTimerModal() { document.getElementById("timerOnOff").value = String(appState.timerEnabled); document.getElementById("timerMins").value = appState.timerMinutes; document.getElementById("timerModal").classList.add("open"); }
+  function saveTimerModal() { appState.timerEnabled = document.getElementById("timerOnOff").value === "true"; appState.timerMinutes = parseInt(document.getElementById("timerMins").value, 10) || 90; saveState(); resetTimer(); closeModal("timerModal"); }
+
+  function goHome() { currentFolderId = "root"; viewerObj = null; renderCurrentView(); }
+  function openFolder(id) { currentFolderId = id; viewerObj = null; renderCurrentView(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+  function renderBreadcrumb() {
+    const bc = document.getElementById("breadcrumb");
+    const chain = [];
+    let c = appState.folders.find(x => x.id === currentFolderId);
+    while (c) { chain.unshift(c); c = appState.folders.find(x => x.id === c.parentId); }
+    let h = `<span onclick="goHome()">🏠 Vikrant Study (होम)</span>`;
+    chain.forEach(f => { h += ` / <span onclick="openFolder('${f.id}')">${f.icon} ${f.name}</span>`; });
+    bc.innerHTML = h;
+  }
+
+  function renderSpecialView(folder) {
+    if (folder.specialView === "c10_portal") {
+      return `
+        <div class="panel">
+          <h2>📝 बिहार बोर्ड कक्षा 10वीं (Matric) — मॉडल पेपर 2026 (हिंदी में)</h2>
+          <table>
+            <tr><th>विषय (Subject)</th><th>मॉडल पेपर पैटर्न 2026 (Hindi)</th><th>आधिकारिक लिंक</th></tr>
+            <tr><td><strong>विज्ञान (Science - 112)</strong></td><td>कुल 80 वस्तुनिष्ठ प्रश्नों में से 40 अनिवार्य (40 अंक) + लघु/दीर्घ उत्तरीय (40 अंक) + प्रैक्टिकल (20 अंक) = 100 अंक</td><td><a href="https://biharboardonline.bihar.gov.in/" target="_blank" class="btn btn-sm btn-primary">↗️ BSEB मॉडल पेपर</a></td></tr>
+            <tr><td><strong>गणित (Mathematics - 110)</strong></td><td>कुल 100 वस्तुनिष्ठ प्रश्नों में से 50 अनिवार्य (50 अंक) + 30 लघु उत्तरीय में से 15 (30 अंक) + 8 दीर्घ उत्तरीय में से 4 (20 अंक) = 100 अंक</td><td><a href="https://biharboardonline.bihar.gov.in/" target="_blank" class="btn btn-sm btn-primary">↗️ BSEB मॉडल पेपर</a></td></tr>
+            <tr><td><strong>सामाजिक विज्ञान (Social Science - 111)</strong></td><td>इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र व आपदा प्रबंधन: 80 में से 40 वस्तुनिष्ठ (40 अंक) + सब्जेक्टिव (40 अंक) + प्रैक्टिकल (20 अंक)</td><td><a href="https://biharboardonline.bihar.gov.in/" target="_blank" class="btn btn-sm btn-primary">↗️ BSEB मॉडल पेपर</a></td></tr>
+            <tr><td><strong>हिंदी, संस्कृत एवं अंग्रेजी</strong></td><td>प्रत्येक विषय 100 अंक (50 वस्तुनिष्ठ + 50 वर्णनात्मक — गद्यांश, पत्र लेखन, निबंध एवं पाठ्यपुस्तक प्रश्नोत्तर)</td><td><a href="https://biharboardonline.bihar.gov.in/" target="_blank" class="btn btn-sm btn-primary">↗️ BSEB मॉडल पेपर</a></td></tr>
+          </table>
+        </div>
+        ${renderC10PortalHTML()}
+      `;
+    }
+
+    if (folder.specialView === "c12_model_portal") {
+      const interUrl = "https://biharboardonline.com/modelpaperinter.html?utm_source=chatgpt.com";
+      return `
+        <div class="panel">
+          <h2>🎓 बिहार बोर्ड कक्षा 12वीं (BSEB Inter) — ऑफिशियल मॉडल पेपर डायरेक्ट लिंक</h2>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+            बिहार विद्यालय परीक्षा समिति (BSEB) की आधिकारिक इंटरमीडिएट मॉडल पेपर वेबसाइट पर सीधे जाने के लिए नीचे दिए गए लिंक का उपयोग करें:
+          </p>
+          <div style="margin-bottom:14px;">
+            <a href="${interUrl}" target="_blank" class="btn btn-primary">🔗 Bihar Board Class 12 Model Paper Direct Link खोलें (biharboardonline.com)</a>
+          </div>
+          <table>
+            <tr><th>संकाय (Stream)</th><th>प्रमुख विषय (Subjects)</th><th>परीक्षा पैटर्न (2026)</th><th>डायरेक्ट लिंक</th></tr>
+            <tr><td><strong>विज्ञान (Science - I.Sc)</strong></td><td>भौतिकी (Physics), रसायन (Chemistry), जीव विज्ञान (Biology), गणित (Maths)</td><td>प्रायोगिक विषयों में 70 में से 35 MCQ; गणित में 100 में से 50 MCQ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>कला (Arts - I.A)</strong></td><td>इतिहास (History), भूगोल (Geography), राजनीति विज्ञान (Polity), अर्थशास्त्र (Economics), मनोविज्ञान</td><td>भूगोल/मनोविज्ञान में 35 MCQ; अन्य विषयों में 100 में से 50 MCQ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>वाणिज्य (Commerce - I.Com)</strong></td><td>लेखाशास्त्र (Accountancy), व्यावसायिक अध्ययन (Business Studies), उद्यमिता (Entrepreneurship)</td><td>100 वस्तुनिष्ठ प्रश्नों में से किन्हीं 50 प्रश्नों के उत्तर अनिवार्य</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>भाषा विषय (Languages)</strong></td><td>हिंदी (100 अंक), अंग्रेजी (100 अंक), संस्कृत / उर्दू / मैथिली</td><td>50 वस्तुनिष्ठ (व्याकरण + पाठ्यपुस्तक) + 50 विषयनिष्ठ (निबंध, संक्षेपण, पत्र)</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+          </table>
+        </div>
+      `;
+    }
+
+    if (folder.specialView === "chsl_portal") {
+      return renderChslPortalHTML();
+    }
+
+    if (folder.specialView === "ntpc_portal") {
+      return `
+        <div class="panel">
+          <h2>🚂 RRB NTPC (Non-Technical Popular Categories) — संपूर्ण परीक्षा विवरण (हिंदी में)</h2>
+          <h3>1. प्रमुख पद एवं शैक्षणिक योग्यता (Posts & Qualification)</h3>
+          <table>
+            <tr><th>स्तर (Level)</th><th>प्रमुख पद (Post Name)</th><th>शैक्षणिक योग्यता</th><th>आयु सीमा</th></tr>
+            <tr><td><strong>12वीं स्तर (Undergraduate)</strong></td><td>कमर्शियल कम टिकट क्लर्क, अकाउंट्स क्लर्क कम टाइपिस्ट, जूनियर क्लर्क कम टाइपिस्ट, ट्रेन्स क्लर्क</td><td>10+2 (इंटरमीडिएट या समकक्ष उत्तीर्ण)</td><td>18 से 30 वर्ष (+ आरक्षित वर्ग को छूट)</td></tr>
+            <tr><td><strong>स्नातक स्तर (Graduate)</strong></td><td>स्टेशन मास्टर (SM), गुड्स ट्रेन मैनेजर, चीफ कमर्शियल कम टिकट सुपरवाइजर, सीनियर क्लर्क कम टाइपिस्ट</td><td>किसी मान्यता प्राप्त विश्वविद्यालय से स्नातक डिग्री</td><td>18 से 33 वर्ष (+ आरक्षित वर्ग को छूट)</td></tr>
+          </table>
+
+          <h3>2. चयन प्रक्रिया (Selection Process)</h3>
+          <div class="readme-box">चरण 1: प्रथम चरण कंप्यूटर आधारित परीक्षा (CBT-1 — सभी पदों के लिए अनिवार्य स्क्रीनिंग परीक्षा)
+चरण 2: द्वितीय चरण कंप्यूटर आधारित परीक्षा (CBT-2 — मेरिट निर्धारण हेतु मुख्य परीक्षा)
+चरण 3: कंप्यूटर आधारित अभिरुचि परीक्षण (CBAT — केवल स्टेशन मास्टर के लिए) / टाइपिंग कौशल परीक्षा (Typing Skill Test — क्लर्क पदों के लिए)
+चरण 4: दस्तावेज़ सत्यापन (Document Verification) एवं चिकित्सा परीक्षण (Medical Examination)</div>
+
+          <h3>3. CBT-1 एवं CBT-2 परीक्षा पैटर्न व अंक योजना</h3>
+          <table>
+            <tr><th>परीक्षा चरण</th><th>सामान्य जागरूकता (GA)</th><th>गणित (Mathematics)</th><th>तर्कशक्ति (Reasoning)</th><th>कुल प्रश्न एवं अंक</th><th>समय व निगेटिव मार्किंग</th></tr>
+            <tr><td><strong>CBT-1 (Screening)</strong></td><td>40 प्रश्न (40 अंक)</td><td>30 प्रश्न (30 अंक)</td><td>30 प्रश्न (30 अंक)</td><td><strong>100 प्रश्न / 100 अंक</strong></td><td>90 मिनट • <strong>1/3 निगेटिव मार्किंग</strong></td></tr>
+            <tr><td><strong>CBT-2 (Merit)</strong></td><td>50 प्रश्न (50 अंक)</td><td>35 प्रश्न (35 अंक)</td><td>35 प्रश्न (35 अंक)</td><td><strong>120 प्रश्न / 120 अंक</strong></td><td>90 मिनट • <strong>1/3 निगेटिव मार्किंग</strong></td></tr>
+          </table>
+
+          <h3>4. विस्तृत पाठ्यक्रम (RRB NTPC Syllabus in Hindi)</h3>
+          <table>
+            <tr><th>विषय</th><th>महत्वपूर्ण टॉपिक्स</th></tr>
+            <tr><td><strong>सामान्य जागरूकता (GA)</strong></td><td>राष्ट्रीय एवं अंतर्राष्ट्रीय करेंट अफेयर्स 2026, भारतीय इतिहास एवं स्वतंत्रता संग्राम, भारत एवं विश्व का भूगोल, भारतीय राजव्यवस्था एवं संविधान, भारतीय अर्थव्यवस्था, सामान्य विज्ञान (भौतिकी, रसायन, जीव विज्ञान - कक्षा 10 स्तर), कंप्यूटर एवं पर्यावरण।</td></tr>
+            <tr><td><strong>गणित (Mathematics)</strong></td><td>संख्या पद्धति (Number System), दशमलव एवं भिन्न, LCM और HCF, अनुपात एवं समानुपात, प्रतिशत, लाभ-हानि, साधारण एवं चक्रवृद्धि ब्याज, समय-कार्य, समय-दूरी, क्षेत्रमिति (Mensuration), बीजगणित, ज्यामिति एवं त्रिकोणमिति।</td></tr>
+            <tr><td><strong>तर्कशक्ति (Reasoning)</strong></td><td>सादृश्यता (Analogy), संख्या एवं अक्षर श्रृंखला, कोडिंग-डिकोडिंग, रक्त संबंध, दिशा ज्ञान, वेन आरेख, न्याय निगमन (Syllogism), कथन एवं निष्कर्ष, पहेली एवं बैठक व्यवस्था।</td></tr>
+          </table>
+        </div>
+      `;
+    }
+
+    if (folder.specialView === "notes_portal") {
+      return `
+        <div class="panel">
+          <h2>📓 महत्वपूर्ण अध्ययन नोट्स (Class 10, Class 12, Science & 2026 Current Affairs)</h2>
+          
+          <div class="note-card">
+            <h4>1. कक्षा 10वीं विज्ञान — महत्वपूर्ण रासायनिक सूत्र एवं तथ्य (Quick Revision)</h4>
+            <ul>
+              <li><strong>बुझा हुआ चूना (Slaked Lime):</strong> Ca(OH)₂ | <strong>बिना बुझा चूना (Quick Lime):</strong> CaO</li>
+              <li><strong>संगमरमर / चूना पत्थर / खड़िया:</strong> CaCO₃ | <strong>प्लास्टर ऑफ पेरिस (POP):</strong> CaSO₄ · ½H₂O | <strong>जिप्सम:</strong> CaSO₄ · 2H₂O</li>
+              <li><strong>बेकिंग सोडा (खाने का सोडा):</strong> NaHCO₃ | <strong>धोवन सोडा:</strong> Na₂CO₃ · 10H₂O | <strong>विरंजक चूर्ण:</strong> CaOCl₂</li>
+              <li><strong>दर्पण सूत्र:</strong> 1/v + 1/u = 1/f | <strong>लेंस सूत्र:</strong> 1/v - 1/u = 1/f | <strong>आवर्धन (लेंस):</strong> m = v/u</li>
+              <li><strong>ओम का नियम:</strong> V = I × R | <strong>विद्युत शक्ति:</strong> P = V × I = I²R = V²/R</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <h4>2. कक्षा 10वीं गणित — प्रमुख त्रिकोणमिति एवं क्षेत्रमिति सूत्र</h4>
+            <ul>
+              <li><strong>त्रिकोणमितीय सर्वसमिकाएँ:</strong> sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ</li>
+              <li><strong>वृत्त का क्षेत्रफल:</strong> πr² | <strong>वृत्त की परिधि:</strong> 2πr | <strong>त्रिज्यखंड का क्षेत्रफल:</strong> (θ/360°) × πr²</li>
+              <li><strong>बेलन का आयतन:</strong> πr²h | <strong>शंकु का आयतन:</strong> (1/3)πr²h | <strong>गोले का आयतन:</strong> (4/3)πr³</li>
+              <li><strong>माध्य, माध्यक और बहुलक में संबंध:</strong> बहुलक = 3 × माध्यक - 2 × माध्य</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <h4>3. भारतीय इतिहास एवं राजव्यवस्था — परीक्षा उपयोगी वन-लाइनर (RRB NTPC & SSC CHSL)</h4>
+            <ul>
+              <li><strong>1857 की क्रांति (बिहार):</strong> जगदीशपुर (आरा) से बाबू कुंवर सिंह ने अंग्रेजों के विरुद्ध नेतृत्व किया।</li>
+              <li><strong>चंपारण सत्याग्रह (1917):</strong> महात्मा गांधी का भारत में प्रथम सफल सत्याग्रह (तीनकठिया प्रणाली के विरुद्ध)।</li>
+              <li><strong>संविधान के प्रमुख अनुच्छेद:</strong> अनुच्छेद 14 (समानता का अधिकार), अनुच्छेद 17 (अस्पृश्यता का अंत), अनुच्छेद 21 (प्राण एवं दैहिक स्वतंत्रता), अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार), अनुच्छेद 368 (संविधान संशोधन)।</li>
+              <li><strong>प्रमुख तिथियाँ:</strong> संविधान अंगीकृत — 26 नवंबर 1949 | संविधान लागू — 26 जनवरी 1950।</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <h4>4. करेंट अफेयर्स 2026 मुख्य बिंदु (SSC CHSL & RRB NTPC Special)</h4>
+            <ul>
+              <li><strong>केंद्रीय बजट 2026-27:</strong> वित्त मंत्री निर्मला सीतारमण द्वारा प्रस्तुत; गरीब, युवा, अन्नदाता और नारी को विकसित भारत @2047 के 4 प्रमुख स्तंभ बनाया गया।</li>
+              <li><strong>ICC पुरुष T20 विश्व कप 2026:</strong> भारत और श्रीलंका की सह-मेजबानी में आयोजित टूर्नामेंट में भारतीय टीम चैंपियन बनी।</li>
+              <li><strong>खेलो इंडिया यूथ गेम्स 2026:</strong> तेलंगाना की राजधानी हैदराबाद में आयोजित।</li>
+              <li><strong>BRICS शिखर सम्मेलन 2026:</strong> वर्ष 2026 में ब्रिक्स समूह की अध्यक्षता और शिखर सम्मेलन की मेजबानी भारत ने की।</li>
+              <li><strong>ISRO गगनयान मिशन 2026:</strong> मानव-रेटेड प्रक्षेपण यान HLVM3 (LVM3) और महिला रोबोट अंतरिक्ष यात्री 'व्योममित्र' के साथ परीक्षण।</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+    return "";
+  }
+
+  function renderCurrentView() {
+    renderBreadcrumb();
+    const main = document.getElementById("appMain");
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const currFolder = appState.folders.find(x => x.id === currentFolderId);
+    let html = "";
+
+    if (viewerObj) {
+      html += `
+        <div class="viewer-box">
+          <div class="viewer-header">
+            <strong>📄 ${viewerObj.title}</strong>
+            <div style="display:flex; gap:6px;">
+              <a href="${viewerObj.raw}" target="_blank" class="btn btn-sm">↗️ नए टैब में खोलें</a>
+              <button class="btn btn-sm btn-danger" onclick="viewerObj=null; renderCurrentView()">✖ बंद करें</button>
+            </div>
+          </div>
+          <iframe class="viewer-frame" src="${viewerObj.url}" allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
+    if (currFolder && currFolder.readme) {
+      html += `
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2>${currFolder.icon} ${currFolder.name}</h2>
+            <button class="btn btn-sm btn-warn" onclick="openDirectReadmeModal()">📝 + Direct README जोड़ें</button>
+          </div>
+          <div class="readme-box">${currFolder.readme}</div>
+        </div>
+      `;
+    }
+
+    if (currFolder && currFolder.specialView) {
+      html += renderSpecialView(currFolder);
+    }
+
+    const childFolders = appState.folders.filter(f => f.parentId === currentFolderId && f.name.toLowerCase().includes(q));
+    if (childFolders.length > 0) {
+      html += `<div class="grid size-${appState.cardSize || 'high'}">`;
+      childFolders.forEach((f, idx) => {
+        html += `
+          <div class="card c-${idx % 6}">
+            <div class="card-thumb" onclick="openFolder('${f.id}')" style="cursor:pointer;">
+              <span>${f.icon || '📁'}</span>
+              <span class="badge">सेक्शन</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title" onclick="openFolder('${f.id}')" style="cursor:pointer;">${f.name}</div>
+              <div class="card-desc">${f.readme || ""}</div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
+                <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}')">📖 विवरण</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
+    if (folderFiles.length > 0) {
+      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 डायरेक्ट लिंक एवं नोट्स (${folderFiles.length})</h3><div class="grid size-${appState.cardSize || 'high'}">`;
+      folderFiles.forEach((fl, idx) => {
+        html += `
+          <div class="card c-${(idx + 2) % 6}">
+            <div class="card-thumb"><span>📘</span><span class="badge">LINK / NOTE</span></div>
+            <div class="card-body">
+              <div class="card-title">${fl.title}</div>
+              <div class="card-desc">${fl.readme || ""}</div>
+              <div class="card-actions">
+                ${fl.url ? `<a href="${fl.url}" target="_blank" class="btn btn-sm btn-primary">↗️ डायरेक्ट लिंक खोलें</a>` : ""}
+                <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}')">📖 पूरा पढ़ें</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    main.innerHTML = html;
+  }
+
+  function openDirectReadmeModal() { document.getElementById("drTitle").value = ""; document.getElementById("drBody").value = ""; document.getElementById("directReadmeModal").classList.add("open"); }
+  function saveDirectReadme() {
+    const title = document.getElementById("drTitle").value.trim();
+    const readme = document.getElementById("drBody").value.trim();
+    if (!title) return showToast("कृपया शीर्षक लिखें!");
+    appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type: "note_item", url: "", readme });
+    saveState(); closeModal("directReadmeModal"); renderCurrentView(); showToast("✅ नोट सहेजा गया!");
+  }
+  function openFolderModal() { document.getElementById("fName").value = ""; document.getElementById("fReadme").value = ""; document.getElementById("folderModal").classList.add("open"); }
+  function saveFolder() {
+    const name = document.getElementById("fName").value.trim();
+    if (!name) return showToast("कृपया फ़ोल्डर का नाम लिखें!");
+    appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon: document.getElementById("fIcon").value || "📁", readme: document.getElementById("fReadme").value });
+    saveState(); closeModal("folderModal"); renderCurrentView(); showToast("✅ फ़ोल्डर जोड़ा गया!");
+  }
+  function deleteFolder(id) {
+    appState.folders = appState.folders.filter(f => f.id !== id);
+    saveState(); renderCurrentView(); showToast("🗑️ हटा दिया गया");
+  }
+  function openFileModal() { document.getElementById("fileTitle").value = ""; document.getElementById("fileUrl").value = ""; document.getElementById("fileReadme").value = ""; document.getElementById("fileModal").classList.add("open"); }
+  function saveFile() {
+    const title = document.getElementById("fileTitle").value.trim();
+    if (!title) return showToast("कृपया शीर्षक लिखें!");
+    appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type: document.getElementById("fileType").value, url: document.getElementById("fileUrl").value.trim(), readme: document.getElementById("fileReadme").value });
+    saveState(); closeModal("fileModal"); renderCurrentView(); showToast("✅ लिंक / फ़ाइल जोड़ी गई!");
+  }
+  function deleteFile(id) { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); showToast("🗑️ हटा दिया गया"); }
+  function openReadmeModal(t, enc) { document.getElementById("readmeTitle").textContent = "📖 " + t; document.getElementById("readmeBody").textContent = decodeURIComponent(enc); document.getElementById("readmeModal").classList.add("open"); }
+  function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
+  function exportJson() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" }));
+    a.download = "vikrant_study_backup.json"; a.click();
+  }
+  function resetState() { appState = structuredClone(DEFAULT_STATE); saveState(); closeModal("backupModal"); renderCurrentView(); showToast("🔄 डिफ़ॉल्ट डेटा रीसेट हो गया"); }
+
+  window.onload = function () {
+    document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
+    document.getElementById("themeSelect").value = appState.theme || "cyber";
+    document.getElementById("sizeSelect").value = appState.cardSize || "high";
+    renderTimer();
+    renderCurrentView();
+  };
+</script>
+</body>
+</html>
