@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikrant Study (विक्रांत स्टडी) — Class 10 & 12 (BSEB), SSC CHSL 2026, RRB NTPC & Notes</title>
+  <title>Vikrant Study — Class 10 & 12 (BSEB), SSC CHSL 2026, RRB NTPC & VS Notes</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -37,12 +37,12 @@
       --accent-1: #ec4899; --accent-2: #8b5cf6; --accent-3: #06b6d4; --accent-4: #10b981; --accent-5: #f59e0b;
       --grad: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; overflow-x: hidden; }
     header { background: rgba(17,24,39,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 18px; position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; color: #090d16; font-size: 18px; flex-shrink: 0; }
-    .brand h1 { font-size: 1.18rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+    .brand h1 { font-size: 1.2rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
     .brand span { font-size: 0.74rem; color: var(--text-muted); display: block; }
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .timer-pill { display: flex; align-items: center; gap: 7px; background: var(--bg-input); border: 1px solid var(--accent-1); padding: 5px 11px; border-radius: 10px; font-weight: 700; }
@@ -64,36 +64,51 @@
     .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
     main { padding: 18px; max-width: 1420px; width: 100%; margin: 0 auto; flex: 1; }
     .grid { display: grid; gap: 16px; margin-top: 12px; }
-    .grid.size-high { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
-    .grid.size-low { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 11px; }
+    .grid.size-high { grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); }
+    .grid.size-low { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 11px; }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.22s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-3px); border-color: var(--accent-1); box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
-    .size-high .card-thumb { height: 122px; font-size: 2.2rem; }
-    .size-low .card-thumb { height: 80px; font-size: 1.5rem; }
+    .size-high .card-thumb { height: 120px; font-size: 2.2rem; }
+    .size-low .card-thumb { height: 78px; font-size: 1.5rem; }
     .card-thumb { width: 100%; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; background: rgba(9,13,22,0.88); color: var(--accent-1); border: 1px solid var(--accent-1); }
-    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .size-low .card-body { padding: 9px; gap: 5px; }
     .card-title { font-size: 0.98rem; font-weight: 700; }
-    .card-desc { font-size: 0.79rem; color: var(--text-muted); line-height: 1.45; }
+    .size-low .card-title { font-size: 0.85rem; }
     .card-actions { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
     .c-0 { border-top: 4px solid #38bdf8; } .c-1 { border-top: 4px solid #f472b6; }
     .c-2 { border-top: 4px solid #34d399; } .c-3 { border-top: 4px solid #fbbf24; }
     .c-4 { border-top: 4px solid #a78bfa; } .c-5 { border-top: 4px solid #fb7185; }
+    .c-6 { border-top: 4px solid #2dd4bf; } .c-7 { border-top: 4px solid #60a5fa; }
     .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
     .panel h2 { font-size: 1.12rem; color: var(--accent-1); margin-bottom: 10px; }
     .panel h3 { font-size: 0.98rem; color: var(--accent-4); margin: 12px 0 6px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
     th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: middle; line-height: 1.45; }
     th { background: rgba(56,189,248,0.14); color: var(--accent-1); }
-    .readme-box { background: var(--bg-input); border-left: 4px solid var(--accent-2); padding: 12px; border-radius: 9px; white-space: pre-wrap; font-size: 0.85rem; line-height: 1.6; margin-top: 8px; }
+    .viewer-box { background: #000; border: 1px solid var(--accent-1); border-radius: 13px; overflow: hidden; margin-bottom: 16px; }
+    .viewer-header { background: var(--bg-card); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+    .viewer-frame { width: 100%; height: 480px; border: none; background: #0b0f19; }
+    .viewer-box.fullscreen { position: fixed; inset: 0; z-index: 9999; border-radius: 0; display: flex; flex-direction: column; }
+    .viewer-box.fullscreen .viewer-frame { flex: 1; height: auto; }
+    .info-box { background: var(--bg-input); border-left: 4px solid var(--accent-2); padding: 12px; border-radius: 9px; white-space: pre-wrap; font-size: 0.85rem; line-height: 1.55; margin-top: 8px; }
+    .mcq-opt { display: block; width: 100%; text-align: left; padding: 8px 11px; margin: 4px 0; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); cursor: pointer; font-size: 0.8rem; }
+    .mcq-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
+    .mcq-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
+    /* Portal Styles */
     .portal-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .stream-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .stream-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .stream-btn.active { background: var(--grad); color: #090d16; border: none; }
     .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 11px; margin: 12px 0; }
     .sub-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
     .sub-card:hover, .sub-card.active { border-color: var(--accent-1); background: var(--bg-card-hover); transform: translateY(-2px); }
     .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
-    .set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .quiz-wrap { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 12px; }
+    .set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: 0.2s; }
+    .set-card:hover { border-color: var(--accent-2); }
+    .quiz-wrap { display: grid; grid-template-columns: 1fr 275px; gap: 16px; margin-top: 12px; }
     @media (max-width: 860px) { .quiz-wrap { grid-template-columns: 1fr; } }
     .opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
     .opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
@@ -105,22 +120,20 @@
     .pbtn.active { border: 2px solid var(--accent-1); }
     .pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
     .pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
-    .viewer-box { background: #000; border: 1px solid var(--accent-1); border-radius: 13px; overflow: hidden; margin-bottom: 16px; }
-    .viewer-header { background: var(--bg-card); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
-    .viewer-frame { width: 100%; height: 480px; border: none; background: #0b0f19; }
+    .note-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .note-card h4 { color: var(--accent-5); margin-bottom: 6px; font-size: 0.96rem; }
+    .note-card ul { padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; }
+    .note-card li { margin-bottom: 4px; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; padding: 15px; }
     .modal-backdrop.open { display: grid; }
     .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .modal h3 { margin-bottom: 12px; color: var(--accent-1); }
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 0.79rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .admin-only { display: inline-flex; }
     body.locked .admin-only { display: none !important; }
     .vs-toast { position: fixed; bottom: 18px; right: 18px; background: var(--bg-card); border: 1px solid var(--accent-1); color: var(--text-main); padding: 10px 16px; border-radius: 11px; font-size: 0.85rem; font-weight: 600; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.6); display: none; }
-    .note-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .note-card h4 { color: var(--accent-5); margin-bottom: 6px; font-size: 0.96rem; }
-    .note-card ul { padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; }
-    .note-card li { margin-bottom: 4px; }
     footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 12px 18px; text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 24px; }
   </style>
 </head>
@@ -131,28 +144,33 @@
     <div class="brand-logo">VS</div>
     <div>
       <h1>Vikrant Study (विक्रांत स्टडी)</h1>
-      <span>Class 10 & 12 (BSEB 2020–26) • SSC CHSL 2026 • RRB NTPC • Complete Notes</span>
+      <span>कक्षा 10 & 12 (BSEB 2020–26) • SSC CHSL 2026 • RRB NTPC • VS Notes</span>
     </div>
   </div>
+
   <div class="header-controls">
-    <select id="sizeSelect" style="width:auto;" onchange="changeCardSize(this.value)">
-      <option value="high">📐 कार्ड: बड़ा (High)</option>
-      <option value="low">📐 कार्ड: छोटा (Low)</option>
+    <select id="sizeSelect" style="width:auto;" onchange="changeCardSize(this.value)" title="कार्ड का आकार">
+      <option value="high">📐 कार्ड आकार: बड़ा (High)</option>
+      <option value="low">📐 कार्ड आकार: छोटा (Low)</option>
     </select>
+
     <div id="timerBox" class="timer-pill">
       <span>⏱️</span>
       <span id="timerDisplay" class="timer-time">01:30:00</span>
-      <button class="btn btn-sm" onclick="toggleTimerRun()" id="timerRunBtn">▶</button>
-      <button class="btn btn-sm" onclick="resetTimer()">↺</button>
+      <button class="btn btn-sm" onclick="toggleTimerRun()" id="timerRunBtn" title="चालू/रोकें">▶</button>
+      <button class="btn btn-sm" onclick="resetTimer()" title="रीसेट">↺</button>
     </div>
-    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)">
-      <option value="cyber">🎨 साइबर डार्क</option>
-      <option value="emerald">🎨 एमराल्ड डार्क</option>
-      <option value="royal">🎨 रॉयल डार्क</option>
-      <option value="obsidian">🎨 ओब्सीडियन डार्क</option>
+
+    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="डार्क थीम चुनें">
+      <option value="cyber">🎨 साइबर डार्क (Cyber)</option>
+      <option value="emerald">🎨 एमराल्ड डार्क (Emerald)</option>
+      <option value="royal">🎨 रॉयल डार्क (Royal)</option>
+      <option value="obsidian">🎨 ओब्सीडियन डार्क (Obsidian)</option>
     </select>
-    <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर</button>
+
+    <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर सेटिंग</button>
     <button class="btn admin-only" onclick="openBackupModal()">💾 बैकअप</button>
+    <button class="btn admin-only" onclick="openPassModal()">🔑 पासवर्ड</button>
     <button id="adminToggleBtn" class="btn btn-primary" onclick="toggleAdminLock()" title="डिफ़ॉल्ट पासवर्ड: admin123">🔒 एडमिन अनलॉक</button>
   </div>
 </header>
@@ -160,8 +178,10 @@
 <div class="sub-bar">
   <div class="breadcrumb" id="breadcrumb"></div>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <input type="text" id="searchInput" placeholder="🔍 विषय, सेट या नोट्स खोजें..." style="width:205px;" oninput="renderCurrentView()" />
-    <button class="btn btn-warn" onclick="openDirectReadmeModal()">📝 + Direct README</button>
+    <input type="text" id="searchInput" placeholder="🔍 विषय, सेट या फ़ाइल खोजें..." style="width:205px;" oninput="renderCurrentView()" />
+    <label class="btn btn-success admin-only" style="cursor:pointer;">
+      📂 Direct File <input type="file" style="display:none;" onchange="handleDirectFileAdd(this)" />
+    </label>
     <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
     <button class="btn btn-success admin-only" onclick="openFileModal()">📄 + फ़ाइल / लिंक</button>
   </div>
@@ -170,31 +190,29 @@
 <main id="appMain"></main>
 
 <footer>
-  Vikrant Study (विक्रांत स्टडी) — बिहार बोर्ड कक्षा 10वीं एवं 12वीं (PYQ 2020–2026 & Model Paper), SSC CHSL 2026, RRB NTPC एवं संपूर्ण हिंदी नोट्स
+  Vikrant Study (विक्रांत स्टडी) — बिहार बोर्ड कक्षा 10वीं एवं 12वीं (PYQ 2020–2026 & Model Paper), SSC CHSL 2026, RRB NTPC एवं VS Notes अध्ययन पोर्टल
 </footer>
 
 <div id="vsToast" class="vs-toast"></div>
 
-<!-- Modals -->
-<div class="modal-backdrop" id="directReadmeModal">
-  <div class="modal">
-    <h3>📝 Direct README नोट जोड़ें</h3>
-    <div class="form-group"><label>शीर्षक (Title)</label><input type="text" id="drTitle" placeholder="उदा. Class 10 Science Formula Notes" /></div>
-    <div class="form-group"><label>नोट्स सामग्री</label><textarea id="drBody" rows="6" placeholder="यहाँ अपना पूरा विवरण लिखें..."></textarea></div>
-    <div class="modal-footer">
-      <button class="btn" onclick="closeModal('directReadmeModal')">रद्द करें</button>
-      <button class="btn btn-primary" onclick="saveDirectReadme()">💾 सहेजें</button>
-    </div>
-  </div>
-</div>
-
+<!-- Folder Modal (No README field) -->
 <div class="modal-backdrop" id="folderModal">
   <div class="modal">
-    <h3>📁 नया फ़ोल्डर बनाएं</h3>
+    <h3>📁 फ़ोल्डर बनाएं / संपादित करें</h3>
     <input type="hidden" id="editFolderId" />
-    <div class="form-group"><label>फ़ोल्डर का नाम</label><input type="text" id="fName" /></div>
-    <div class="form-group"><label>आइकॉन (Emoji)</label><input type="text" id="fIcon" value="📁" /></div>
-    <div class="form-group"><label>विवरण</label><textarea id="fReadme" rows="3"></textarea></div>
+    <div class="form-group">
+      <label>फ़ोल्डर का नाम</label>
+      <input type="text" id="fName" placeholder="उदा. गणित (Maths) / प्रैक्टिस सेट" />
+    </div>
+    <div class="form-group">
+      <label>आइकॉन (Emoji)</label>
+      <input type="text" id="fIcon" value="📁" />
+    </div>
+    <div class="form-group">
+      <label>फ़ोल्डर फोटो / Pic (URL या अपलोड)</label>
+      <input type="text" id="fPic" placeholder="https://..." />
+      <input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'fPic')" />
+    </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('folderModal')">रद्द करें</button>
       <button class="btn btn-primary" onclick="saveFolder()">सहेजें</button>
@@ -202,22 +220,41 @@
   </div>
 </div>
 
+<!-- File Modal (No README field) -->
 <div class="modal-backdrop" id="fileModal">
   <div class="modal">
-    <h3>📄 फ़ाइल / लिंक जोड़ें</h3>
+    <h3>📄 फ़ाइल / लिंक / प्रश्न जोड़ें या संपादित करें</h3>
     <input type="hidden" id="editFileId" />
-    <div class="form-group"><label>शीर्षक</label><input type="text" id="fileTitle" /></div>
     <div class="form-group">
-      <label>प्रकार</label>
+      <label>शीर्षक (Title)</label>
+      <input type="text" id="fileTitle" placeholder="उदा. Class 12 Physics Model Paper 2026" />
+    </div>
+    <div class="form-group">
+      <label>प्रकार (Type)</label>
       <select id="fileType">
-        <option value="link_yt">▶️ YouTube लिंक</option>
-        <option value="link_tg">✈️ Telegram लिंक</option>
-        <option value="link_drive">☁️ Google Drive / Model Paper लिंक</option>
-        <option value="note_item">📘 नोट्स / README</option>
+        <option value="link_yt">▶️ YouTube लिंक (ऐप के अंदर चलाएं)</option>
+        <option value="link_tg">✈️ Telegram लिंक (चैनल / वीडियो / PDF)</option>
+        <option value="link_drive">☁️ Google Drive / बोर्ड मॉडल पेपर / PDF लिंक</option>
+        <option value="video_local">🎬 डायरेक्ट वीडियो / लोकल फ़ाइल</option>
+        <option value="mcq_item">✅ MCQ प्रश्न (4 विकल्प सहित)</option>
+        <option value="note_item">📘 नोट्स / पेपर</option>
       </select>
     </div>
-    <div class="form-group"><label>URL लिंक</label><input type="text" id="fileUrl" placeholder="https://..." /></div>
-    <div class="form-group"><label>विवरण</label><textarea id="fileReadme" rows="3"></textarea></div>
+    <div class="form-group">
+      <label>लिंक / URL या सीधे डिवाइस से फ़ाइल चुनें</label>
+      <input type="text" id="fileUrl" placeholder="YouTube / Telegram / Bihar Board लिंक या नीचे से फ़ाइल चुनें..." />
+      <input type="file" style="margin-top:5px;" onchange="handleModalFileUpload(this)" />
+    </div>
+    <div class="form-group">
+      <label>कवर फोटो / Pic (URL या अपलोड)</label>
+      <input type="text" id="filePic" placeholder="https://..." />
+      <input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'filePic')" />
+    </div>
+    <div class="form-group" id="mcqFields" style="display:none;">
+      <label>4 विकल्प (कौमा से अलग करें) व सही विकल्प संख्या (1-4)</label>
+      <input type="text" id="mcqOpts" placeholder="विकल्प 1, विकल्प 2, विकल्प 3, विकल्प 4" style="margin-bottom:5px;" />
+      <input type="number" id="mcqAns" min="1" max="4" placeholder="सही विकल्प (1 से 4)" />
+    </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('fileModal')">रद्द करें</button>
       <button class="btn btn-primary" onclick="saveFile()">सहेजें</button>
@@ -225,39 +262,71 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="readmeModal">
-  <div class="modal">
-    <h3 id="readmeTitle">README</h3>
-    <div id="readmeBody" class="readme-box"></div>
-    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('readmeModal')">बंद करें</button></div>
-  </div>
-</div>
-
+<!-- Timer Settings Modal -->
 <div class="modal-backdrop" id="timerModal">
   <div class="modal">
-    <h3>⏱️ टाइमर सेटिंग</h3>
-    <div class="form-group"><label>स्थिति</label><select id="timerOnOff"><option value="true">ON</option><option value="false">OFF</option></select></div>
-    <div class="form-group"><label>मिनट</label><input type="number" id="timerMins" min="1" max="600" value="90" /></div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('timerModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveTimerModal()">सहेजें</button></div>
+    <h3>⏱️ अध्ययन टाइमर सेटिंग (ON / OFF एवं समय)</h3>
+    <div class="form-group">
+      <label>टाइमर स्थिति (ON / OFF)</label>
+      <select id="timerOnOff">
+        <option value="true">ON (चालू रखें)</option>
+        <option value="false">OFF (छिपाएं)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>टाइमर समय (मिनट में)</label>
+      <input type="number" id="timerMins" min="1" max="600" value="90" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('timerModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveTimerModal()">सहेजें</button>
+    </div>
   </div>
 </div>
 
+<!-- Admin Password Modal -->
+<div class="modal-backdrop" id="passModal">
+  <div class="modal">
+    <h3>🔑 एडमिन पासवर्ड बदलें</h3>
+    <div class="form-group">
+      <label>नया पासवर्ड (New Password)</label>
+      <input type="password" id="newPassInput" placeholder="नया पासवर्ड लिखें" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('passModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveNewPass()">अपडेट करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup & Restore Modal -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
-    <h3>💾 बैकअप और रीस्टोर</h3>
+    <h3>💾 बैकअप और रीस्टोर (JSON)</h3>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+      अपने सभी कस्टम फ़ोल्डर, फ़ाइलें और स्कोर सुरक्षित रखने के लिए JSON बैकअप डाउनलोड करें।
+    </p>
     <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
       <button class="btn btn-primary" onclick="exportJson()">⬇️ बैकअप JSON डाउनलोड करें</button>
-      <button class="btn btn-danger btn-sm" onclick="resetState()">⚠️ डिफ़ॉल्ट डेटा रीसेट</button>
+      <label class="btn btn-success" style="cursor:pointer;">
+        ⬆️ बैकअप JSON रीस्टोर करें <input type="file" accept=".json" style="display:none;" onchange="importJson(this)" />
+      </label>
     </div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('backupModal')">बंद करें</button></div>
+    <button class="btn btn-danger btn-sm" onclick="resetState()">⚠️ डिफ़ॉल्ट डेटा पर रीसेट करें</button>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('backupModal')">बंद करें</button>
+    </div>
   </div>
 </div>
 
+<!-- Custom Prompt / Confirm Modal -->
 <div class="modal-backdrop" id="dialogModal">
   <div class="modal" style="max-width:440px;">
     <h3 id="dialogTitle">सूचना</h3>
-    <p id="dialogMsg" style="font-size:0.88rem; margin-bottom:12px;"></p>
-    <div id="dialogInputWrap" class="form-group" style="display:none;"><input type="password" id="dialogInput" placeholder="पासवर्ड डालें..." /></div>
+    <p id="dialogMsg" style="font-size:0.88rem; color:var(--text-main); margin-bottom:12px;"></p>
+    <div id="dialogInputWrap" class="form-group" style="display:none;">
+      <input type="password" id="dialogInput" placeholder="पासवर्ड डालें..." />
+    </div>
     <div class="modal-footer">
       <button id="dialogCancelBtn" class="btn" onclick="closeModal('dialogModal')">रद्द करें</button>
       <button id="dialogOkBtn" class="btn btn-primary">ठीक है</button>
@@ -268,10 +337,12 @@
 <script>
   function showToast(text) {
     const el = document.getElementById("vsToast");
-    el.textContent = text; el.style.display = "block";
+    el.textContent = text;
+    el.style.display = "block";
     clearTimeout(window._vsToastTimer);
     window._vsToastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
   }
+
   function openDialog({ title, message, showInput = false, showCancel = true, onConfirm }) {
     const modal = document.getElementById("dialogModal");
     document.getElementById("dialogTitle").textContent = title || "सूचना";
@@ -284,11 +355,15 @@
     modal.classList.add("open");
     if (showInput) setTimeout(() => inputEl.focus(), 80);
     document.getElementById("dialogOkBtn").onclick = () => {
-      const val = inputEl.value; closeModal("dialogModal");
+      const val = inputEl.value;
+      closeModal("dialogModal");
       if (onConfirm) onConfirm(val);
     };
   }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
 
   // =========================================================================
   // 1. CLASS 10 (BSEB MATRIC) — 6 SUBJECTS × 10 SETS (PYQ 2020–2026 IN HINDI)
@@ -438,7 +513,6 @@
     }
   };
 
-  // Build 400 unique questions per Class 10 subject (10 Sets x 40 MCQs)
   function buildC10Pool(subKey) {
     const sub = BSEB_C10_SUBJECTS[subKey];
     const pool = [];
@@ -536,7 +610,7 @@
               <div style="color:var(--accent-1); font-weight:700; margin-bottom:10px;">प्रश्न ${c10State.qIdx + 1} / 40</div>
               <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">Q${c10State.qIdx + 1}. ${qObj.q}</div>
               <div>${optsHtml}</div>
-              ${c10State.showAns ? `<div class="readme-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
+              ${c10State.showAns ? `<div class="info-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
               <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
                 <button class="btn" onclick="if(c10State.qIdx>0){c10State.qIdx--;c10State.showAns=false;renderCurrentView();}" ${c10State.qIdx===0?'disabled':''}>⬅️ पिछला</button>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -599,19 +673,340 @@
   }
 
   // =========================================================================
-  // 2. SSC CHSL 2026 MOCK PORTAL (20 SETS × 100 Qs, +2/-0.50, GRADE, CA 2026)
+  // 2. CLASS 12 (BSEB INTER) — 11 SUBJECTS × 10 SETS (50 MCQs/SET)
+  // =========================================================================
+  const BSEB_C12_SUBJECTS = {
+    physics: {
+      id: "physics", name: "भौतिक विज्ञान (Physics)", stream: "Science", icon: "⚡",
+      seeds: [
+        { q: "विद्युत आवेश का SI मात्रक क्या होता है?", o: ["कूलॉम (C)", "एम्पियर (A)", "वोल्ट (V)", "फैराडे (F)"], a: 0 },
+        { q: "निर्वात की परावैद्युतता (ε₀) का मान कितना होता है?", o: ["8.854 × 10⁻¹² C²N⁻¹m⁻²", "9 × 10⁹ Nm²C⁻²", "1.6 × 10⁻¹⁹ C", "6.63 × 10⁻³⁴ Js"], a: 0 },
+        { q: "किरचॉफ का प्रथम नियम किस संरक्षण सिद्धांत पर आधारित है?", o: ["आवेश संरक्षण", "ऊर्जा संरक्षण", "संवेग संरक्षण", "द्रव्यमान संरक्षण"], a: 0 },
+        { q: "चुंबकीय क्षेत्र (B) का SI मात्रक क्या होता है?", o: ["टेस्ला (T)", "वेबर (Wb)", "हेनरी (H)", "गॉस (G)"], a: 0 },
+        { q: "लेंस की क्षमता का SI मात्रक क्या होता है?", o: ["डायोप्टर (D)", "मीटर", "सेंटीमीटर", "हर्ट्ज"], a: 0 },
+        { q: "P-प्रकार के अर्धचालक में मुख्य धारा वाहक क्या होते हैं?", o: ["होल (विवर)", "इलेक्ट्रॉन", "प्रोटॉन", "न्यूट्रॉन"], a: 0 }
+      ]
+    },
+    chemistry: {
+      id: "chemistry", name: "रसायन विज्ञान (Chemistry)", stream: "Science", icon: "🧪",
+      seeds: [
+        { q: "फलक केंद्रित घनीय (FCC) इकाई सेल में परमाणुओं की कुल संख्या कितनी होती है?", o: ["4", "1", "2", "6"], a: 0 },
+        { q: "शुद्ध जल की मोलरता कितनी होती है?", o: ["55.56 M", "18 M", "100 M", "1 M"], a: 0 },
+        { q: "1 फैराडे विद्युत कितने कूलॉम आवेश के बराबर होता है?", o: ["96500 C", "9650 C", "1.6 × 10⁻¹⁹ C", "6.022 × 10²³ C"], a: 0 },
+        { q: "प्रथम कोटि की अभिक्रिया के लिए अर्ध-आयु काल (t₁/₂) का सूत्र क्या है?", o: ["0.693 / k", "k / 0.693", "2.303 / k", "1 / k"], a: 0 },
+        { q: "K₄[Fe(CN)₆] में आयरन (Fe) की ऑक्सीकरण संख्या कितनी है?", o: ["+2", "+3", "+4", "0"], a: 0 },
+        { q: "विटामिन C का रासायनिक नाम क्या है?", o: ["एस्कॉर्बिक अम्ल", "रेटिनॉल", "थायमिन", "कैल्सिफेरॉल"], a: 0 }
+      ]
+    },
+    biology: {
+      id: "biology", name: "जीव विज्ञान (Biology)", stream: "Science", icon: "🧬",
+      seeds: [
+        { q: "आवृतबीजी (Angiosperms) पौधों में भ्रूणपोष (Endosperm) की गुणितता (Ploidy) क्या होती है?", o: ["त्रिगुणित (3n)", "द्विगुणित (2n)", "अगुणित (n)", "चतुर्गुणित (4n)"], a: 0 },
+        { q: "एकसंकर संकरण (Monohybrid Cross) का F₂ पीढ़ी में फीनोटाइप अनुपात क्या होता है?", o: ["3 : 1", "9 : 3 : 3 : 1", "1 : 2 : 1", "1 : 1"], a: 0 },
+        { q: "प्रोटीन संश्लेषण में प्रारंभन कूडॉन (Initiation Codon) कौन-सा होता है?", o: ["AUG", "UAA", "UAG", "UGA"], a: 0 },
+        { q: "ELISA परीक्षण का उपयोग मुख्यतः किस रोग की पहचान के लिए किया जाता है?", o: ["एड्स (AIDS / HIV)", "टाइफाइड", "मलेरिया", "क्षय रोग (TB)"], a: 0 },
+        { q: "PCR में किस तापस्थायी एंजाइम का उपयोग होता है?", o: ["Taq पॉलीमरेज", "DNA लाइगेज", "EcoRI", "हेलिकेज"], a: 0 },
+        { q: "पारितंत्र (Ecosystem) में ऊर्जा का प्रवाह सदैव कैसा होता है?", o: ["एकदिशीय (Unidirectional)", "द्विदिशीय", "चक्रीय", "बहुदिशीय"], a: 0 }
+      ]
+    },
+    math: {
+      id: "math", name: "गणित (Mathematics)", stream: "Science", icon: "📐",
+      seeds: [
+        { q: "sin⁻¹(x) + cos⁻¹(x) का मान सभी x ∈ [-1, 1] के लिए क्या होता है?", o: ["π / 2", "π", "0", "2π"], a: 0 },
+        { q: "यदि A एक 3 × 3 कोटि का वर्ग आव्यूह है, तो |kA| का मान किसके बराबर होगा?", o: ["k³|A|", "k|A|", "3k|A|", "k²|A|"], a: 0 },
+        { q: "d/dx (tan x) का मान क्या होता है?", o: ["sec²x", "cot x", "-sec²x", "sec x tan x"], a: 0 },
+        { q: "∫₀^(π/2) sin x dx का निश्चित समाकलन मान क्या होगा?", o: ["1", "0", "-1", "π/2"], a: 0 },
+        { q: "सदिश î × ĵ का मान किसके बराबर होता है?", o: ["k̂", "-k̂", "0", "1"], a: 0 },
+        { q: "एक सिक्के को 3 बार उछालने पर ठीक 2 चित (Heads) आने की प्रायिकता क्या होगी?", o: ["3 / 8", "1 / 8", "1 / 2", "5 / 8"], a: 0 }
+      ]
+    },
+    history: {
+      id: "history", name: "इतिहास (History)", stream: "Arts", icon: "🏛️",
+      seeds: [
+        { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", o: ["1921 (दयाराम साहनी)", "1920", "1922", "1925"], a: 0 },
+        { q: "किस गुप्त शासक को 'भारत का नेपोलियन' कहा जाता है?", o: ["समुद्रगुप्त", "चंद्रगुप्त मौर्य", "विक्रमादित्य", "कुमारगुप्त"], a: 0 },
+        { q: "बिहार में 1857 के विद्रोह का नेतृत्व किसने किया था?", o: ["बाबू कुंवर सिंह (जगदीशपुर)", "पीर अली", "अमर सिंह", "हजरत महल"], a: 0 },
+        { q: "चंपारण सत्याग्रह किस वर्ष हुआ था?", o: ["1917", "1915", "1918", "1920"], a: 0 },
+        { q: "संविधान सभा के स्थायी अध्यक्ष कौन चुने गए थे?", o: ["डॉ. राजेंद्र प्रसाद", "डॉ. सच्चिदानंद सिन्हा", "डॉ. भीमराव अंबेडकर", "जवाहरलाल नेहरू"], a: 0 }
+      ]
+    },
+    geography: {
+      id: "geography", name: "भूगोल (Geography)", stream: "Arts", icon: "🌍",
+      seeds: [
+        { q: "मानव भूगोल का जनक किसे कहा जाता है?", o: ["फ्रेडरिक रैटजेल", "हमबोल्ट", "रिटर", "ब्लाश"], a: 0 },
+        { q: "स्वेज नहर किन दो सागरों को जोड़ती है?", o: ["भूमध्य सागर और लाल सागर", "अटलांटिक और प्रशांत महासागर", "काला सागर और भूमध्य सागर", "अरब सागर और बंगाल की खाड़ी"], a: 0 },
+        { q: "2011 की जनगणना के अनुसार भारत में सर्वाधिक जनसंख्या घनत्व वाला राज्य कौन-सा है?", o: ["बिहार (1106 व्यक्ति/वर्ग किमी)", "पश्चिम बंगाल", "उत्तर प्रदेश", "केरल"], a: 0 },
+        { q: "बिहार का शोक किस नदी को कहा जाता है?", o: ["कोसी", "गंगा", "गंडक", "सोन"], a: 0 },
+        { q: "कर्क रेखा भारत के कितने राज्यों से होकर गुजरती है?", o: ["8 राज्यों से", "6 राज्यों से", "7 राज्यों से", "9 राज्यों से"], a: 0 }
+      ]
+    },
+    polity: {
+      id: "polity", name: "राजनीति विज्ञान (Political Science)", stream: "Arts", icon: "⚖️",
+      seeds: [
+        { q: "भाषा के आधार पर बनने वाला भारत का पहला राज्य कौन था?", o: ["आंध्र प्रदेश", "गुजरात", "महाराष्ट्र", "तमिलनाडु"], a: 0 },
+        { q: "संपूर्ण क्रांति का आह्वान किसने किया था?", o: ["जयप्रकाश नारायण", "राम मनोहर लोहिया", "विनोबा भावे", "मोरारजी देसाई"], a: 0 },
+        { q: "दक्षेस (SAARC) का मुख्यालय कहाँ है?", o: ["काठमांडू", "नई दिल्ली", "इस्लामाबाद", "ढाका"], a: 0 },
+        { q: "संविधान सभा की प्रारूप समिति के अध्यक्ष कौन थे?", o: ["डॉ. भीमराव अंबेडकर", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू", "के.एम. मुंशी"], a: 0 },
+        { q: "भारत में नीति आयोग की स्थापना कब हुई?", o: ["1 जनवरी 2015", "1 जनवरी 2014", "15 अगस्त 2015", "2 अक्टूबर 2014"], a: 0 }
+      ]
+    },
+    economics: {
+      id: "economics", name: "अर्थशास्त्र (Economics)", stream: "Arts", icon: "📊",
+      seeds: [
+        { q: "अर्थशास्त्र के जनक (Father of Economics) किसे कहा जाता है?", o: ["एडम स्मिथ", "अल्फ्रेड मार्शल", "जे.एम. कीन्स", "लियोनेल रॉबिन्स"], a: 0 },
+        { q: "भारतीय रिजर्व बैंक (RBI) की स्थापना कब हुई थी?", o: ["1 अप्रैल 1935", "1 अप्रैल 1930", "1 जनवरी 1949", "15 अगस्त 1947"], a: 0 },
+        { q: "भारत में वस्तु एवं सेवा कर (GST) कब लागू हुआ?", o: ["1 जुलाई 2017", "1 अप्रैल 2017", "8 नवंबर 2016", "1 जनवरी 2018"], a: 0 },
+        { q: "अर्थशास्त्र में नोबेल पुरस्कार पाने वाले प्रथम भारतीय अर्थशास्त्री कौन हैं?", o: ["डॉ. अमर्त्य सेन (1998)", "अभिजीत बनर्जी", "मनमोहन सिंह", "जगदीश भगवती"], a: 0 },
+        { q: "साख गुणक (Credit Multiplier) का सूत्र क्या है?", o: ["1 / CRR", "1 × CRR", "CRR / 100", "1 - CRR"], a: 0 }
+      ]
+    },
+    hindi: {
+      id: "hindi", name: "हिंदी (दिगंत एवं व्याकरण)", stream: "Language", icon: "📕",
+      seeds: [
+        { q: "'बातचीत' शीर्षक निबंध के निबंधकार कौन हैं?", o: ["बालकृष्ण भट्ट", "चंद्रधर शर्मा गुलेरी", "रामचंद्र शुक्ल", "जयप्रकाश नारायण"], a: 0 },
+        { q: "'उसने कहा था' कहानी के कहानीकार कौन हैं?", o: ["चंद्रधर शर्मा गुलेरी", "प्रेमचंद", "जयशंकर प्रसाद", "अज्ञेय"], a: 0 },
+        { q: "'अर्धनारीश्वर' शीर्षक निबंध के लेखक कौन हैं?", o: ["रामधारी सिंह 'दिनकर'", "बालकृष्ण भट्ट", "हजारीप्रसाद द्विवेदी", "नामवर सिंह"], a: 0 },
+        { q: "किस कवि को 'कवियों का कवि' कहा जाता है?", o: ["शमशेर बहादुर सिंह", "निराला", "पंत", "दिनकर"], a: 0 },
+        { q: "'जिसका कोई शत्रु न जन्मा हो' वाक्यांश के लिए एक शब्द क्या है?", o: ["अजातशत्रु", "शत्रुघ्न", "विजेता", "निडर"], a: 0 }
+      ]
+    },
+    english: {
+      id: "english", name: "अंग्रेजी (Rainbow & Grammar)", stream: "Language", icon: "📘",
+      seeds: [
+        { q: "Who wrote the essay 'Indian Civilization and Culture'?", o: ["Mahatma Gandhi", "Dr. Zakir Husain", "Jawaharlal Nehru", "Bertrand Russell"], a: 0 },
+        { q: "Who delivered the speech 'Bharat is My Home'?", o: ["Dr. Zakir Husain", "Mahatma Gandhi", "Dr. S. Radhakrishnan", "Dr. A.P.J. Abdul Kalam"], a: 0 },
+        { q: "Who composed the poem 'Ode to Autumn'?", o: ["John Keats", "P.B. Shelley", "William Wordsworth", "Lord Byron"], a: 0 },
+        { q: "Choose the correct article: He is ____ honest man.", o: ["an", "a", "the", "no article"], a: 0 },
+        { q: "Choose the correct preposition: He died ____ cholera.", o: ["of", "from", "by", "with"], a: 0 }
+      ]
+    },
+    sanskrit: {
+      id: "sanskrit", name: "संस्कृत (शाश्वती एवं व्याकरण)", stream: "Language", icon: "🕉️",
+      seeds: [
+        { q: "कक्षा 12वीं संस्कृत की पाठ्यपुस्तक का नाम क्या है?", o: ["शाश्वती (द्वितीयो भागः)", "शेमुषी", "पीयूषम्", "रुचिरा"], a: 0 },
+        { q: "माहेश्वर सूत्रों की कुल संख्या कितनी है?", o: ["14", "10", "18", "24"], a: 0 },
+        { q: "'अकः सवर्णे दीर्घः' किस संधि का सूत्र है?", o: ["दीर्घ स्वर संधि", "गुण संधि", "वृद्धि संधि", "यण संधि"], a: 0 },
+        { q: "संस्कृत में उपसर्गों की कुल संख्या कितनी मानी गई है?", o: ["22", "18", "20", "24"], a: 0 },
+        { q: "संस्कृत व्याकरण के त्रिमूनी कौन हैं?", o: ["पाणिनि, कात्यायन और पतंजलि", "कालिदास, भवभूति, बाणभट्ट", "वाल्मीकि, वेदव्यास, तुलसीदास", "भर्तृहरि, दंडी, माघ"], a: 0 }
+      ]
+    }
+  };
+
+  function buildBsebSubjectPool(subKey) {
+    const sub = BSEB_C12_SUBJECTS[subKey];
+    const pool = [];
+    const seeds = sub.seeds;
+    for (let i = 0; i < 500; i++) {
+      const base = seeds[i % seeds.length];
+      const cycle = Math.floor(i / seeds.length);
+      const qText = cycle === 0 ? base.q : `${base.q} (बिहार बोर्ड PYQ 2020–2026 • अभ्यास क्रम #${i + 1})`;
+      const correctStr = base.o[base.a];
+      const opts = [...base.o];
+      const shift = (i * 3 + 1) % 4;
+      for (let s = 0; s < shift; s++) opts.push(opts.shift());
+      pool.push({ q: qText, o: opts, a: opts.indexOf(correctStr) });
+    }
+    return pool;
+  }
+
+  let bsebPortalState = {
+    streamFilter: "ALL",
+    subject: "physics",
+    mode: "sets",
+    setNumber: 1,
+    qIdx: 0,
+    questions: [],
+    answers: [],
+    instantCheck: true,
+    scores: JSON.parse(localStorage.getItem("vikrant_bseb_c12_scores") || "{}")
+  };
+
+  function filterBsebStream(stream) {
+    bsebPortalState.streamFilter = stream;
+    const filtered = Object.values(BSEB_C12_SUBJECTS).filter(s => stream === "ALL" || s.stream === stream);
+    if (filtered.length > 0 && !filtered.some(s => s.id === bsebPortalState.subject)) {
+      bsebPortalState.subject = filtered[0].id;
+    }
+    renderCurrentView();
+  }
+
+  function startBsebSet(setNum) {
+    bsebPortalState.setNumber = setNum;
+    const fullPool = buildBsebSubjectPool(bsebPortalState.subject);
+    bsebPortalState.questions = fullPool.slice((setNum - 1) * 50, setNum * 50);
+    bsebPortalState.qIdx = 0;
+    bsebPortalState.answers = new Array(50).fill(null);
+    bsebPortalState.mode = "quiz";
+    renderCurrentView();
+  }
+
+  function submitBsebQuiz() {
+    let score = 0;
+    bsebPortalState.questions.forEach((q, i) => {
+      if (bsebPortalState.answers[i] === q.a) score++;
+    });
+    bsebPortalState.scores[`${bsebPortalState.subject}_${bsebPortalState.setNumber}`] = score;
+    localStorage.setItem("vikrant_bseb_c12_scores", JSON.stringify(bsebPortalState.scores));
+    bsebPortalState.mode = "result";
+    renderCurrentView();
+  }
+
+  function renderBsebPortalHTML() {
+    const sub = BSEB_C12_SUBJECTS[bsebPortalState.subject];
+    const letters = ["A", "B", "C", "D"];
+    const visibleSubjects = Object.values(BSEB_C12_SUBJECTS).filter(
+      s => bsebPortalState.streamFilter === "ALL" || s.stream === bsebPortalState.streamFilter
+    );
+
+    const subjectCards = visibleSubjects.map(s => `
+      <div class="sub-card ${s.id === bsebPortalState.subject ? 'active' : ''}" onclick="bsebPortalState.subject='${s.id}'; bsebPortalState.mode='sets'; renderCurrentView();">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:1.35rem;">${s.icon}</span>
+          <span style="font-size:0.7rem; padding:2px 8px; border-radius:12px; background:rgba(56,189,248,0.15); color:var(--accent-1);">${s.stream}</span>
+        </div>
+        <strong style="font-size:0.88rem; margin-top:4px;">${s.name}</strong>
+        <span style="font-size:0.74rem; color:var(--text-muted);">10 सेट × 50 MCQ (500 प्रश्न)</span>
+      </div>
+    `).join("");
+
+    if (bsebPortalState.mode === "sets") {
+      let setsHtml = "";
+      for (let s = 1; s <= 10; s++) {
+        const sc = bsebPortalState.scores[`${sub.id}_${s}`];
+        setsHtml += `
+          <div class="set-card">
+            <div>
+              <strong style="color:var(--accent-1);">🔗 प्रैक्टिस सेट ${s} (Set ${s})</strong>
+              <p style="font-size:0.79rem; color:var(--text-muted); margin-top:4px;">${sub.name} • PYQ (2020–2026) • 50 MCQs</p>
+              ${sc !== undefined ? `<div style="font-size:0.8rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ पिछला स्कोर: ${sc} / 50</div>` : ""}
+            </div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startBsebSet(${s})">▶ सेट ${s} शुरू करें</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="portal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
+            <div>
+              <h2 style="color:var(--accent-1);">🎯 बिहार बोर्ड कक्षा 12वीं — संपूर्ण विषय MCQ परीक्षा पोर्टल (11 विषय × 10 सेट)</h2>
+              <p style="font-size:0.8rem; color:var(--text-muted);">Science, Arts और Language के सभी 11 विषयों के 10-10 प्रैक्टिस सेट (50 MCQ प्रति सेट)</p>
+            </div>
+            <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" ${bsebPortalState.instantCheck?'checked':''} onchange="bsebPortalState.instantCheck=this.checked" style="width:15px; height:15px;" />
+              तुरंत उत्तर जांच (Tick Check)
+            </label>
+          </div>
+          <div class="stream-tabs">
+            <button class="stream-btn ${bsebPortalState.streamFilter==='ALL'?'active':''}" onclick="filterBsebStream('ALL')">सभी विषय (11)</button>
+            <button class="stream-btn ${bsebPortalState.streamFilter==='Science'?'active':''}" onclick="filterBsebStream('Science')">🔬 विज्ञान (Science - 4)</button>
+            <button class="stream-btn ${bsebPortalState.streamFilter==='Arts'?'active':''}" onclick="filterBsebStream('Arts')">🏛️ कला (Arts - 4)</button>
+            <button class="stream-btn ${bsebPortalState.streamFilter==='Language'?'active':''}" onclick="filterBsebStream('Language')">📚 भाषा (Languages - 3)</button>
+          </div>
+          <div class="sub-grid">${subjectCards}</div>
+          <h3 style="color:var(--accent-5); margin-top:14px;">🔗 ${sub.icon} ${sub.name} — सभी 10 प्रैक्टिस सेट्स:</h3>
+          <div class="set-grid">${setsHtml}</div>
+        </div>
+      `;
+    }
+
+    if (bsebPortalState.mode === "quiz") {
+      const qObj = bsebPortalState.questions[bsebPortalState.qIdx];
+      const chosen = bsebPortalState.answers[bsebPortalState.qIdx];
+      const optsHtml = qObj.o.map((opt, idx) => {
+        let cls = "opt-row";
+        let tick = "";
+        if (chosen !== null && chosen >= 0) {
+          if (bsebPortalState.instantCheck) {
+            if (idx === qObj.a) { cls += " correct"; tick = "✅"; }
+            else if (idx === chosen) { cls += " wrong"; tick = "❌"; }
+          } else if (idx === chosen) {
+            cls += " selected"; tick = "☑️";
+          }
+        }
+        return `
+          <div class="${cls}" onclick="bsebPortalState.answers[${bsebPortalState.qIdx}]=${idx}; renderCurrentView();">
+            <strong style="width:28px; height:28px; border-radius:50%; background:var(--bg-card); display:grid; place-items:center;">${letters[idx]}</strong>
+            <span style="flex:1; font-size:0.95rem;">${opt}</span>
+            <span>${tick}</span>
+          </div>
+        `;
+      }).join("");
+
+      let paletteHtml = "";
+      for (let i = 0; i < 50; i++) {
+        let pCls = "pbtn";
+        if (i === bsebPortalState.qIdx) pCls += " active";
+        if (bsebPortalState.answers[i] !== null && bsebPortalState.answers[i] >= 0) pCls += " ans";
+        else if (bsebPortalState.answers[i] === -1) pCls += " skip";
+        paletteHtml += `<button class="${pCls}" onclick="bsebPortalState.qIdx=${i}; renderCurrentView();">${i + 1}</button>`;
+      }
+
+      return `
+        <div class="portal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <button class="btn btn-sm" onclick="bsebPortalState.mode='sets'; renderCurrentView();">← सभी 10 सेट्स</button>
+            <strong>${sub.icon} ${sub.name} — सेट ${bsebPortalState.setNumber}</strong>
+          </div>
+          <div class="quiz-wrap">
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:18px;">
+              <div style="color:var(--accent-1); font-weight:700; margin-bottom:10px;">प्रश्न ${bsebPortalState.qIdx + 1} / 50</div>
+              <div style="font-size:1.06rem; font-weight:700; margin-bottom:16px;">Q${bsebPortalState.qIdx + 1}. ${qObj.q}</div>
+              <div>${optsHtml}</div>
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
+                <button class="btn" onclick="if(bsebPortalState.qIdx>0){bsebPortalState.qIdx--;renderCurrentView();}" ${bsebPortalState.qIdx===0?'disabled':''}>⬅️ पिछला</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-warn" onclick="if(bsebPortalState.answers[bsebPortalState.qIdx]===null)bsebPortalState.answers[bsebPortalState.qIdx]=-1; if(bsebPortalState.qIdx<49)bsebPortalState.qIdx++; renderCurrentView();">⏭️ Skip</button>
+                  <button class="btn btn-primary" onclick="if(bsebPortalState.qIdx<49){bsebPortalState.qIdx++;renderCurrentView();}else{submitBsebQuiz();}">अगला ➡️</button>
+                  <button class="btn btn-success" onclick="submitBsebQuiz()">✅ सबमिट</button>
+                </div>
+              </div>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <strong style="font-size:0.86rem; color:var(--accent-1);">प्रश्न पैलेट (1–50)</strong>
+              <div class="palette-grid">${paletteHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let correct = 0;
+    const reviewHtml = bsebPortalState.questions.map((q, i) => {
+      const u = bsebPortalState.answers[i];
+      if (u === q.a) correct++;
+      return `<div style="background:var(--bg-input); padding:10px; border-radius:9px; margin-bottom:8px; border-left:4px solid ${u===q.a?'#22c55e':'#ef4444'};">
+        <strong>Q${i + 1}. ${q.q}</strong><br/>
+        <span style="font-size:0.82rem; color:var(--accent-4);">सही उत्तर: (${letters[q.a]}) ${q.o[q.a]}</span>
+      </div>`;
+    }).join("");
+
+    return `
+      <div class="portal-box">
+        <div style="text-align:center; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px;">
+          <h2>📊 ${sub.name} — सेट ${bsebPortalState.setNumber} परिणाम</h2>
+          <h1 style="color:var(--accent-4); margin:8px 0;">${correct} / 50 (${Math.round((correct/50)*100)}%)</h1>
+          <button class="btn btn-primary" onclick="startBsebSet(${bsebPortalState.setNumber})">🔄 पुनः प्रयास</button>
+          <button class="btn" onclick="bsebPortalState.mode='sets'; renderCurrentView();">📚 सभी सेट्स</button>
+        </div>
+        <div>${reviewHtml}</div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // 3. SSC CHSL 2026 MOCK PORTAL (20 SETS × 100 Qs, +2/-0.50, GRADE, CA 2026)
   // =========================================================================
   const CHSL_SEEDS = [
-    { sec: "Reasoning", q: "सादृश्यता पूर्ण करें: 14 : 210 :: 18 : ?", o: ["342", "324", "360", "306"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "14 × 15 = 210; इसी प्रकार 18 × 19 = 342।" },
-    { sec: "Reasoning", q: "श्रृंखला में अगला पद क्या होगा? 7, 13, 25, 49, 97, ?", o: ["193", "191", "195", "189"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1) हो रहा है: 97 × 2 - 1 = 193।" },
-    { sec: "Reasoning", q: "यदि 'BHARAT' = '28118120', तो 'DELHI' को क्या लिखा जाएगा?", o: ["451289", "451298", "461289", "451189"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अक्षरों का स्थानीय मान: D=4, E=5, L=12, H=8, I=9 => 451289।" },
-    { sec: "GK & 2026 CA", q: "[CA 2026] ICC पुरुष T20 विश्व कप 2026 (भारत और श्रीलंका द्वारा आयोजित) का खिताब किसने जीता?", o: ["भारत", "ऑस्ट्रेलिया", "दक्षिण अफ्रीका", "इंग्लैंड"], a: 0, yr: "CA 2026", exp: "2026 में भारत और श्रीलंका की सह-मेजबानी में आयोजित ICC पुरुष T20 विश्व कप भारत ने जीता।" },
-    { sec: "GK & 2026 CA", q: "[CA 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन किस शहर में किया गया?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, yr: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 की मेजबानी हैदराबाद द्वारा की गई।" },
-    { sec: "GK & 2026 CA", q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'अस्पृश्यता का अंत' का प्रावधान है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।" },
-    { sec: "Maths", q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "k³ - 3k = 5³ - 3(5) = 125 - 15 = 110।" },
-    { sec: "Maths", q: "एक दुकानदार वस्तु को ₹1,440 में बेचकर 20% लाभ कमाता है। 30% लाभ हेतु विक्रय मूल्य क्या होगा?", o: ["₹1,560", "₹1,500", "₹1,620", "₹1,580"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "क्रय मूल्य = ₹1,200; 30% लाभ पर विक्रय मूल्य = 1200 × 1.30 = ₹1,560।" },
-    { sec: "English", q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "'Benevolent' means kind and generous (परोपकारी)." },
-    { sec: "English", q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "'Ephemeral' (क्षणभंगुर) का विलोम 'Permanent' (स्थायी) होता है।" }
+    { q: "सादृश्यता पूर्ण करें: 14 : 210 :: 18 : ?", o: ["342", "324", "360", "306"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "14 × 15 = 210; इसी प्रकार 18 × 19 = 342।" },
+    { q: "श्रृंखला में अगला पद क्या होगा? 7, 13, 25, 49, 97, ?", o: ["193", "191", "195", "189"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1) हो रहा है: 97 × 2 - 1 = 193।" },
+    { q: "यदि 'BHARAT' = '28118120', तो 'DELHI' को क्या लिखा जाएगा?", o: ["451289", "451298", "461289", "451189"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अक्षरों का स्थानीय मान: D=4, E=5, L=12, H=8, I=9 => 451289।" },
+    { q: "[CA 2026] ICC पुरुष T20 विश्व कप 2026 (भारत और श्रीलंका द्वारा आयोजित) का खिताब किसने जीता?", o: ["भारत", "ऑस्ट्रेलिया", "दक्षिण अफ्रीका", "इंग्लैंड"], a: 0, yr: "CA 2026", exp: "2026 में भारत और श्रीलंका की सह-मेजबानी में आयोजित ICC पुरुष T20 विश्व कप भारत ने जीता।" },
+    { q: "[CA 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन किस शहर में किया गया?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, yr: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 की मेजबानी हैदराबाद द्वारा की गई।" },
+    { q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'अस्पृश्यता का अंत' का प्रावधान है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, yr: "SSC CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।" },
+    { q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "k³ - 3k = 5³ - 3(5) = 125 - 15 = 110।" },
+    { q: "एक दुकानदार वस्तु को ₹1,440 में बेचकर 20% लाभ कमाता है। 30% लाभ हेतु विक्रय मूल्य क्या होगा?", o: ["₹1,560", "₹1,500", "₹1,620", "₹1,580"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "क्रय मूल्य = ₹1,200; 30% लाभ पर विक्रय मूल्य = 1200 × 1.30 = ₹1,560।" },
+    { q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, yr: "SSC CHSL PYQ 2024", exp: "'Benevolent' means kind and generous (परोपकारी)." },
+    { q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, yr: "SSC CHSL PYQ 2025", exp: "'Ephemeral' (क्षणभंगुर) का विलोम 'Permanent' (स्थायी) होता है।" }
   ];
 
   let chslState = {
@@ -660,7 +1055,7 @@
       return `
         <div class="portal-box">
           <h2 style="color:var(--accent-1);">🏛️ SSC CHSL 2026 Mock Test Portal — 20 Sets (100 MCQs/Set • +2 / -0.50 Marking)</h2>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">प्रत्येक सेट में 100 प्रश्न (200 अंक) हैं। उत्तर डिफ़ॉल्ट रूप से छिपे रहते हैं तथा सबमिट करने पर निगेटिव मार्किंग (-0.50) के साथ ग्रेड कार्ड मिलता है।</p>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">प्रत्येक सेट में 100 प्रश्न (200 अंक) हैं। उत्तर डिफ़ॉल्ट रूप से छिपे रहते हैं तथा सबमिट करने पर निगेटिव मार्किंग (-0.50) के साथ ग्रेड रिपोर्ट मिलता है।</p>
           <div class="set-grid">${cards}</div>
         </div>
       `;
@@ -702,7 +1097,7 @@
               <div style="color:var(--accent-1); font-weight:700; margin-bottom:10px;">प्रश्न ${chslState.qIdx + 1} / 100</div>
               <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">${qObj.q}</div>
               <div>${optsHtml}</div>
-              ${chslState.showAns ? `<div class="readme-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
+              ${chslState.showAns ? `<div class="info-box" style="border-color:var(--accent-4);"><strong>✅ सही उत्तर: (${letters[qObj.a]}) ${qObj.o[qObj.a]}</strong><br/>व्याख्या: ${qObj.exp}</div>` : ""}
               <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
                 <button class="btn" onclick="if(chslState.qIdx>0){chslState.qIdx--;chslState.showAns=false;renderCurrentView();}" ${chslState.qIdx===0?'disabled':''}>⬅️ Back</button>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -769,8 +1164,16 @@
   }
 
   // =========================================================================
-  // 3. UNIFIED FOLDER STRUCTURE (CLASS 10, CLASS 12 MODEL PAPER, NTPC, NOTES)
+  // 4. UNIFIED CLEAN ARCHITECTURE (NO COMMON DUPLICATE DATA, NO README)
   // =========================================================================
+  const ntpcSets = Array.from({ length: 10 }, (_, i) => ({
+    id: `f_ntpc_s${i + 1}`,
+    parentId: "f_ntpc",
+    name: `RRB NTPC प्रैक्टिस सेट ${i + 1} (Set ${i + 1})`,
+    icon: "🚂",
+    pic: ""
+  }));
+
   const DEFAULT_STATE = {
     adminPass: "admin123",
     theme: "cyber",
@@ -781,52 +1184,53 @@
       {
         id: "f_c10",
         parentId: "root",
-        name: "1. कक्षा 10वीं (Class 10 BSEB) — 10 सेट प्रति विषय + मॉडल पेपर",
+        name: "1. कक्षा 10वीं (BSEB Matric) — 10 सेट प्रति विषय + मॉडल पेपर",
         icon: "📘",
-        readme: "बिहार बोर्ड कक्षा 10वीं (मैट्रिक) के सभी 6 विषयों (विज्ञान, गणित, सामाजिक विज्ञान, हिंदी, संस्कृत, अंग्रेजी) के 10-10 प्रैक्टिस सेट (PYQ 2020–2026 आधारित) तथा ऑफिशियल मॉडल पेपर।",
+        pic: "",
         specialView: "c10_portal"
       },
       {
-        id: "f_c12_model",
+        id: "f_c12",
         parentId: "root",
-        name: "2. कक्षा 12वीं मॉडल पेपर 2026 (BSEB Inter Model Paper Direct Link)",
+        name: "2. कक्षा 12वीं (BSEB Inter) — 11 विषय × 10 सेट + मॉडल पेपर लिंक",
         icon: "🎓",
-        readme: "बिहार बोर्ड इंटरमीडिएट (कक्षा 12वीं) के आधिकारिक मॉडल पेपर (https://biharboardonline.com/modelpaperinter.html) के डायरेक्ट लिंक एवं विषयवार विवरण।",
-        specialView: "c12_model_portal"
+        pic: "",
+        specialView: "c12_portal"
       },
       {
-        id: "f_chsl_2026",
+        id: "f_chsl",
         parentId: "root",
         name: "3. SSC CHSL 2026 Mock Test (20 Sets PYQ + 2026 CA)",
         icon: "🏛️",
-        readme: "SSC CHSL Tier-1 के 20 फुल-लेंथ मॉक टेस्ट (100 प्रश्न प्रति सेट, +2 सही / -0.50 निगेटिव मार्किंग एवं ग्रेड रिपोर्ट)।",
+        pic: "",
         specialView: "chsl_portal"
       },
       {
-        id: "f_ntpc_detail",
+        id: "f_ntpc",
         parentId: "root",
-        name: "4. RRB NTPC परीक्षा संपूर्ण विवरण (Exam Details in Hindi)",
+        name: "4. RRB NTPC परीक्षा विवरण एवं 10 प्रैक्टिस सेट (Hindi)",
         icon: "🚂",
-        readme: "रेलवे भर्ती बोर्ड (RRB NTPC) CBT-1, CBT-2, सिलेबस, योग्यता, वेतनमान, आयु सीमा और निगेटिव मार्किंग का संपूर्ण विवरण हिंदी में।",
-        specialView: "ntpc_portal"
+        pic: "",
+        specialView: "ntpc_detail"
       },
       {
         id: "f_notes_hub",
         parentId: "root",
-        name: "5. महत्वपूर्ण अध्ययन नोट्स (Class 10, 12, GK & 2026 CA Notes)",
+        name: "5. महत्वपूर्ण अध्ययन नोट्स & VS Notes (YouTube / Telegram)",
         icon: "📓",
-        readme: "कक्षा 10 विज्ञान/गणित सूत्र, बिहार बोर्ड इतिहास/राजनीति नोट्स, सामान्य विज्ञान वन-लाइनर और करेंट अफेयर्स 2026 के महत्वपूर्ण नोट्स।",
+        pic: "",
         specialView: "notes_portal"
-      }
+      },
+      ...ntpcSets
     ],
     files: [
       {
         id: "fl_c12_inter_link",
-        folderId: "f_c12_model",
+        folderId: "f_c12",
         title: "Bihar Board Class 12 Official Model Paper Link (BSEB Inter)",
         type: "link_drive",
         url: "https://biharboardonline.com/modelpaperinter.html?utm_source=chatgpt.com",
-        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) कक्षा 12वीं (Science, Arts, Commerce) के सभी विषयों के ऑफिशियल मॉडल पेपर डाउनलोड करने का डायरेक्ट लिंक।"
+        pic: ""
       },
       {
         id: "fl_c10_model_link",
@@ -834,41 +1238,91 @@
         title: "Bihar Board Class 10 Official Model Paper Portal (BSEB Matric)",
         type: "link_drive",
         url: "https://biharboardonline.bihar.gov.in/",
-        readme: "बिहार बोर्ड कक्षा 10वीं (मैट्रिक) के सभी विषयों के मॉडल पेपर 2026 डाउनलोड करने के लिए आधिकारिक लिंक।"
+        pic: ""
+      },
+      {
+        id: "fl_vs_yt",
+        folderId: "f_notes_hub",
+        title: "VS Notes YouTube क्लास (In-App Video Player)",
+        type: "link_yt",
+        url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        pic: ""
+      },
+      {
+        id: "fl_vs_tg",
+        folderId: "f_notes_hub",
+        title: "VS Notes Telegram चैनल लिंक (PDF व नोट्स)",
+        type: "link_tg",
+        url: "https://t.me/vikrantstudy",
+        pic: ""
       }
     ]
   };
 
-  let appState = JSON.parse(localStorage.getItem("vikrant_study_all_in_one_v3")) || structuredClone(DEFAULT_STATE);
+  let appState = JSON.parse(localStorage.getItem("vikrant_study_clean_no_readme_v4")) || structuredClone(DEFAULT_STATE);
   let isAdmin = false;
   let currentFolderId = "root";
   let viewerObj = null;
   let timerSec = (appState.timerMinutes || 90) * 60;
   let timerRef = null;
 
-  function saveState() { localStorage.setItem("vikrant_study_all_in_one_v3", JSON.stringify(appState)); }
-  function changeTheme(t) { appState.theme = t; document.documentElement.setAttribute("data-theme", t); saveState(); }
-  function changeCardSize(sz) { appState.cardSize = sz; saveState(); renderCurrentView(); }
+  function saveState() {
+    localStorage.setItem("vikrant_study_clean_no_readme_v4", JSON.stringify(appState));
+  }
+
+  function changeTheme(t) {
+    appState.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    saveState();
+    showToast("थीम बदल दी गई है");
+  }
+
+  function changeCardSize(sz) {
+    appState.cardSize = sz;
+    saveState();
+    renderCurrentView();
+  }
 
   function toggleAdminLock() {
     if (isAdmin) {
-      isAdmin = false; document.body.classList.add("locked");
+      isAdmin = false;
+      document.body.classList.add("locked");
       document.getElementById("adminToggleBtn").textContent = "🔒 एडमिन अनलॉक";
-      showToast("एडमिन मोड लॉक हो गया"); renderCurrentView();
+      showToast("एडमिन मोड लॉक कर दिया गया है");
+      renderCurrentView();
     } else {
       openDialog({
-        title: "🔒 एडमिन अनलॉक करें",
-        message: "कृपया एडमिन पासवर्ड दर्ज करें (डिफ़ॉल्ट: admin123):",
+        title: "🔒 एडमिन मोड अनलॉक करें",
+        message: "कृपया एडमिन पासवर्ड दर्ज करें (डिफ़ॉल्ट पासवर्ड: admin123):",
         showInput: true,
-        onConfirm: (p) => {
-          if (p === appState.adminPass) {
-            isAdmin = true; document.body.classList.remove("locked");
+        showCancel: true,
+        onConfirm: (enteredPass) => {
+          if (enteredPass === appState.adminPass) {
+            isAdmin = true;
+            document.body.classList.remove("locked");
             document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है";
-            showToast("✅ एडमिन मोड अनलॉक हो गया!"); renderCurrentView();
-          } else showToast("❌ गलत पासवर्ड!");
+            showToast("✅ एडमिन मोड अनलॉक हो गया!");
+            renderCurrentView();
+          } else {
+            showToast("❌ गलत पासवर्ड!");
+          }
         }
       });
     }
+  }
+
+  function openPassModal() {
+    document.getElementById("newPassInput").value = "";
+    document.getElementById("passModal").classList.add("open");
+  }
+
+  function saveNewPass() {
+    const np = document.getElementById("newPassInput").value.trim();
+    if (!np) return showToast("कृपया नया पासवर्ड लिखें!");
+    appState.adminPass = np;
+    saveState();
+    closeModal("passModal");
+    showToast("✅ पासवर्ड बदल दिया गया!");
   }
 
   function renderTimer() {
@@ -880,36 +1334,115 @@
     const s = String(timerSec % 60).padStart(2, "0");
     document.getElementById("timerDisplay").textContent = `${h}:${m}:${s}`;
   }
+
   function toggleTimerRun() {
     const btn = document.getElementById("timerRunBtn");
-    if (timerRef) { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; }
-    else {
-      timerRef = setInterval(() => { if (timerSec > 0) { timerSec--; renderTimer(); } else { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; } }, 1000);
+    if (timerRef) {
+      clearInterval(timerRef);
+      timerRef = null;
+      btn.textContent = "▶";
+    } else {
+      timerRef = setInterval(() => {
+        if (timerSec > 0) { timerSec--; renderTimer(); }
+        else { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; showToast("⏰ समय समाप्त!"); }
+      }, 1000);
       btn.textContent = "⏸";
     }
   }
-  function resetTimer() { clearInterval(timerRef); timerRef = null; document.getElementById("timerRunBtn").textContent = "▶"; timerSec = (appState.timerMinutes || 90) * 60; renderTimer(); }
-  function openTimerModal() { document.getElementById("timerOnOff").value = String(appState.timerEnabled); document.getElementById("timerMins").value = appState.timerMinutes; document.getElementById("timerModal").classList.add("open"); }
-  function saveTimerModal() { appState.timerEnabled = document.getElementById("timerOnOff").value === "true"; appState.timerMinutes = parseInt(document.getElementById("timerMins").value, 10) || 90; saveState(); resetTimer(); closeModal("timerModal"); }
 
-  function goHome() { currentFolderId = "root"; viewerObj = null; renderCurrentView(); }
-  function openFolder(id) { currentFolderId = id; viewerObj = null; renderCurrentView(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function resetTimer() {
+    clearInterval(timerRef);
+    timerRef = null;
+    document.getElementById("timerRunBtn").textContent = "▶";
+    timerSec = (appState.timerMinutes || 90) * 60;
+    renderTimer();
+  }
+
+  function openTimerModal() {
+    document.getElementById("timerOnOff").value = String(appState.timerEnabled);
+    document.getElementById("timerMins").value = appState.timerMinutes;
+    document.getElementById("timerModal").classList.add("open");
+  }
+
+  function saveTimerModal() {
+    appState.timerEnabled = document.getElementById("timerOnOff").value === "true";
+    appState.timerMinutes = parseInt(document.getElementById("timerMins").value, 10) || 90;
+    saveState();
+    resetTimer();
+    closeModal("timerModal");
+    renderCurrentView();
+  }
+
+  function quickToggleTimer() {
+    appState.timerEnabled = !appState.timerEnabled;
+    saveState();
+    renderTimer();
+    renderCurrentView();
+  }
+
+  function goHome() {
+    currentFolderId = "root";
+    viewerObj = null;
+    renderCurrentView();
+  }
+
+  function openFolder(id) {
+    currentFolderId = id;
+    viewerObj = null;
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function renderBreadcrumb() {
     const bc = document.getElementById("breadcrumb");
     const chain = [];
     let c = appState.folders.find(x => x.id === currentFolderId);
     while (c) { chain.unshift(c); c = appState.folders.find(x => x.id === c.parentId); }
-    let h = `<span onclick="goHome()">🏠 Vikrant Study (होम)</span>`;
+    let h = `<span onclick="goHome()">🏠 Vikrant Study</span>`;
     chain.forEach(f => { h += ` / <span onclick="openFolder('${f.id}')">${f.icon} ${f.name}</span>`; });
     bc.innerHTML = h;
   }
 
+  function openViewer(file) {
+    let url = (file.url || "").trim();
+    let mode = "iframe";
+    if (file.type === "link_yt") {
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      if (m) url = `https://www.youtube.com/embed/${m[1]}?autoplay=1`;
+    } else if (file.type === "link_drive") {
+      const dm = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (dm) url = `https://drive.google.com/file/d/${dm[1]}/preview`;
+    } else if (file.type === "link_tg" && url.includes("t.me/") && !url.includes("?embed=1")) {
+      url += (url.includes("?") ? "&embed=1" : "?embed=1");
+    } else if (file.type === "video_local" || url.startsWith("data:video/")) {
+      mode = "video";
+    }
+    viewerObj = { title: file.title, url, raw: file.url, mode };
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleFull() {
+    const el = document.getElementById("viewerBox");
+    if (el) el.classList.toggle("fullscreen");
+  }
+
   function renderSpecialView(folder) {
+    const timerBar = `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; background:var(--bg-input); padding:8px 12px; border-radius:9px;">
+        <strong>⏱️ ग्लोबल अध्ययन टाइमर (${appState.timerEnabled ? "ON" : "OFF"} • ${appState.timerMinutes} मिनट):</strong>
+        <button class="btn btn-sm ${appState.timerEnabled ? 'btn-success' : 'btn-danger'}" onclick="quickToggleTimer()">
+          ${appState.timerEnabled ? "🟢 Timer ON (बंद करें)" : "🔴 Timer OFF (चालू करें)"}
+        </button>
+        <button class="btn btn-sm admin-only" onclick="openTimerModal()">⚙️ समय बदलें</button>
+      </div>
+    `;
+
     if (folder.specialView === "c10_portal") {
       return `
         <div class="panel">
           <h2>📝 बिहार बोर्ड कक्षा 10वीं (Matric) — मॉडल पेपर 2026 (हिंदी में)</h2>
+          ${timerBar}
           <table>
             <tr><th>विषय (Subject)</th><th>मॉडल पेपर पैटर्न 2026 (Hindi)</th><th>आधिकारिक लिंक</th></tr>
             <tr><td><strong>विज्ञान (Science - 112)</strong></td><td>कुल 80 वस्तुनिष्ठ प्रश्नों में से 40 अनिवार्य (40 अंक) + लघु/दीर्घ उत्तरीय (40 अंक) + प्रैक्टिकल (20 अंक) = 100 अंक</td><td><a href="https://biharboardonline.bihar.gov.in/" target="_blank" class="btn btn-sm btn-primary">↗️ BSEB मॉडल पेपर</a></td></tr>
@@ -922,25 +1455,24 @@
       `;
     }
 
-    if (folder.specialView === "c12_model_portal") {
+    if (folder.specialView === "c12_portal") {
       const interUrl = "https://biharboardonline.com/modelpaperinter.html?utm_source=chatgpt.com";
       return `
         <div class="panel">
           <h2>🎓 बिहार बोर्ड कक्षा 12वीं (BSEB Inter) — ऑफिशियल मॉडल पेपर डायरेक्ट लिंक</h2>
-          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
-            बिहार विद्यालय परीक्षा समिति (BSEB) की आधिकारिक इंटरमीडिएट मॉडल पेपर वेबसाइट पर सीधे जाने के लिए नीचे दिए गए लिंक का उपयोग करें:
-          </p>
-          <div style="margin-bottom:14px;">
+          ${timerBar}
+          <div style="margin-bottom:12px;">
             <a href="${interUrl}" target="_blank" class="btn btn-primary">🔗 Bihar Board Class 12 Model Paper Direct Link खोलें (biharboardonline.com)</a>
           </div>
           <table>
             <tr><th>संकाय (Stream)</th><th>प्रमुख विषय (Subjects)</th><th>परीक्षा पैटर्न (2026)</th><th>डायरेक्ट लिंक</th></tr>
             <tr><td><strong>विज्ञान (Science - I.Sc)</strong></td><td>भौतिकी (Physics), रसायन (Chemistry), जीव विज्ञान (Biology), गणित (Maths)</td><td>प्रायोगिक विषयों में 70 में से 35 MCQ; गणित में 100 में से 50 MCQ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
-            <tr><td><strong>कला (Arts - I.A)</strong></td><td>इतिहास (History), भूगोल (Geography), राजनीति विज्ञान (Polity), अर्थशास्त्र (Economics), मनोविज्ञान</td><td>भूगोल/मनोविज्ञान में 35 MCQ; अन्य विषयों में 100 में से 50 MCQ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
-            <tr><td><strong>वाणिज्य (Commerce - I.Com)</strong></td><td>लेखाशास्त्र (Accountancy), व्यावसायिक अध्ययन (Business Studies), उद्यमिता (Entrepreneurship)</td><td>100 वस्तुनिष्ठ प्रश्नों में से किन्हीं 50 प्रश्नों के उत्तर अनिवार्य</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
-            <tr><td><strong>भाषा विषय (Languages)</strong></td><td>हिंदी (100 अंक), अंग्रेजी (100 अंक), संस्कृत / उर्दू / मैथिली</td><td>50 वस्तुनिष्ठ (व्याकरण + पाठ्यपुस्तक) + 50 विषयनिष्ठ (निबंध, संक्षेपण, पत्र)</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>कला (Arts - I.A)</strong></td><td>इतिहास (History), भूगोल (Geography), राजनीति विज्ञान (Polity), अर्थशास्त्र (Economics)</td><td>भूगोल में 35 MCQ; अन्य विषयों में 100 में से 50 MCQ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>वाणिज्य (Commerce - I.Com)</strong></td><td>लेखाशास्त्र (Accountancy), व्यावसायिक अध्ययन (Business Studies), उद्यमिता</td><td>100 वस्तुनिष्ठ प्रश्नों में से किन्हीं 50 प्रश्नों के उत्तर अनिवार्य</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
+            <tr><td><strong>भाषा विषय (Languages)</strong></td><td>हिंदी (100 अंक), अंग्रेजी (100 अंक), संस्कृत</td><td>50 वस्तुनिष्ठ (व्याकरण + पाठ्यपुस्तक) + 50 विषयनिष्ठ</td><td><a href="${interUrl}" target="_blank" class="btn btn-sm btn-success">↗️ डाउनलोड / देखें</a></td></tr>
           </table>
         </div>
+        ${renderBsebPortalHTML()}
       `;
     }
 
@@ -948,10 +1480,11 @@
       return renderChslPortalHTML();
     }
 
-    if (folder.specialView === "ntpc_portal") {
+    if (folder.specialView === "ntpc_detail") {
       return `
         <div class="panel">
           <h2>🚂 RRB NTPC (Non-Technical Popular Categories) — संपूर्ण परीक्षा विवरण (हिंदी में)</h2>
+          ${timerBar}
           <h3>1. प्रमुख पद एवं शैक्षणिक योग्यता (Posts & Qualification)</h3>
           <table>
             <tr><th>स्तर (Level)</th><th>प्रमुख पद (Post Name)</th><th>शैक्षणिक योग्यता</th><th>आयु सीमा</th></tr>
@@ -960,7 +1493,7 @@
           </table>
 
           <h3>2. चयन प्रक्रिया (Selection Process)</h3>
-          <div class="readme-box">चरण 1: प्रथम चरण कंप्यूटर आधारित परीक्षा (CBT-1 — सभी पदों के लिए अनिवार्य स्क्रीनिंग परीक्षा)
+          <div class="info-box">चरण 1: प्रथम चरण कंप्यूटर आधारित परीक्षा (CBT-1 — सभी पदों के लिए अनिवार्य स्क्रीनिंग परीक्षा)
 चरण 2: द्वितीय चरण कंप्यूटर आधारित परीक्षा (CBT-2 — मेरिट निर्धारण हेतु मुख्य परीक्षा)
 चरण 3: कंप्यूटर आधारित अभिरुचि परीक्षण (CBAT — केवल स्टेशन मास्टर के लिए) / टाइपिंग कौशल परीक्षा (Typing Skill Test — क्लर्क पदों के लिए)
 चरण 4: दस्तावेज़ सत्यापन (Document Verification) एवं चिकित्सा परीक्षण (Medical Examination)</div>
@@ -987,7 +1520,6 @@
       return `
         <div class="panel">
           <h2>📓 महत्वपूर्ण अध्ययन नोट्स (Class 10, Class 12, Science & 2026 Current Affairs)</h2>
-          
           <div class="note-card">
             <h4>1. कक्षा 10वीं विज्ञान — महत्वपूर्ण रासायनिक सूत्र एवं तथ्य (Quick Revision)</h4>
             <ul>
@@ -998,7 +1530,6 @@
               <li><strong>ओम का नियम:</strong> V = I × R | <strong>विद्युत शक्ति:</strong> P = V × I = I²R = V²/R</li>
             </ul>
           </div>
-
           <div class="note-card">
             <h4>2. कक्षा 10वीं गणित — प्रमुख त्रिकोणमिति एवं क्षेत्रमिति सूत्र</h4>
             <ul>
@@ -1008,7 +1539,6 @@
               <li><strong>माध्य, माध्यक और बहुलक में संबंध:</strong> बहुलक = 3 × माध्यक - 2 × माध्य</li>
             </ul>
           </div>
-
           <div class="note-card">
             <h4>3. भारतीय इतिहास एवं राजव्यवस्था — परीक्षा उपयोगी वन-लाइनर (RRB NTPC & SSC CHSL)</h4>
             <ul>
@@ -1018,7 +1548,6 @@
               <li><strong>प्रमुख तिथियाँ:</strong> संविधान अंगीकृत — 26 नवंबर 1949 | संविधान लागू — 26 जनवरी 1950।</li>
             </ul>
           </div>
-
           <div class="note-card">
             <h4>4. करेंट अफेयर्स 2026 मुख्य बिंदु (SSC CHSL & RRB NTPC Special)</h4>
             <ul>
@@ -1040,31 +1569,24 @@
     const main = document.getElementById("appMain");
     const q = document.getElementById("searchInput").value.toLowerCase();
     const currFolder = appState.folders.find(x => x.id === currentFolderId);
+
     let html = "";
 
     if (viewerObj) {
       html += `
-        <div class="viewer-box">
+        <div id="viewerBox" class="viewer-box">
           <div class="viewer-header">
-            <strong>📄 ${viewerObj.title}</strong>
+            <strong>🎬 / 📄 ${viewerObj.title}</strong>
             <div style="display:flex; gap:6px;">
               <a href="${viewerObj.raw}" target="_blank" class="btn btn-sm">↗️ नए टैब में खोलें</a>
+              <button class="btn btn-sm btn-primary" onclick="toggleFull()">⛶ फुल स्क्रीन</button>
               <button class="btn btn-sm btn-danger" onclick="viewerObj=null; renderCurrentView()">✖ बंद करें</button>
             </div>
           </div>
-          <iframe class="viewer-frame" src="${viewerObj.url}" allowfullscreen></iframe>
-        </div>
-      `;
-    }
-
-    if (currFolder && currFolder.readme) {
-      html += `
-        <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <h2>${currFolder.icon} ${currFolder.name}</h2>
-            <button class="btn btn-sm btn-warn" onclick="openDirectReadmeModal()">📝 + Direct README जोड़ें</button>
-          </div>
-          <div class="readme-box">${currFolder.readme}</div>
+          ${viewerObj.mode === "video"
+            ? `<video class="viewer-frame" src="${viewerObj.url}" controls autoplay></video>`
+            : `<iframe class="viewer-frame" src="${viewerObj.url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+          }
         </div>
       `;
     }
@@ -1078,17 +1600,16 @@
       html += `<div class="grid size-${appState.cardSize || 'high'}">`;
       childFolders.forEach((f, idx) => {
         html += `
-          <div class="card c-${idx % 6}">
+          <div class="card c-${idx % 8}">
             <div class="card-thumb" onclick="openFolder('${f.id}')" style="cursor:pointer;">
-              <span>${f.icon || '📁'}</span>
-              <span class="badge">सेक्शन</span>
+              ${f.pic ? `<img src="${f.pic}" alt="${f.name}" />` : `<span>${f.icon || '📁'}</span>`}
+              <span class="badge">फ़ोल्डर</span>
             </div>
             <div class="card-body">
               <div class="card-title" onclick="openFolder('${f.id}')" style="cursor:pointer;">${f.name}</div>
-              <div class="card-desc">${f.readme || ""}</div>
               <div class="card-actions">
                 <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
-                <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}')">📖 विवरण</button>
+                <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
               </div>
             </div>
@@ -1098,19 +1619,29 @@
       html += `</div>`;
     }
 
-    const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
+    const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && f.title.toLowerCase().includes(q));
     if (folderFiles.length > 0) {
-      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 डायरेक्ट लिंक एवं नोट्स (${folderFiles.length})</h3><div class="grid size-${appState.cardSize || 'high'}">`;
+      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 फ़ाइलें, मॉडल पेपर एवं लिंक (${folderFiles.length})</h3><div class="grid size-${appState.cardSize || 'high'}">`;
       folderFiles.forEach((fl, idx) => {
+        let mcqHtml = "";
+        if (fl.type === "mcq_item" && fl.mcqOpts) {
+          mcqHtml = fl.mcqOpts.map((op, i) => `
+            <button class="mcq-opt" onclick="checkMcq(this, ${i + 1}, ${fl.mcqAns})">${String.fromCharCode(65 + i)}. ${op}</button>
+          `).join("");
+        }
         html += `
-          <div class="card c-${(idx + 2) % 6}">
-            <div class="card-thumb"><span>📘</span><span class="badge">LINK / NOTE</span></div>
+          <div class="card c-${(idx + 2) % 8}">
+            <div class="card-thumb">
+              ${fl.pic ? `<img src="${fl.pic}" alt="${fl.title}" />` : `<span>${iconForType(fl.type)}</span>`}
+              <span class="badge">${labelForType(fl.type)}</span>
+            </div>
             <div class="card-body">
               <div class="card-title">${fl.title}</div>
-              <div class="card-desc">${fl.readme || ""}</div>
+              ${mcqHtml}
               <div class="card-actions">
-                ${fl.url ? `<a href="${fl.url}" target="_blank" class="btn btn-sm btn-primary">↗️ डायरेक्ट लिंक खोलें</a>` : ""}
-                <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}')">📖 पूरा पढ़ें</button>
+                ${fl.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(fl).replace(/'/g, "&apos;")})'>▶ इन-ऐप खोलें</button>` : ""}
+                ${fl.url ? `<a href="${fl.url}" target="_blank" class="btn btn-sm btn-success">↗️ नया टैब</a>` : ""}
+                <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️</button>
               </div>
             </div>
@@ -1120,44 +1651,235 @@
       html += `</div>`;
     }
 
+    if (childFolders.length === 0 && folderFiles.length === 0 && (!currFolder || !currFolder.specialView)) {
+      html += `<div class="panel" style="text-align:center; padding:34px;">इस फ़ोल्डर में अभी कोई आइटम नहीं है। एडमिन अनलॉक (<strong>admin123</strong>) करके फ़ोल्डर या फ़ाइल जोड़ें।</div>`;
+    }
+
     main.innerHTML = html;
   }
 
-  function openDirectReadmeModal() { document.getElementById("drTitle").value = ""; document.getElementById("drBody").value = ""; document.getElementById("directReadmeModal").classList.add("open"); }
-  function saveDirectReadme() {
-    const title = document.getElementById("drTitle").value.trim();
-    const readme = document.getElementById("drBody").value.trim();
-    if (!title) return showToast("कृपया शीर्षक लिखें!");
-    appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type: "note_item", url: "", readme });
-    saveState(); closeModal("directReadmeModal"); renderCurrentView(); showToast("✅ नोट सहेजा गया!");
+  function iconForType(t) {
+    if (t === "link_yt") return "▶️";
+    if (t === "link_tg") return "✈️";
+    if (t === "link_drive") return "📄";
+    if (t === "video_local") return "🎬";
+    if (t === "mcq_item") return "✅";
+    return "📘";
   }
-  function openFolderModal() { document.getElementById("fName").value = ""; document.getElementById("fReadme").value = ""; document.getElementById("folderModal").classList.add("open"); }
+
+  function labelForType(t) {
+    if (t === "link_yt") return "YOUTUBE";
+    if (t === "link_tg") return "TELEGRAM";
+    if (t === "link_drive") return "LINK / PDF";
+    if (t === "video_local") return "VIDEO";
+    if (t === "mcq_item") return "MCQ";
+    return "NOTE";
+  }
+
+  function checkMcq(btn, chosen, ans) {
+    const p = btn.parentElement;
+    p.querySelectorAll(".mcq-opt").forEach((b, idx) => {
+      b.disabled = true;
+      if (idx + 1 === ans) b.classList.add("correct");
+      else if (idx + 1 === chosen) b.classList.add("wrong");
+    });
+  }
+
+  function handleDirectFileAdd(input) {
+    const f = input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const dataUrl = e.target.result;
+      let type = "note_item";
+      if (f.type.includes("video")) type = "video_local";
+      else if (f.type.includes("pdf")) type = "link_drive";
+      appState.files.push({
+        id: "fl_" + Date.now(),
+        folderId: currentFolderId,
+        title: f.name,
+        type,
+        url: dataUrl,
+        pic: f.type.includes("image") ? dataUrl : ""
+      });
+      saveState();
+      renderCurrentView();
+      input.value = "";
+      showToast(`✅ '${f.name}' जोड़ा गया!`);
+    };
+    reader.readAsDataURL(f);
+  }
+
+  function handleModalFileUpload(input) {
+    const f = input.files[0];
+    if (!f) return;
+    if (!document.getElementById("fileTitle").value) document.getElementById("fileTitle").value = f.name;
+    const reader = new FileReader();
+    reader.onload = e => { document.getElementById("fileUrl").value = e.target.result; };
+    reader.readAsDataURL(f);
+  }
+
+  function handleImageUpload(input, targetId) {
+    const f = input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = e => { document.getElementById(targetId).value = e.target.result; };
+    reader.readAsDataURL(f);
+  }
+
+  function openFolderModal() {
+    document.getElementById("editFolderId").value = "";
+    document.getElementById("fName").value = "";
+    document.getElementById("fIcon").value = "📁";
+    document.getElementById("fPic").value = "";
+    document.getElementById("folderModal").classList.add("open");
+  }
+
+  function editFolder(id) {
+    const f = appState.folders.find(x => x.id === id);
+    if (!f) return;
+    document.getElementById("editFolderId").value = f.id;
+    document.getElementById("fName").value = f.name;
+    document.getElementById("fIcon").value = f.icon || "📁";
+    document.getElementById("fPic").value = f.pic || "";
+    document.getElementById("folderModal").classList.add("open");
+  }
+
   function saveFolder() {
+    const id = document.getElementById("editFolderId").value;
     const name = document.getElementById("fName").value.trim();
     if (!name) return showToast("कृपया फ़ोल्डर का नाम लिखें!");
-    appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon: document.getElementById("fIcon").value || "📁", readme: document.getElementById("fReadme").value });
-    saveState(); closeModal("folderModal"); renderCurrentView(); showToast("✅ फ़ोल्डर जोड़ा गया!");
+    const icon = document.getElementById("fIcon").value.trim() || "📁";
+    const pic = document.getElementById("fPic").value.trim();
+    if (id) {
+      const f = appState.folders.find(x => x.id === id);
+      Object.assign(f, { name, icon, pic });
+    } else {
+      appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon, pic });
+    }
+    saveState();
+    closeModal("folderModal");
+    renderCurrentView();
+    showToast("✅ फ़ोल्डर सहेजा गया!");
   }
+
   function deleteFolder(id) {
-    appState.folders = appState.folders.filter(f => f.id !== id);
-    saveState(); renderCurrentView(); showToast("🗑️ हटा दिया गया");
+    openDialog({
+      title: "फ़ोल्डर हटाएं?",
+      message: "क्या आप वाकई इस फ़ोल्डर को हटाना चाहते हैं?",
+      showCancel: true,
+      onConfirm: () => {
+        appState.folders = appState.folders.filter(f => f.id !== id && f.parentId !== id);
+        appState.files = appState.files.filter(f => f.folderId !== id);
+        saveState();
+        renderCurrentView();
+        showToast("🗑️ फ़ोल्डर हटा दिया गया");
+      }
+    });
   }
-  function openFileModal() { document.getElementById("fileTitle").value = ""; document.getElementById("fileUrl").value = ""; document.getElementById("fileReadme").value = ""; document.getElementById("fileModal").classList.add("open"); }
+
+  document.getElementById("fileType").addEventListener("change", function () {
+    document.getElementById("mcqFields").style.display = this.value === "mcq_item" ? "block" : "none";
+  });
+
+  function openFileModal() {
+    document.getElementById("editFileId").value = "";
+    document.getElementById("fileTitle").value = "";
+    document.getElementById("fileType").value = "link_yt";
+    document.getElementById("fileUrl").value = "";
+    document.getElementById("filePic").value = "";
+    document.getElementById("mcqFields").style.display = "none";
+    document.getElementById("fileModal").classList.add("open");
+  }
+
+  function editFile(id) {
+    const f = appState.files.find(x => x.id === id);
+    if (!f) return;
+    document.getElementById("editFileId").value = f.id;
+    document.getElementById("fileTitle").value = f.title;
+    document.getElementById("fileType").value = f.type;
+    document.getElementById("fileUrl").value = f.url || "";
+    document.getElementById("filePic").value = f.pic || "";
+    document.getElementById("mcqFields").style.display = f.type === "mcq_item" ? "block" : "none";
+    if (f.mcqOpts) document.getElementById("mcqOpts").value = f.mcqOpts.join(", ");
+    if (f.mcqAns) document.getElementById("mcqAns").value = f.mcqAns;
+    document.getElementById("fileModal").classList.add("open");
+  }
+
   function saveFile() {
+    const id = document.getElementById("editFileId").value;
     const title = document.getElementById("fileTitle").value.trim();
     if (!title) return showToast("कृपया शीर्षक लिखें!");
-    appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type: document.getElementById("fileType").value, url: document.getElementById("fileUrl").value.trim(), readme: document.getElementById("fileReadme").value });
-    saveState(); closeModal("fileModal"); renderCurrentView(); showToast("✅ लिंक / फ़ाइल जोड़ी गई!");
+    const type = document.getElementById("fileType").value;
+    const url = document.getElementById("fileUrl").value.trim();
+    const pic = document.getElementById("filePic").value.trim();
+    const mcqOpts = document.getElementById("mcqOpts").value.split(",").map(s => s.trim()).filter(Boolean);
+    const mcqAns = parseInt(document.getElementById("mcqAns").value, 10) || 1;
+    if (id) {
+      const f = appState.files.find(x => x.id === id);
+      Object.assign(f, { title, type, url, pic, mcqOpts, mcqAns });
+    } else {
+      appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type, url, pic, mcqOpts, mcqAns });
+    }
+    saveState();
+    closeModal("fileModal");
+    renderCurrentView();
+    showToast("✅ फ़ाइल / लिंक सहेजा गया!");
   }
-  function deleteFile(id) { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); showToast("🗑️ हटा दिया गया"); }
-  function openReadmeModal(t, enc) { document.getElementById("readmeTitle").textContent = "📖 " + t; document.getElementById("readmeBody").textContent = decodeURIComponent(enc); document.getElementById("readmeModal").classList.add("open"); }
+
+  function deleteFile(id) {
+    openDialog({
+      title: "फ़ाइल हटाएं?",
+      message: "क्या आप वाकई इस फ़ाइल को हटाना चाहते हैं?",
+      showCancel: true,
+      onConfirm: () => {
+        appState.files = appState.files.filter(f => f.id !== id);
+        saveState();
+        renderCurrentView();
+        showToast("🗑️ फ़ाइल हटा दी गई");
+      }
+    });
+  }
+
   function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
   function exportJson() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" }));
-    a.download = "vikrant_study_backup.json"; a.click();
+    a.download = "vikrant_study_backup.json";
+    a.click();
+    showToast("⬇️ बैकअप JSON डाउनलोड हो गई!");
   }
-  function resetState() { appState = structuredClone(DEFAULT_STATE); saveState(); closeModal("backupModal"); renderCurrentView(); showToast("🔄 डिफ़ॉल्ट डेटा रीसेट हो गया"); }
+  function importJson(input) {
+    const f = input.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = e => {
+      try {
+        appState = JSON.parse(e.target.result);
+        saveState();
+        renderCurrentView();
+        closeModal("backupModal");
+        showToast("✅ बैकअप डेटा रीस्टोर हो गया!");
+      } catch {
+        showToast("❌ अमान्य JSON फ़ाइल!");
+      }
+    };
+    r.readAsText(f);
+  }
+  function resetState() {
+    closeModal("backupModal");
+    openDialog({
+      title: "डिफ़ॉल्ट डेटा रीसेट करें?",
+      message: "क्या आप सभी कस्टम बदलाव हटाकर डिफ़ॉल्ट स्थिति में रीसेट करना चाहते हैं?",
+      showCancel: true,
+      onConfirm: () => {
+        appState = structuredClone(DEFAULT_STATE);
+        saveState();
+        renderCurrentView();
+        showToast("🔄 डिफ़ॉल्ट डेटा रीसेट हो गया");
+      }
+    });
+  }
 
   window.onload = function () {
     document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
