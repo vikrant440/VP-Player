@@ -1,157 +1,1479 @@
-import React, { useState } from 'react';
-import {
-  View, Text, TouchableOpacity,
-  StyleSheet, StatusBar, ScrollView
-} from 'react-native';
+```html
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>वीप्लेयर (VPlayer) - HD वीडियो प्लेयर</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-export default function App() {
-  const [tab, setTab] = useState('Home');
+    <!-- HLS.js for .m3u8 Network Streams -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
-  const tabs = ['Home', 'Videos', 'Music', 'Settings'];
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rocks: {
+                            black: '#050505',
+                            surface: '#121212',
+                            card: '#191919',
+                            border: '#2A2A2A',
+                            orange: '#FF5500',
+                            orangeDark: '#331608',
+                            red: '#E62117',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-  return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
 
-      <View style={styles.header}>
-        <Text style={styles.logo}>♫ VS PLAYER</Text>
-        <Text style={styles.profile}>●</Text>
-      </View>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            user-select: none;
+        }
 
-      <ScrollView>
-        <Text style={styles.welcome}>Welcome Back!</Text>
-        <Text style={styles.sub}>
-          Your Media. Your Style.
-        </Text>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e2e2e;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5500;
+        }
 
-        <Text style={styles.heading}>YOUR LIBRARY</Text>
+        /* Stylized Rocks Player Logo Font Effect */
+        .rocks-logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.92;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #FFFFFF 20%, #B8B8B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-        <View style={styles.row}>
-          <TouchableOpacity
-            style={styles.card}
-            onPress={() => setTab('Videos')}>
-            <Text style={styles.icon}>▶</Text>
-            <Text style={styles.title}>Videos</Text>
-            <Text style={styles.sub}>Watch videos</Text>
-          </TouchableOpacity>
+        /* Custom Range Sliders (Orange Accent like Image 3 & 4) */
+        input[type="range"].rocks-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #404040;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
 
-          <TouchableOpacity
-            style={styles.card}
-            onPress={() => setTab('Music')}>
-            <Text style={styles.icon}>♫</Text>
-            <Text style={styles.title}>Music</Text>
-            <Text style={styles.sub}>Listen to songs</Text>
-          </TouchableOpacity>
-        </View>
+        input[type="range"].rocks-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #FF4500;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.6);
+            transition: transform 0.15s ease;
+        }
 
-        <View style={styles.player}>
-          <Text style={styles.heading}>NOW PLAYING</Text>
-          <Text style={styles.icon}>🎵</Text>
-          <Text style={styles.title}>Nothing Playing</Text>
-          <Text style={styles.sub}>
-            Select music from your library
-          </Text>
-          <Text style={styles.controls}>|◀    ▶    ▶|</Text>
-        </View>
+        input[type="range"].rocks-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
 
-        <View style={styles.player}>
-          <Text style={styles.title}>{tab}</Text>
-          <Text style={styles.sub}>
-            {tab === 'Home'
-              ? 'Welcome to VS Player'
-              : tab === 'Videos'
-              ? 'Your Video Library'
-              : tab === 'Music'
-              ? 'Your Music Library'
-              : 'App Settings'}
-          </Text>
-        </View>
-      </ScrollView>
+        /* Bottom Sheet & Modal Transitions */
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .bottom-sheet {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
-      <View style={styles.nav}>
-        {tabs.map(item => (
-          <TouchableOpacity
-            key={item}
-            onPress={() => setTab(item)}>
-            <Text style={{
-              color: tab === item ? '#B78AFF' : '#888',
-              fontSize: 12,
-              fontWeight: 'bold'
-            }}>
-              {item}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-    </View>
-  );
-}
+        /* Brightness Overlay */
+        #brightnessOverlay {
+            pointer-events: none;
+            background-color: #000000;
+            opacity: 0;
+            transition: opacity 0.1s linear;
+        }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0B0B12',
-    padding: 20,
-    paddingTop: 55
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
-  logo: {
-    color: '#B78AFF',
-    fontSize: 27,
-    fontWeight: 'bold'
-  },
-  profile: { color: '#B78AFF', fontSize: 25 },
-  welcome: {
-    color: 'white',
-    fontSize: 29,
-    fontWeight: 'bold',
-    marginTop: 35
-  },
-  sub: { color: '#999', marginTop: 7 },
-  heading: {
-    color: '#B78AFF',
-    fontWeight: 'bold',
-    marginTop: 30,
-    marginBottom: 15
-  },
-  row: { flexDirection: 'row', gap: 12 },
-  card: {
-    flex: 1,
-    backgroundColor: '#211B32',
-    padding: 18,
-    borderRadius: 20
-  },
-  icon: {
-    color: '#B78AFF',
-    fontSize: 36,
-    marginVertical: 12
-  },
-  title: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold'
-  },
-  player: {
-    backgroundColor: '#191925',
-    padding: 20,
-    borderRadius: 20,
-    marginTop: 25,
-    alignItems: 'center'
-  },
-  controls: {
-    color: '#B78AFF',
-    fontSize: 25,
-    marginTop: 15
-  },
-  nav: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    padding: 18,
-    backgroundColor: '#191925',
-    borderRadius: 15,
-    marginTop: 10
-  }
-});
+        /* Pulse animation for Fast Play */
+        @keyframes fastPlayPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.85; }
+        }
+        .fast-play-badge {
+            animation: fastPlayPulse 0.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-rocks-black text-white min-h-screen flex flex-col">
+
+    <!-- ==================== TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-30 bg-rocks-black/95 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <!-- Hamburger Menu Button -->
+            <button onclick="toggleDrawer(true)" class="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition" aria-label="मेनू खोलें">
+                <i data-lucide="menu" class="w-6 h-6 text-white"></i>
+            </button>
+
+            <!-- ROCKS PLAYER Logo (Matching Image 1) -->
+            <!-- VPlayer Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetToHome()">
+                <div class="relative w-10 h-10 rounded-full bg-rocks-red flex items-center justify-center shadow-lg shadow-red-600/30">
+                    <!-- Play Triangle -->
+                    <svg class="w-5 h-5 text-white fill-current ml-0.5" viewBox="0 0 24 24">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <!-- Blue HD Badge -->
+                    <span class="absolute -top-0.5 -right-1 bg-sky-500 text-white text-[9px] font-extrabold px-1 py-0.2 rounded-full border border-black leading-tight">
+                        HD
+                    </span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="rocks-logo-text text-xl sm:text-2xl">VPLAYER</span>
+                    <span class="text-[10px] text-orange-400 font-semibold tracking-wide">वीप्लेयर • हिंदी</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Header Actions: Rewards Badge & Quick Upload -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Rewards Pill (Matching Image 1) -->
+            <button onclick="showToast('🎉 बधाई हो! आपको रोज़ाना रिवॉर्ड में 50 पॉइंट्स मिले हैं!')" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-300 to-yellow-500 text-black font-bold text-xs px-3 py-1.5 rounded-full shadow-md active:scale-95 transition">
+                <i data-lucide="award" class="w-4 h-4 text-amber-900"></i>
+                <span>इनाम (Rewards)</span>
+            </button>
+
+            <!-- Local File Picker Button -->
+            <label for="videoFileInput" class="cursor-pointer flex items-center gap-1.5 bg-rocks-orange hover:bg-orange-600 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow-lg shadow-orange-600/20 active:scale-95 transition">
+                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">वीडियो चुनें</span>
+                <span class="sm:hidden">फाइल</span>
+            </label>
+            <input type="file" id="videoFileInput" accept="video/*,.mkv,.mp4,.webm,.avi" class="hidden" onchange="handleLocalFile(event)">
+        </div>
+    </header>
+
+    <!-- ==================== SIDE NAVIGATION DRAWER (Matching Image 1) ==================== -->
+    <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/75 z-40 hidden opacity-0 modal-backdrop"></div>
+    
+    <aside id="sideDrawer" class="fixed top-0 left-0 bottom-0 w-[290px] sm:w-[320px] bg-[#080808] border-r border-white/10 z-50 transform -translate-x-full bottom-sheet overflow-y-auto flex flex-col">
+        <!-- Drawer Top Header -->
+        <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="relative w-10 h-10 rounded-full bg-rocks-red flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white fill-current ml-0.5" viewBox="0 0 24 24">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <span class="absolute -top-0.5 -right-1 bg-sky-500 text-white text-[9px] font-extrabold px-1 rounded-full border border-black">HD</span>
+                </div>
+                <div>
+                    <div class="rocks-logo-text text-xl">VPLAYER</div>
+                    <div class="text-[10px] text-orange-400 font-semibold">वीप्लेयर</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="showToast('🎁 इनाम केंद्र जल्द आ रहा है!')" class="flex items-center gap-1 bg-amber-300 text-black text-xs font-bold px-2.5 py-1 rounded-l-full -mr-4">
+                    <i data-lucide="medal" class="w-3.5 h-3.5 text-amber-800"></i>
+                    <span>इनाम</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- User Profile Card (Matching Image 1: Hi User + Blue Verified Badge) -->
+        <div class="px-4 my-2">
+            <div onclick="editUserName()" class="bg-[#161616] hover:bg-[#1e1e1e] transition cursor-pointer rounded-2xl p-3.5 flex items-center justify-between border border-white/5">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 shrink-0">
+                        <i data-lucide="user" class="w-7 h-7 fill-current"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">नमस्ते (Hi)</p>
+                        <p id="displayUserName" class="text-base font-bold text-white">यूज़र (User)</p>
+                    </div>
+                </div>
+                <!-- Blue Verified Checkmark -->
+                <div class="w-6 h-6 rounded-full bg-sky-500 flex items-center justify-center text-white">
+                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Menu List -->
+        <nav class="px-3 py-2 space-y-1 text-sm font-medium flex-1">
+            <!-- ChromeCast -->
+            <button onclick="triggerCast()" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <div class="flex items-center gap-4">
+                    <i data-lucide="cast" class="w-5 h-5 text-sky-400"></i>
+                    <span>क्रोमकास्ट (ChromeCast)</span>
+                </div>
+                <span class="text-xs font-bold text-red-500">नया</span>
+            </button>
+
+            <!-- Photo albums -->
+            <button onclick="drawerAction('फोटो एल्बम (Photo albums) खोला जा रहा है...')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="images" class="w-5 h-5 text-gray-300"></i>
+                <span>फोटो एल्बम (Photo albums)</span>
+            </button>
+
+            <!-- Video hider -->
+            <button onclick="drawerAction('🔒 निजी वीडियो हाइडर पिन सेट करें')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="eye-off" class="w-5 h-5 text-gray-300"></i>
+                <span>वीडियो हाइडर (Video hider)</span>
+            </button>
+
+            <!-- More Apps -->
+            <button onclick="drawerAction('अन्य ऐप्स लोड हो रहे हैं...')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <div class="flex items-center gap-4 relative">
+                    <div class="relative">
+                        <i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i>
+                        <span class="absolute -top-1.5 -right-2 bg-red-600 text-white text-[9px] font-bold px-1 rounded-full">18</span>
+                    </div>
+                    <span>और ऐप्स (More Apps)</span>
+                </div>
+                <span class="text-[10px] font-bold text-gray-400 bg-white/10 px-1.5 py-0.5 rounded">AD</span>
+            </button>
+
+            <!-- Dark Mode Toggle (Matching Image 1 Orange Switch) -->
+            <div class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/5 transition">
+                <div class="flex items-center gap-4">
+                    <i data-lucide="contrast" class="w-5 h-5 text-gray-300"></i>
+                    <span>डार्क मोड (Dark Mode)</span>
+                </div>
+                <button id="darkModeSwitch" onclick="toggleThemeMode()" class="w-11 h-6 bg-rocks-orange/30 rounded-full relative transition flex items-center p-0.5">
+                    <span id="darkModeKnob" class="w-5 h-5 bg-rocks-orange rounded-full shadow transform translate-x-5 transition"></span>
+                </button>
+            </div>
+
+            <!-- Notifications -->
+            <button onclick="drawerAction('🔔 आपके पास 3 नई सूचनाएं हैं')" class="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <i data-lucide="bell" class="w-5 h-5 text-gray-300"></i>
+                        <span class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                    </div>
+                    <span>नोटिफिकेशन (Notifications)</span>
+                </div>
+            </button>
+
+            <!-- Junk Cleaner -->
+            <button onclick="drawerAction('🧹 जंक फ़ाइलें साफ़ की गईं (142 MB मुक्त)')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="brush" class="w-5 h-5 text-gray-300"></i>
+                <span>जंक क्लीनर (Junk Cleaner)</span>
+            </button>
+
+            <!-- Online videos -->
+            <button onclick="scrollToLibrary()" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="play" class="w-5 h-5 text-gray-300"></i>
+                <span>ऑनलाइन वीडियो (Online videos)</span>
+            </button>
+
+            <!-- Widgets -->
+            <button onclick="drawerAction('होम स्क्रीन विजेट जोड़ा गया')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="smartphone" class="w-5 h-5 text-gray-300"></i>
+                <span>विजेट्स (Widgets)</span>
+            </button>
+
+            <!-- Filter -->
+            <button onclick="drawerAction('वीडियो फ़िल्टर लागू किया गया')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="layers" class="w-5 h-5 text-gray-300"></i>
+                <span>फ़िल्टर (Filter)</span>
+            </button>
+
+            <!-- Playlist -->
+            <button onclick="scrollToLibrary()" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                <i data-lucide="list-video" class="w-5 h-5 text-gray-300"></i>
+                <span>प्लेलिस्ट (Playlist)</span>
+            </button>
+
+            <!-- Divider & VIDEOS Section -->
+            <div class="pt-3 mt-2 border-t border-white/10">
+                <p class="px-3 text-xs font-bold text-gray-400 tracking-wider uppercase mb-2">वीडियो (VIDEOS)</p>
+                
+                <button onclick="document.getElementById('videoFileInput').click(); toggleDrawer(false);" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                    <i data-lucide="video" class="w-5 h-5 text-gray-300"></i>
+                    <span>वीडियो (Video)</span>
+                </button>
+
+                <button onclick="drawerAction('🎵 म्यूज़िक लाइब्रेरी स्कैन हो रही है...')" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left">
+                    <i data-lucide="folder-music" class="w-5 h-5 text-gray-300"></i>
+                    <span>म्यूज़िक लाइब्रेरी (Music library)</span>
+                </button>
+
+                <button onclick="openNetworkStreamModal(); toggleDrawer(false);" class="w-full flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-white/5 transition text-left text-orange-400">
+                    <i data-lucide="radio" class="w-5 h-5 text-orange-500"></i>
+                    <span>नेटवर्क स्ट्रीम (Network Stream)</span>
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 space-y-6">
+
+        <!-- VIDEO PLAYER CONTAINER -->
+        <section id="playerContainer" class="relative w-full bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl group select-none">
+            
+            <!-- Video Element -->
+            <div class="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden" id="videoTouchArea">
+                <video id="mainVideo" class="w-full h-full object-contain" playsinline crossorigin="anonymous" poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1280&q=80">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    आपका ब्राउज़र वीडियो टैग का समर्थन नहीं करता है।
+                </video>
+
+                <!-- Brightness Simulation Overlay -->
+                <div id="brightnessOverlay" class="absolute inset-0 z-10"></div>
+
+                <!-- Fast Play (Long Press Speed Boost) Top Indicator -->
+                <div id="fastPlayIndicator" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-black/80 backdrop-blur-md border border-orange-500/50 text-white px-4 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold shadow-lg fast-play-badge">
+                    <i data-lucide="zap" class="w-4 h-4 text-orange-500 fill-current"></i>
+                    <span id="fastPlayBadgeText">फास्ट प्ले 2x स्पीड</span>
+                </div>
+
+                <!-- AB Repeat Status Pill -->
+                <div id="abRepeatBadge" class="hidden absolute top-4 left-4 z-20 bg-orange-600/90 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow">
+                    <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                    <span id="abRepeatText">A-B लूप सक्रिय</span>
+                    <button onclick="clearABRepeat()" class="ml-1 hover:text-black">✕</button>
+                </div>
+
+                <!-- Active Audio Track & Subtitle Overlay Tag -->
+                <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
+                    <span id="activeAudioBadge" onclick="openModal('audioTrackModal')" class="cursor-pointer bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/15 text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 text-orange-400 transition">
+                        <i data-lucide="audio-waveform" class="w-3.5 h-3.5"></i>
+                        <span id="currentAudioLabel">ऑडियो: हिंदी</span>
+                    </span>
+                </div>
+
+                <!-- Center Big Play/Pause Button Overlay -->
+                <button id="centerPlayBtn" onclick="togglePlay()" class="z-20 w-16 h-16 rounded-full bg-rocks-orange/90 hover:bg-rocks-orange text-white flex items-center justify-center shadow-2xl shadow-orange-600/40 transition transform hover:scale-105 active:scale-95">
+                    <i id="centerPlayIcon" data-lucide="play" class="w-8 h-8 fill-current ml-1"></i>
+                </button>
+
+                <!-- Simulated Hindi Subtitles Box -->
+                <div id="subtitleOverlay" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-20 bg-black/75 px-4 py-1.5 rounded-lg text-center max-w-[90%]">
+                    <p id="subtitleText" class="text-sm sm:text-base md:text-lg font-medium text-yellow-300 drop-shadow">
+                        [हिंदी सबटाइटल्स सक्रिय - वीप्लेयर HD]
+                    </p>
+                </div>
+            </div>
+
+            <!-- BOTTOM PLAYER CONTROLS BAR -->
+            <div class="bg-gradient-to-t from-black via-black/95 to-black/80 px-3 sm:px-5 pt-2 pb-3.5 space-y-2.5 z-20 relative">
+                
+                <!-- Title & Hint Row -->
+                <div class="flex items-center justify-between text-xs text-gray-300">
+                    <div class="flex items-center gap-2 truncate pr-2">
+                        <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded text-[10px] font-bold">1080p HD</span>
+                        <h1 id="videoTitle" class="font-semibold text-white truncate text-sm sm:text-base">बिग बक बन्नी (Big Buck Bunny) - हिंदी ऑडियो</h1>
+                    </div>
+                    <span class="hidden md:inline text-[11px] text-gray-400 shrink-0">💡 2x स्पीड के लिए वीडियो दबाकर रखें</span>
+                </div>
+
+                <!-- Progress Seek Bar -->
+                <div class="flex items-center gap-3">
+                    <span id="currentTimeDisplay" class="text-xs font-mono text-gray-300 w-11 text-right">00:00</span>
+                    <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" class="rocks-slider flex-1" oninput="seekVideo(this.value)">
+                    <span id="durationDisplay" class="text-xs font-mono text-gray-300 w-11">00:00</span>
+                </div>
+
+                <!-- Main Control Buttons Row -->
+                <div class="flex items-center justify-between pt-1">
+                    <!-- Left Controls: Play, -10s, +10s, Mute -->
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <button onclick="togglePlay()" class="p-2 rounded-xl hover:bg-white/10 transition text-white" title="चलाएं / रोकें">
+                            <i id="bottomPlayIcon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        </button>
+
+                        <button onclick="skipTime(-10)" class="p-2 rounded-xl hover:bg-white/10 transition text-gray-200 flex items-center gap-0.5 text-xs font-bold" title="10 सेकंड पीछे">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                            <span class="hidden sm:inline">10s</span>
+                        </button>
+
+                        <button onclick="skipTime(10)" class="p-2 rounded-xl hover:bg-white/10 transition text-gray-200 flex items-center gap-0.5 text-xs font-bold" title="10 सेकंड आगे">
+                            <i data-lucide="rotate-cw" class="w-5 h-5"></i>
+                            <span class="hidden sm:inline">10s</span>
+                        </button>
+
+                        <!-- Volume Button -->
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="toggleMute()" class="p-2 rounded-xl hover:bg-white/10 transition text-gray-200" title="आवाज़">
+                                <i id="volumeIcon" data-lucide="volume-2" class="w-5 h-5"></i>
+                            </button>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" oninput="changeVolume(this.value)" class="rocks-slider hidden md:block w-20">
+                        </div>
+                    </div>
+
+                    <!-- Right Controls: Audio Track, Speed, Player Options (Image 3), Fullscreen -->
+                    <div class="flex items-center gap-1.5 sm:gap-2.5">
+                        <!-- Quick Audio Track Button -->
+                        <button onclick="openModal('audioTrackModal')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i data-lucide="music" class="w-3.5 h-3.5 text-orange-400"></i>
+                            <span class="hidden sm:inline">ऑडियो ट्रैक</span>
+                        </button>
+
+                        <!-- Quick Speed Button -->
+                        <button onclick="openModal('speedModal')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-orange-400 transition">
+                            <span id="quickSpeedLabel">1.0x</span>
+                        </button>
+
+                        <!-- Player Options Button (Opens Image 3 Grid Modal) -->
+                        <button onclick="openModal('playerOptionsModal')" class="px-3 py-1.5 rounded-xl bg-rocks-orange hover:bg-orange-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>ऑप्शन्स</span>
+                        </button>
+
+                        <!-- Fullscreen -->
+                        <button onclick="toggleFullscreen()" class="p-2 rounded-xl hover:bg-white/10 transition text-white" title="फुलस्क्रीन">
+                            <i data-lucide="maximize" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUICK ACTION PILLS & NETWORK STREAM BAR ==================== -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Network Stream URL Box -->
+            <div class="bg-rocks-card border border-white/10 rounded-2xl p-3.5 flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="link" class="w-5 h-5"></i>
+                </div>
+                <input type="text" id="quickStreamInput" placeholder="नेटवर्क स्ट्रीम URL पेस्ट करें (.mp4, .m3u8)..." class="bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-gray-500 flex-1 focus:outline-none focus:border-orange-500">
+                <button onclick="playStreamFromInput('quickStreamInput')" class="bg-rocks-orange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0 transition">
+                    चलाएं
+                </button>
+            </div>
+
+            <!-- Drag & Drop / Local File Card -->
+            <div onclick="document.getElementById('videoFileInput').click()" class="cursor-pointer bg-rocks-card hover:bg-[#222] border border-dashed border-white/20 hover:border-orange-500 rounded-2xl p-3.5 flex items-center justify-between transition">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i data-lucide="file-video" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">फ़ोन या कंप्यूटर से वीडियो चलाएं</p>
+                        <p class="text-[11px] text-gray-400">MP4, MKV, WebM, AVI सभी फ़ॉर्मेट सपोर्टेड</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+            </div>
+        </section>
+
+        <!-- ==================== VIDEO LIBRARY & PLAYLIST (HINDI) ==================== -->
+        <section id="videoLibrarySection" class="space-y-3 pb-10">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-rocks-orange rounded-full"></span>
+                    <span>HD वीडियो लाइब्रेरी (हिंदी डब व सैंपल)</span>
+                </h2>
+                <span class="text-xs text-gray-400">4 वीडियो उपलब्ध</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="sampleVideoGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: PLAYER OPTIONS SHEET (Exact Replica of Reference Image 3)        -->
+    <!-- ========================================================================= -->
+    <div id="playerOptionsModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeModal('playerOptionsModal')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-2xl mx-auto bg-[#0B0B0B] border-t border-white/15 rounded-t-3xl p-5 space-y-6 shadow-2xl">
+            
+            <!-- Header -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeModal('playerOptionsModal')" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-bold hover:scale-105 transition">
+                        <i data-lucide="x" class="w-4 h-4 stroke-[3]"></i>
+                    </button>
+                    <h3 class="text-base sm:text-lg font-bold">प्लेयर ऑप्शन्स (Player Options)</h3>
+                </div>
+                <button onclick="toggleFullscreen(); closeModal('playerOptionsModal');" class="p-2 rounded-lg hover:bg-white/10 text-gray-300" title="स्क्रीन फ़िट">
+                    <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 4-Column Circular Buttons Grid (Matching Image 3) -->
+            <div class="grid grid-cols-4 gap-y-5 gap-x-2 text-center">
+                <!-- 1. Audio Track -->
+                <button onclick="closeModal('playerOptionsModal'); openModal('audioTrackModal');" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="file-audio" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">ऑडियो ट्रैक</span>
+                </button>
+
+                <!-- 2. Subtitles -->
+                <button onclick="toggleSubtitles()" class="flex flex-col items-center gap-2 group">
+                    <div id="ccCircleBtn" class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <span class="text-xs font-extrabold border-2 border-white px-1 rounded">CC</span>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">सबटाइटल्स</span>
+                </button>
+
+                <!-- 3. Playback Speed -->
+                <button onclick="closeModal('playerOptionsModal'); openModal('speedModal');" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <span id="optionSpeedValue" class="text-xs font-extrabold text-white">1.0X</span>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">प्लेबैक स्पीड</span>
+                </button>
+
+                <!-- 4. Background Play -->
+                <button onclick="toggleBackgroundPlay()" class="flex flex-col items-center gap-2 group">
+                    <div id="bgPlayCircleBtn" class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="headphones" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">बैकग्राउंड प्ले</span>
+                </button>
+
+                <!-- 5. Equalizer -->
+                <button onclick="closeModal('playerOptionsModal'); openModal('equalizerModal');" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="sliders-vertical" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">इक्वलाइज़र</span>
+                </button>
+
+                <!-- 6. Popup Play (PiP) -->
+                <button onclick="triggerPictureInPicture()" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="picture-in-picture-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">पॉपअप प्ले</span>
+                </button>
+
+                <!-- 7. AB Repeat -->
+                <button onclick="handleABRepeat()" class="flex flex-col items-center gap-2 group">
+                    <div id="abCircleBtn" class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <span class="text-xs font-extrabold text-white">A⇄B</span>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">AB रिपीट</span>
+                </button>
+
+                <!-- 8. Bookmarks -->
+                <button onclick="addBookmark()" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="bookmark" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">बुकमार्क</span>
+                </button>
+
+                <!-- 9. Favourite -->
+                <button onclick="toggleFavourite()" class="flex flex-col items-center gap-2 group">
+                    <div id="favCircleBtn" class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i id="favHeartIcon" data-lucide="heart" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">पसंदीदा</span>
+                </button>
+
+                <!-- 10. Add to playlist -->
+                <button onclick="showToast('✅ प्लेलिस्ट में जोड़ा गया!'); closeModal('playerOptionsModal');" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="list-plus" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">प्लेलिस्ट में जोड़ें</span>
+                </button>
+
+                <!-- 11. Trim -->
+                <button onclick="showToast('✂️ ट्रिम टूल: वर्तमान समय चिह्नित किया गया'); closeModal('playerOptionsModal');" class="flex flex-col items-center gap-2 group">
+                    <div class="w-14 h-14 rounded-full border border-white/20 group-hover:border-orange-500 bg-white/5 flex items-center justify-center transition">
+                        <i data-lucide="scissors" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xs text-gray-200 font-medium">ट्रिम (Trim)</span>
+                </button>
+            </div>
+
+            <!-- Playback Brightness Slider Section (Exact Match to Bottom of Image 3) -->
+            <div class="pt-3 border-t border-white/10 space-y-3">
+                <p class="text-sm font-bold text-white">प्लेबैक ब्राइटनेस (Playback)</p>
+                <div class="flex items-center gap-4">
+                    <i data-lucide="sun" class="w-5 h-5 text-white shrink-0"></i>
+                    <input type="range" id="brightnessSlider" min="0" max="15" value="15" oninput="updateBrightness(this.value)" class="rocks-slider flex-1">
+                    <span id="brightnessValueLabel" class="text-sm font-bold text-white w-6 text-right">15</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: AUDIO TRACKS MODAL (Exact Replica of Reference Image 2)          -->
+    <!-- ========================================================================= -->
+    <div id="audioTrackModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeModal('audioTrackModal')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-2xl mx-auto bg-[#141414] border-t border-white/15 rounded-t-3xl p-5 space-y-4 shadow-2xl">
+            
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-1">
+                <h3 class="text-lg font-bold text-white">ऑडियो ट्रैक (Audio tracks)</h3>
+                <button onclick="closeModal('audioTrackModal')" class="p-1.5 rounded-full hover:bg-white/10 text-gray-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Track Cards List (Matching Image 2) -->
+            <div class="space-y-3" id="audioTrackList">
+                <!-- Option 1: Auto -->
+                <div onclick="selectAudioTrack('auto')" id="trackCard-auto" class="audio-track-card cursor-pointer rounded-2xl p-4 border border-white/10 bg-[#1B1B1B] flex items-center justify-between transition">
+                    <div class="flex items-center gap-3.5">
+                        <div id="trackIconBg-auto" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-gray-300">
+                            <i data-lucide="audio-lines" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm sm:text-base">ऑटो (Auto)</p>
+                            <p class="text-xs text-gray-400">अनुशंसित (Recommended)</p>
+                        </div>
+                    </div>
+                    <div id="trackRadio-auto" class="w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                        <div class="w-2.5 h-2.5 rounded-full bg-rocks-orange hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Option 2: Hindi (Selected by Default) -->
+                <div onclick="selectAudioTrack('hindi')" id="trackCard-hindi" class="audio-track-card cursor-pointer rounded-2xl p-4 border border-rocks-orange bg-rocks-orangeDark/60 flex items-center justify-between transition">
+                    <div class="flex items-center gap-3.5">
+                        <div id="trackIconBg-hindi" class="w-11 h-11 rounded-full bg-rocks-orange/20 flex items-center justify-center text-rocks-orange">
+                            <i data-lucide="audio-lines" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm sm:text-base">हिंदी (Hindi)</p>
+                            <p class="text-xs text-gray-300">0.13 Mbps • 2 channels</p>
+                        </div>
+                    </div>
+                    <div id="trackRadio-hindi" class="w-5 h-5 rounded-full border-2 border-rocks-orange flex items-center justify-center">
+                        <div class="w-2.5 h-2.5 rounded-full bg-rocks-orange"></div>
+                    </div>
+                </div>
+
+                <!-- Option 3: None (Turn off audio) -->
+                <div onclick="selectAudioTrack('none')" id="trackCard-none" class="audio-track-card cursor-pointer rounded-2xl p-4 border border-white/10 bg-[#1B1B1B] flex items-center justify-between transition">
+                    <div class="flex items-center gap-3.5">
+                        <div id="trackIconBg-none" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-gray-300">
+                            <i data-lucide="volume-x" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm sm:text-base">कोई नहीं (None)</p>
+                            <p class="text-xs text-gray-400">ऑडियो बंद करें (Turn off audio)</p>
+                        </div>
+                    </div>
+                    <div id="trackRadio-none" class="w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                        <div class="w-2.5 h-2.5 rounded-full bg-rocks-orange hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: PLAYBACK SPEED MODAL (Exact Replica of Reference Image 4)        -->
+    <!-- ========================================================================= -->
+    <div id="speedModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeModal('speedModal')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-xl mx-auto bg-[#0F0F0F] border-t border-white/15 rounded-t-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+            
+            <!-- Header -->
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">प्लेबैक स्पीड (Playback speed)</h3>
+                <button onclick="closeModal('speedModal')" class="p-1.5 rounded-full hover:bg-white/10 text-gray-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Current Speed Display & Reset Button Row (Matching Image 4 Top) -->
+            <div class="flex items-center gap-3">
+                <div class="flex-1 bg-[#161616] border border-white/10 rounded-2xl py-3 text-center">
+                    <span id="modalSpeedDisplay" class="text-2xl font-extrabold text-rocks-orange">1x</span>
+                </div>
+                <button onclick="setPlaybackSpeed(1.0)" class="bg-[#161616] hover:bg-[#222] border border-white/10 rounded-2xl px-6 py-3.5 text-sm font-semibold text-gray-300 transition">
+                    रीसेट (Reset)
+                </button>
+            </div>
+
+            <!-- Quick Presets Card (Matching Image 4) -->
+            <div class="bg-[#151515] border border-white/10 rounded-2xl p-4 space-y-3">
+                <p class="text-xs font-bold text-rocks-orange">क्विक प्रीसेट (Quick presets)</p>
+                
+                <div class="grid grid-cols-4 gap-2.5" id="speedPresetGrid">
+                    <!-- Preset buttons injected via JS -->
+                </div>
+            </div>
+
+            <!-- Custom Speed Slider Card (Matching Image 4) -->
+            <div class="bg-[#151515] border border-white/10 rounded-2xl p-4 space-y-3">
+                <div>
+                    <p class="text-xs font-bold text-rocks-orange">कस्टम स्पीड (Custom speed)</p>
+                    <p class="text-xs text-gray-400">स्पीड को ठीक करने के लिए स्लाइडर खींचें</p>
+                </div>
+
+                <p id="sliderSpeedText" class="text-center text-lg font-extrabold text-white">1x</p>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="stepSpeed(-0.05)" class="w-9 h-9 rounded-full border border-white/20 hover:border-orange-500 flex items-center justify-center text-lg font-bold">−</button>
+                    <input type="range" id="customSpeedSlider" min="0.25" max="4.0" step="0.05" value="1.0" oninput="setPlaybackSpeed(parseFloat(this.value))" class="rocks-slider flex-1">
+                    <button onclick="stepSpeed(0.05)" class="w-9 h-9 rounded-full border border-white/20 hover:border-orange-500 flex items-center justify-center text-lg font-bold">+</button>
+                </div>
+
+                <div class="flex justify-between text-[11px] text-gray-400 px-11">
+                    <span>0.25x</span>
+                    <span>1x</span>
+                    <span>2x</span>
+                    <span>4x</span>
+                </div>
+            </div>
+
+            <!-- Fast Play (Speed Boost) Card (Matching Image 4 Bottom) -->
+            <div class="bg-[#151515] border border-white/10 rounded-2xl p-4 space-y-4">
+                <p class="text-xs font-bold text-rocks-orange">फास्ट प्ले (Fast Play / speed boost)</p>
+
+                <!-- Enable Fast Play Toggle -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3 pr-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-white fill-current shrink-0"></i>
+                        <div>
+                            <p class="text-sm font-bold text-white">फास्ट प्ले सक्षम करें (Enable Fast Play)</p>
+                            <p class="text-xs text-gray-400">तेज़ गति से चलाने के लिए प्लेयर पर कहीं भी दबाकर रखें</p>
+                        </div>
+                    </div>
+                    <button id="fastPlayToggle" onclick="toggleFastPlaySetting()" class="w-11 h-6 bg-rocks-orange/30 rounded-full relative transition flex items-center p-0.5 shrink-0">
+                        <span id="fastPlayKnob" class="w-5 h-5 bg-white rounded-full shadow transform translate-x-5 transition"></span>
+                    </button>
+                </div>
+
+                <!-- Fast Play Speed Selector -->
+                <div onclick="cycleFastPlaySpeed()" class="cursor-pointer flex items-center justify-between pt-2 border-t border-white/5">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="rocket" class="w-5 h-5 text-white shrink-0"></i>
+                        <div>
+                            <p class="text-sm font-bold text-white">फास्ट प्ले स्पीड</p>
+                            <p class="text-xs text-gray-400">फास्ट प्ले के दौरान उपयोग की जाने वाली गति</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 text-sm font-bold text-gray-200">
+                        <span id="fastPlaySpeedValue">2x</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 4: 5-BAND AUDIO EQUALIZER MODAL                                     -->
+    <!-- ========================================================================= -->
+    <div id="equalizerModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeModal('equalizerModal')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#141414] border-t border-white/15 rounded-t-3xl p-5 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="sliders-vertical" class="w-5 h-5 text-rocks-orange"></i>
+                    <span>साउंड इक्वलाइज़र (Equalizer)</span>
+                </h3>
+                <button onclick="closeModal('equalizerModal')" class="p-1.5 rounded-full hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Preset Chips -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="applyEqPreset('normal')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-rocks-orange text-white">सामान्य (Normal)</button>
+                <button onclick="applyEqPreset('bass')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-gray-200">बास बूस्ट (Bass)</button>
+                <button onclick="applyEqPreset('cinema')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-gray-200">सिनेमा (Cinema)</button>
+                <button onclick="applyEqPreset('voice')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-gray-200">स्पष्ट आवाज़ (Vocal)</button>
+            </div>
+
+            <!-- 5 Sliders -->
+            <div class="grid grid-cols-5 gap-3 pt-2 text-center">
+                <div>
+                    <input type="range" id="eq0" min="-12" max="12" value="0" oninput="updateEqBand(0, this.value)" class="rocks-slider">
+                    <p class="text-[11px] text-gray-400 mt-2">60Hz</p>
+                </div>
+                <div>
+                    <input type="range" id="eq1" min="-12" max="12" value="0" oninput="updateEqBand(1, this.value)" class="rocks-slider">
+                    <p class="text-[11px] text-gray-400 mt-2">230Hz</p>
+                </div>
+                <div>
+                    <input type="range" id="eq2" min="-12" max="12" value="0" oninput="updateEqBand(2, this.value)" class="rocks-slider">
+                    <p class="text-[11px] text-gray-400 mt-2">910Hz</p>
+                </div>
+                <div>
+                    <input type="range" id="eq3" min="-12" max="12" value="0" oninput="updateEqBand(3, this.value)" class="rocks-slider">
+                    <p class="text-[11px] text-gray-400 mt-2">3.6kHz</p>
+                </div>
+                <div>
+                    <input type="range" id="eq4" min="-12" max="12" value="0" oninput="updateEqBand(4, this.value)" class="rocks-slider">
+                    <p class="text-[11px] text-gray-400 mt-2">14kHz</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 5: NETWORK STREAM MODAL                                             -->
+    <!-- ========================================================================= -->
+    <div id="networkStreamModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeModal('networkStreamModal')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-md bg-[#161616] border border-white/15 rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">नेटवर्क स्ट्रीम (Network Stream)</h3>
+                <button onclick="closeModal('networkStreamModal')" class="p-1.5 rounded-full hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-400">कृपया एक मान्य वीडियो या लाइव स्ट्रीम लिंक (.mp4, .m3u8, .webm) दर्ज करें:</p>
+            <input type="url" id="modalStreamInput" placeholder="https://example.com/video.m3u8" class="w-full bg-black border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-rocks-orange">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('networkStreamModal')" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold">रद्द करें</button>
+                <button onclick="playStreamFromInput('modalStreamInput'); closeModal('networkStreamModal');" class="px-5 py-2 rounded-xl bg-rocks-orange text-white text-xs font-bold">अभी चलाएं</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div class="bg-[#1F1F1F] border border-orange-500/40 text-white px-4 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-rocks-orange"></span>
+            <span id="toastMessage">संदेश</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Core DOM Elements
+        const video = document.getElementById('mainVideo');
+        const seekBar = document.getElementById('seekBar');
+        const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+        const durationDisplay = document.getElementById('durationDisplay');
+        const centerPlayBtn = document.getElementById('centerPlayBtn');
+        const centerPlayIcon = document.getElementById('centerPlayIcon');
+        const bottomPlayIcon = document.getElementById('bottomPlayIcon');
+
+        // App State
+        const state = {
+            currentSpeed: 1.0,
+            fastPlayEnabled: true,
+            fastPlaySpeed: 2.0,
+            isFastPlaying: false,
+            fastPlayTimer: null,
+            selectedAudio: 'hindi',
+            subtitlesOn: false,
+            backgroundPlay: false,
+            isFavourite: false,
+            abPointA: null,
+            abPointB: null,
+            darkMode: true,
+            hlsInstance: null
+        };
+
+        // Sample HD Videos in Hindi UI
+        const sampleVideos = [
+            {
+                title: "बिग बक बन्नी (Big Buck Bunny) - हिंदी",
+                duration: "09:56",
+                quality: "1080p HD",
+                thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+            },
+            {
+                title: "एलिफेंट्स ड्रीम (Elephants Dream) - हिंदी डब",
+                duration: "10:53",
+                quality: "Full HD",
+                thumb: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+            },
+            {
+                title: "सिंटेल (Sintel) - फैंटेसी मूवी हिंदी",
+                duration: "14:48",
+                quality: "4K Ultra",
+                thumb: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=80",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+            },
+            {
+                title: "टियर्स ऑफ़ स्टील (Tears of Steel) - एक्शन",
+                duration: "12:14",
+                quality: "1080p HD",
+                thumb: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80",
+                url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+            }
+        ];
+
+        // Render Sample Video Library
+        function renderSampleLibrary() {
+            const grid = document.getElementById('sampleVideoGrid');
+            grid.innerHTML = sampleVideos.map((item, idx) => `
+                <div onclick="loadSampleVideo(${idx})" class="cursor-pointer bg-rocks-card hover:bg-[#222] border border-white/10 rounded-2xl overflow-hidden group transition">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="${item.thumb}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x340/191919/FF5500?text=VPlayer'">
+                        <span class="absolute top-2 left-2 bg-black/75 text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded">${item.quality}</span>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-mono px-1.5 py-0.5 rounded">${item.duration}</span>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                            <div class="w-10 h-10 rounded-full bg-rocks-orange text-white flex items-center justify-center shadow-lg">
+                                <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="text-xs sm:text-sm font-bold text-white line-clamp-1">${item.title}</h4>
+                        <p class="text-[11px] text-gray-400 mt-1 flex items-center gap-1.5">
+                            <span class="text-orange-400 font-semibold">ऑडियो: हिंदी</span> • MP4 स्ट्रीम
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Load Sample Video
+        function loadSampleVideo(index) {
+            const item = sampleVideos[index];
+            playVideoSource(item.url, item.title);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Play Video Source (Supports MP4, WebM, Blob, and HLS .m3u8)
+        function playVideoSource(url, title) {
+            if (state.hlsInstance) {
+                state.hlsInstance.destroy();
+                state.hlsInstance = null;
+            }
+
+            document.getElementById('videoTitle').textContent = title;
+            clearABRepeat();
+
+            if (url.includes('.m3u8') && Hls.isSupported()) {
+                state.hlsInstance = new Hls();
+                state.hlsInstance.loadSource(url);
+                state.hlsInstance.attachMedia(video);
+                state.hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+                    video.play().catch(() => {});
+                });
+            } else {
+                video.src = url;
+                video.load();
+                video.play().catch(() => {});
+            }
+
+            video.playbackRate = state.currentSpeed;
+            showToast(`▶️ चल रहा है: ${title}`);
+        }
+
+        // Handle Local File Upload
+        function handleLocalFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const fileURL = URL.createObjectURL(file);
+            playVideoSource(fileURL, file.name);
+        }
+
+        // Play Stream from Input
+        function playStreamFromInput(inputId) {
+            const url = document.getElementById(inputId).value.trim();
+            if (!url) {
+                showToast('⚠️ कृपया पहले एक वीडियो लिंक दर्ज करें');
+                return;
+            }
+            playVideoSource(url, 'नेटवर्क लाइव स्ट्रीम (Network Stream)');
+        }
+
+        // Toggle Play / Pause
+        function togglePlay() {
+            if (video.paused || video.ended) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        video.addEventListener('play', () => {
+            centerPlayBtn.classList.add('opacity-0', 'pointer-events-none');
+            bottomPlayIcon.setAttribute('data-lucide', 'pause');
+            lucide.createIcons();
+        });
+
+        video.addEventListener('pause', () => {
+            centerPlayBtn.classList.remove('opacity-0', 'pointer-events-none');
+            bottomPlayIcon.setAttribute('data-lucide', 'play');
+            lucide.createIcons();
+        });
+
+        // Time Update & AB Repeat Check
+        video.addEventListener('timeupdate', () => {
+            if (!isNaN(video.duration)) {
+                const percent = (video.currentTime / video.duration) * 100;
+                seekBar.value = percent;
+                currentTimeDisplay.textContent = formatTime(video.currentTime);
+                durationDisplay.textContent = formatTime(video.duration);
+            }
+
+            // AB Repeat Loop
+            if (state.abPointA !== null && state.abPointB !== null) {
+                if (video.currentTime >= state.abPointB) {
+                    video.currentTime = state.abPointA;
+                }
+            }
+        });
+
+        function seekVideo(percent) {
+            if (!isNaN(video.duration)) {
+                video.currentTime = (percent / 100) * video.duration;
+            }
+        }
+
+        function skipTime(seconds) {
+            video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + seconds));
+            showToast(seconds > 0 ? `⏩ +${seconds} सेकंड आगे` : `⏪ ${seconds} सेकंड पीछे`);
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // Volume & Mute
+        function changeVolume(val) {
+            video.volume = val;
+            video.muted = (val == 0);
+            updateVolumeIcon();
+        }
+
+        function toggleMute() {
+            video.muted = !video.muted;
+            updateVolumeIcon();
+        }
+
+        function updateVolumeIcon() {
+            const icon = document.getElementById('volumeIcon');
+            if (video.muted || video.volume === 0) {
+                icon.setAttribute('data-lucide', 'volume-x');
+            } else {
+                icon.setAttribute('data-lucide', 'volume-2');
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== AUDIO TRACKS LOGIC (IMAGE 2) ====================
+        function selectAudioTrack(trackKey) {
+            state.selectedAudio = trackKey;
+            const keys = ['auto', 'hindi', 'none'];
+
+            keys.forEach(k => {
+                const card = document.getElementById(`trackCard-${k}`);
+                const iconBg = document.getElementById(`trackIconBg-${k}`);
+                const radio = document.getElementById(`trackRadio-${k}`);
+                const dot = radio.querySelector('div');
+
+                if (k === trackKey) {
+                    card.className = 'audio-track-card cursor-pointer rounded-2xl p-4 border border-rocks-orange bg-rocks-orangeDark/60 flex items-center justify-between transition';
+                    iconBg.className = 'w-11 h-11 rounded-full bg-rocks-orange/20 flex items-center justify-center text-rocks-orange';
+                    radio.className = 'w-5 h-5 rounded-full border-2 border-rocks-orange flex items-center justify-center';
+                    dot.classList.remove('hidden');
+                } else {
+                    card.className = 'audio-track-card cursor-pointer rounded-2xl p-4 border border-white/10 bg-[#1B1B1B] flex items-center justify-between transition';
+                    iconBg.className = 'w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-gray-300';
+                    radio.className = 'w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center';
+                    dot.classList.add('hidden');
+                }
+            });
+
+            const badge = document.getElementById('currentAudioLabel');
+            if (trackKey === 'none') {
+                video.muted = true;
+                badge.textContent = 'ऑडियो: बंद';
+                showToast('🔇 ऑडियो बंद कर दिया गया है');
+            } else if (trackKey === 'hindi') {
+                video.muted = false;
+                badge.textContent = 'ऑडियो: हिंदी';
+                showToast('🎵 हिंदी ऑडियो ट्रैक (0.13 Mbps) चुना गया');
+            } else {
+                video.muted = false;
+                badge.textContent = 'ऑडियो: ऑटो';
+                showToast('✨ ऑटो ऑडियो ट्रैक सक्रिय');
+            }
+            updateVolumeIcon();
+        }
+
+        // ==================== PLAYBACK SPEED LOGIC (IMAGE 4) ====================
+        const speedPresets = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+
+        function renderSpeedPresets() {
+            const grid = document.getElementById('speedPresetGrid');
+            grid.innerHTML = speedPresets.map(sp => {
+                const isActive = Math.abs(state.currentSpeed - sp) < 0.01;
+                return `
+                    <button onclick="setPlaybackSpeed(${sp})" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                        isActive 
+                        ? 'border-rocks-orange bg-rocks-orangeDark text-white shadow' 
+                        : 'border-white/15 bg-[#1B1B1B] text-gray-200 hover:border-white/30'
+                    }">
+                        ${sp}x
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setPlaybackSpeed(speed) {
+            const clamped = Math.max(0.25, Math.min(4.0, Math.round(speed * 100) / 100));
+            state.currentSpeed = clamped;
+            video.playbackRate = clamped;
+
+            document.getElementById('modalSpeedDisplay').textContent = `${clamped}x`;
+            document.getElementById('sliderSpeedText').textContent = `${clamped}x`;
+            document.getElementById('customSpeedSlider').value = clamped;
+            document.getElementById('quickSpeedLabel').textContent = `${clamped}x`;
+            document.getElementById('optionSpeedValue').textContent = `${clamped.toFixed(1)}X`;
+
+            renderSpeedPresets();
+        }
+
+        function stepSpeed(delta) {
+            setPlaybackSpeed(state.currentSpeed + delta);
+        }
+
+        // Fast Play (Hold Screen for 2x Speed Boost)
+        function toggleFastPlaySetting() {
+            state.fastPlayEnabled = !state.fastPlayEnabled;
+            const knob = document.getElementById('fastPlayKnob');
+            const toggle = document.getElementById('fastPlayToggle');
+            if (state.fastPlayEnabled) {
+                knob.classList.add('translate-x-5', 'bg-white');
+                toggle.classList.replace('bg-white/15', 'bg-rocks-orange/30');
+                showToast('⚡ फास्ट प्ले (Hold 2x) चालू किया गया');
+            } else {
+                knob.classList.remove('translate-x-5');
+                toggle.classList.replace('bg-rocks-orange/30', 'bg-white/15');
+                showToast('फास्ट प्ले बंद किया गया');
+            }
+        }
+
+        function cycleFastPlaySpeed() {
+            const options = [1.5, 2.0, 3.0];
+            const nextIdx = (options.indexOf(state.fastPlaySpeed) + 1) % options.length;
+            state.fastPlaySpeed = options[nextIdx];
+            document.getElementById('fastPlaySpeedValue').textContent = `${state.fastPlaySpeed}x`;
+            document.getElementById('fastPlayBadgeText').textContent = `फास्ट प्ले ${state.fastPlaySpeed}x स्पीड`;
+        }
+
+        // Long Press Events on Video Touch Area
+        const touchArea = document.getElementById('videoTouchArea');
+        const fastPlayIndicator = document.getElementById('fastPlayIndicator');
+
+        function startFastPlayHold() {
+            if (!state.fastPlayEnabled || video.paused) return;
+            state.fastPlayTimer = setTimeout(() => {
+                state.isFastPlaying = true;
+                video.playbackRate = state.fastPlaySpeed;
+                fastPlayIndicator.classList.remove('hidden');
+            }, 350);
+        }
+
+        function endFastPlayHold() {
+            clearTimeout(state.fastPlayTimer);
+            if (state.isFastPlaying) {
+                state.isFastPlaying = false;
+                video.playbackRate = state.currentSpeed;
+                fastPlayIndicator.classList.add('hidden');
+            }
+        }
+
+        touchArea.addEventListener('mousedown', startFastPlayHold);
+        touchArea.addEventListener('mouseup', endFastPlayHold);
+        touchArea.addEventListener('mouseleave', endFastPlayHold);
+        touchArea.addEventListener('touchstart', startFastPlayHold, { passive: true });
+        touchArea.addEventListener('touchend', endFastPlayHold);
+
+        // ==================== PLAYER OPTIONS FEATURES (IMAGE 3) ====================
+        // 1. Brightness Slider (0 to 15 scale)
+        function updateBrightness(val) {
+            document.getElementById('brightnessValueLabel').textContent = val;
+            const darkness = (15 - val) / 15 * 0.75; // Max 75% dimming
+            document.getElementById('brightnessOverlay').style.opacity = darkness;
+        }
+
+        // 2. Subtitles Toggle
+        function toggleSubtitles() {
+            state.subtitlesOn = !state.subtitlesOn;
+            const subBox = document.getElementById('subtitleOverlay');
+            const btn = document.getElementById('ccCircleBtn');
+            if (state.subtitlesOn) {
+                subBox.classList.remove('hidden');
+                btn.classList.add('border-rocks-orange', 'bg-rocks-orange/20');
+                showToast('💬 हिंदी सबटाइटल्स चालू (CC ON)');
+            } else {
+                subBox.classList.add('hidden');
+                btn.classList.remove('border-rocks-orange', 'bg-rocks-orange/20');
+                showToast('सबटाइटल्स बंद (CC OFF)');
+            }
+        }
+
+        // 3. Picture-in-Picture (Popup Play)
+        async function triggerPictureInPicture() {
+            closeModal('playerOptionsModal');
+            try {
+                if (document.pictureInPictureElement) {
+                    await document.exitPictureInPicture();
+                } else if (document.pictureInPictureEnabled) {
+                    await video.requestPictureInPicture();
+                    showToast('🪟 पॉपअप प्ले (Picture-in-Picture) सक्रिय');
+                } else {
+                    showToast('⚠️ आपका ब्राउज़र पॉपअप प्ले का समर्थन नहीं करता');
+                }
+            } catch (err) {
+                showToast('⚠️ पॉपअप प्ले शुरू करने के लिए पहले वीडियो चलाएं');
+            }
+        }
+
+        // 4. AB Repeat Loop
+        function handleABRepeat() {
+            const badge = document.getElementById('abRepeatBadge');
+            const text = document.getElementById('abRepeatText');
+            const btn = document.getElementById('abCircleBtn');
+
+            if (state.abPointA === null) {
+                state.abPointA = video.currentTime;
+                badge.classList.remove('hidden');
+                text.textContent = `बिंदु A सेट (${formatTime(state.abPointA)})`;
+                btn.classList.add('border-rocks-orange');
+                showToast(`🔁 बिंदु A सेट: ${formatTime(state.abPointA)} — अब बिंदु B चुनें`);
+            } else if (state.abPointB === null) {
+                if (video.currentTime <= state.abPointA) {
+                    showToast('⚠️ बिंदु B, बिंदु A के बाद होना चाहिए');
+                    return;
+                }
+                state.abPointB = video.currentTime;
+                text.textContent = `A-B लूप (${formatTime(state.abPointA)} - ${formatTime(state.abPointB)})`;
+                showToast('🔁 A-B रिपीट लूप सक्रिय!');
+                closeModal('playerOptionsModal');
+            } else {
+                clearABRepeat();
+                showToast('A-B रिपीट बंद किया गया');
+            }
+        }
+
+        function clearABRepeat() {
+            state.abPointA = null;
+            state.abPointB = null;
+            document.getElementById('abRepeatBadge').classList.add('hidden');
+            document.getElementById('abCircleBtn').classList.remove('border-rocks-orange');
+        }
+
+        // 5. Bookmarks, Favourite, Background Play
+        function addBookmark() {
+            showToast(`🔖 बुकमार्क सहेजा गया: ${formatTime(video.currentTime)}`);
+            closeModal('playerOptionsModal');
+        }
+
+        function toggleFavourite() {
+            state.isFavourite = !state.isFavourite;
+            const heart = document.getElementById('favHeartIcon');
+            if (state.isFavourite) {
+                heart.classList.add('text-red-500', 'fill-current');
+                showToast('❤️ पसंदीदा वीडियो में जोड़ा गया');
+            } else {
+                heart.classList.remove('text-red-500', 'fill-current');
+                showToast('पसंदीदा से हटाया गया');
+            }
+        }
+
+        function toggleBackgroundPlay() {
+            state.backgroundPlay = !state.backgroundPlay;
+            const btn = document.getElementById('bgPlayCircleBtn');
+            if (state.backgroundPlay) {
+                btn.classList.add('border-rocks-orange', 'bg-rocks-orange/20');
+                showToast('🎧 बैकग्राउंड ऑडियो प्ले सक्रिय');
+            } else {
+                btn.classList.remove('border-rocks-orange', 'bg-rocks-orange/20');
+                showToast('बैकग्राउंड प्ले बंद');
+            }
+        }
+
+        // ==================== WEB AUDIO API 5-BAND EQUALIZER ====================
+        let audioCtx, filters = [];
+        const eqFreqs = [60, 230, 910, 3600, 14000];
+
+        function initEqualizer() {
+            if (audioCtx) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                const source = audioCtx.createMediaElementSource(video);
+                filters = eqFreqs.map(freq => {
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'peaking';
+                    filter.frequency.value = freq;
+                    filter.Q.value = 1;
+                    filter.gain.value = 0;
+                    return filter;
+                });
+                source.connect(filters[0]);
+                for (let i = 0; i < filters.length - 1; i++) {
+                    filters[i].connect(filters[i + 1]);
+                }
+                filters[filters.length - 1].connect(audioCtx.destination);
+            } catch (e) {}
+        }
+
+        function updateEqBand(index, gainVal) {
+            initEqualizer();
+            if (filters[index]) {
+                filters[index].gain.value = parseFloat(gainVal);
+            }
+        }
+
+        function applyEqPreset(type) {
+            const presets = {
+                normal: [0, 0, 0, 0, 0],
+                bass: [8, 5, 0, -2, 2],
+                cinema: [6, 3, -1, 4, 6],
+                voice: [-2, 1, 6, 5, 1]
+            };
+            const vals = presets[type] || presets.normal;
+            vals.forEach((v, idx) => {
+                document.getElementById(`eq${idx}`).value = v;
+                updateEqBand(idx, v);
+            });
+            showToast(`🎚️ इक्वलाइज़र प्रीसेट लागू: ${type.toUpperCase()}`);
+        }
+
+        // ==================== DRAWER & MODALS NAVIGATION ====================
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('sideDrawer');
+            const backdrop = document.getElementById('drawerBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 250);
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openNetworkStreamModal() {
+            openModal('networkStreamModal');
+        }
+
+        function toggleFullscreen() {
+            const container = document.getElementById('playerContainer');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().catch(() => {
+                    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleThemeMode() {
+            state.darkMode = !state.darkMode;
+            const knob = document.getElementById('darkModeKnob');
+            if (state.darkMode) {
+                document.body.style.backgroundColor = '#050505';
+                knob.classList.add('translate-x-5');
+                showToast('🌙 डार्क मोड सक्रिय');
+            } else {
+                document.body.style.backgroundColor = '#141418';
+                knob.classList.remove('translate-x-5');
+                showToast('☀️ सॉफ्ट थियेटर मोड सक्रिय');
+            }
+        }
+
+        function triggerCast() {
+            toggleDrawer(false);
+            showToast('📺 आस-पास के ChromeCast डिवाइस खोजे जा रहे हैं...');
+        }
+
+        function drawerAction(msg) {
+            toggleDrawer(false);
+            showToast(msg);
+        }
+
+        function scrollToLibrary() {
+            toggleDrawer(false);
+            document.getElementById('videoLibrarySection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function editUserName() {
+            const names = ['यूज़र (User)', 'राहुल शर्मा', 'अमित कुमार', 'प्रिया सिंह'];
+            const current = document.getElementById('displayUserName').textContent;
+            const next = names[(names.indexOf(current) + 1) % names.length];
+            document.getElementById('displayUserName').textContent = next;
+            showToast(`👤 प्रोफ़ाइल नाम बदला गया: ${next}`);
+        }
+
+        function resetToHome() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastContainer');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // Initialize UI on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSampleLibrary();
+            renderSpeedPresets();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+```
